@@ -1,0 +1,18 @@
+bigw /big1 70
+bigw /big2 140
+dir /big1
+dir /big2
+bigr /big1
+bigr -s /big1
+bigr -s /big2
+bigr -k /big2
+bigr -n /big2
+bigw -v /big3 70
+bigr /big3
+bigr -n /big3
+cat /big1 > /copy1
+dir /copy1
+echo tail >> /big2
+dir /big2
+bigr -s /big2
+exit

@@ -1,0 +1,85 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+
+/> cat README
+
+Y1/OS on the YACC1: a P8XFS v2 volume built by os/Makefile.
+LBA 0 boot block, LBA 1.. the OS (Y1OS.BIN), root directory at LBA 33, /BIN holds the programs.
+/> ls
+
+bin <DIR>
+fruit.txt 98  @B000
+fruit2.txt 94  @B000
+README 156  @B000
+man <DIR>
+docs <DIR>
+lib <DIR>
+src <DIR>
+8 entries
+/> ls /nope
+
+ls: not found
+/> cd bin
+
+/bin> ls ..
+
+bin <DIR>
+fruit.txt 98  @B000
+fruit2.txt 94  @B000
+README 156  @B000
+man <DIR>
+docs <DIR>
+lib <DIR>
+src <DIR>
+8 entries
+/bin> cat /README ../README
+
+Y1/OS on the YACC1: a P8XFS v2 volume built by os/Makefile.
+LBA 0 boot block, LBA 1.. the OS (Y1OS.BIN), root directory at LBA 33, /BIN holds the programs.
+Y1/OS on the YACC1: a P8XFS v2 volume built by os/Makefile.
+LBA 0 boot block, LBA 1.. the OS (Y1OS.BIN), root directory at LBA 33, /BIN holds the programs.
+/bin> cd ..
+
+/> wc /README
+
+2 29 156
+/> wc
+
+2 3 18
+/> 
+
+/> cat
+
+filter line
+/> 
+
+/> cp /README /copy.txt
+
+/> cat - copy.txt
+
+typed first
+Y1/OS on the YACC1: a P8XFS v2 volume built by os/Makefile.
+LBA 0 boot block, LBA 1.. the OS (Y1OS.BIN), root directory at LBA 33, /BIN holds the programs.
+/> 
+
+/> type copy.txt
+
+Y1/OS on the YACC1: a P8XFS v2 volume built by os/Makefile.
+LBA 0 boot block, LBA 1.. the OS (Y1OS.BIN), root directory at LBA 33, /BIN holds the programs.
+/> ls
+
+bin <DIR>
+fruit.txt 98  @B000
+fruit2.txt 94  @B000
+README 156  @B000
+man <DIR>
+docs <DIR>
+lib <DIR>
+src <DIR>
+copy.txt 156  @B000
+9 entries
+/> exit
+
+bye
+>

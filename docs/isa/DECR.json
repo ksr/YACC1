@@ -1,0 +1,120 @@
+{
+ "signal": [
+  {
+   "name": "uCODE CLK",
+   "wave": "p......"
+  },
+  {
+   "name": "step",
+   "wave": "=======",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  {},
+  {
+   "name": "-VMA",
+   "wave": "l......",
+   "phase": -0.05
+  },
+  {
+   "name": "-MEM-RD",
+   "wave": "l.h....",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "-REG-FUNC-RD",
+   "wave": "h.lhl.h",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-UP",
+   "wave": "h.lh...",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-DN",
+   "wave": "h....lh",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "LD-INS-REG",
+   "wave": "lhl....",
+   "phase": -0.05
+  },
+  {
+   "name": "UCODE-COUNT-RESET",
+   "wave": "l.....h",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "REG-RD-ID[3:0]",
+   "wave": "=...=..",
+   "phase": -0.05,
+   "data": [
+    "0",
+    "2"
+   ]
+  },
+  {},
+  {
+   "name": "ADDRESS BUS",
+   "wave": "=..=...",
+   "phase": -0.16999999999999998,
+   "data": [
+    "PC",
+    "PC+1"
+   ]
+  },
+  {
+   "name": "DATA BUS",
+   "wave": "=.z....",
+   "phase": -0.47,
+   "data": [
+    "M[PC]"
+   ]
+  },
+  {
+   "name": "IR",
+   "wave": "==.....",
+   "phase": -0.05,
+   "data": [
+    "IR",
+    "? ($5A)"
+   ]
+  },
+  {
+   "name": "ACC",
+   "wave": "=......",
+   "phase": -0.05,
+   "data": [
+    "ACC"
+   ]
+  },
+  {
+   "name": "PC (R0)",
+   "wave": "=..=...",
+   "phase": -0.05,
+   "data": [
+    "PC",
+    "PC+1"
+   ]
+  }
+ ],
+ "head": {
+  "text": "DECR Rn  (opcodes $58-$5F, drawn for R2 = $5A)  -  7 microcode steps",
+  "tick": 0
+ },
+ "config": {
+  "hscale": 2
+ }
+}

@@ -1,0 +1,59 @@
+# macOS / editors
+.DS_Store
+._*
+# Eagle autosave / backup files
+*.b#?
+*.s#?
+*.l#?
+# build products (the C tools and firmware are rebuilt by tools/verify_firmware.py in a scratch dir)
+__pycache__/
+*.o
+*.dSYM/
+build/
+dist/
+nbproject/private/
+# node packages (tools/kicad/package.json: npm install)
+node_modules/
+# KiCad local state
+*.kicad_prl
+*-backups/
+fp-info-cache
+# binaries built by the hand-written Makefiles
+/software/emulator/emulator
+/software/assembler/asm
+/software/assembler/build/
+/firmware/microcode/ucode-generator2/ucodegen
+/firmware/microcode/ucode-generator2/build/
+/software/disassembler/disasm2/disasm2
+/software/ubasic-c/ubasic-master/ubasic
+/tests/bus-tester-scripts/Gen Test Vectors/gen test vectors/gen
+tests/compiler/build/
+tests/ucemu/build/
+tests/os/*.got
+os/build/
+os/disk.img
+software/ucemu/y1ucemu
+/software/compiler/c/y1cc
+/software/compiler/c/y1cc16
+/software/compiler/c/cc[1-9]
+/software/compiler/c/cc[1-9]_16
+/software/compiler/c/cc[1-9]_s
+/software/compiler/c/y1ccp
+/software/compiler/c/y1ccp16
+/software/compiler/c/y1ccps
+# third-party files kept in ../private-resources/YACC1-D/ (same paths) since 2026-11-20, out of this public
+# repository: ignored here so a copy brought back is never committed by accident
+/docs/datasheets/*
+!/docs/datasheets/README.md
+/docs/references/*.pdf
+/archive/third-party/
+/archive/gen1-2015-2018/YACC1A/External Resources/
+# personal data kept in ../private-resources/YACC1-D/ (same path) since 2026-11-27 (tools/private_files.txt): a
+# licence or key file under archive/ is never committed here
+/archive/**/*.key
+/archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/
+/archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/
+/software/assembler/upstream/rcasm-2.2/
+/hardware/cards/video/docs/BYTE 6845.pdf
+/archive/gen1-2015-2018/YACC1A1/External Resources/
+/archive/gen1-2015-2018/YACC1A1/Data Sheets/

@@ -1,0 +1,196 @@
+site_name: YACC1 — Yet Another Custom CPU
+site_description: A hand-built 8-bit TTL computer, its microcode, ROM, operating system and C compiler.
+site_author: Ken Rother
+repo_url: https://github.com/ksr/YACC1    # the public copy (tools/public/README.md): the header's source button
+repo_name: ksr/YACC1
+edit_uri: ""                               # no "edit this page": the pages are copies made by stage.py
+docs_dir: stage
+site_dir: site
+use_directory_urls: true
+copyright: "YACC1 by Ken Rother — <a href=\"https://cottageworker.com\">cottageworker.com</a> · Email ken at cottage worker dot com"
+not_in_nav: |
+  /docs/isa/*.md
+hooks:
+  - hooks.py
+  - lastupdated.py                 # "Last updated <date>" at the foot of every page
+
+theme:
+  name: material
+  custom_dir: overrides           # the cottageworker.com bar at the top of every page
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: amber
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: amber
+      toggle: {icon: material/brightness-4, name: Light mode}
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc: {permalink: true}
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.details
+
+nav:
+  - "← cottageworker.com": https://cottageworker.com
+  - Home YACC1: index.md
+  - The machine:
+      - What is in it today: docs/system/MACHINE.md
+      - Architecture: docs/system/ARCHITECTURE.md
+      - The bus: docs/system/BUS.md
+      - Microcode: docs/system/MICROCODE.md
+      - Speed: docs/system/SPEED.md
+      - Disk OS plan: docs/system/OS-PLAN.md
+      - Build rules: hardware/BUILD-RULES.md
+      - Boards fabricated: hardware/FABRICATED.md
+      - Hardware tree: hardware/README.md
+  - Cards:
+      - Overview: docs/cards/README.md
+      - Backplane and bus: docs/cards/backplane.md
+      - Sequencer logic: docs/cards/sequencer-logic.md
+      - Sequencer memory: docs/cards/sequencer-memory.md
+      - ALU: docs/cards/alu.md
+      - Index registers: docs/cards/register.md
+      - Memory: docs/cards/memory.md
+      - I/O: docs/cards/io.md
+      - Video: docs/cards/video.md
+      - CompactFlash: docs/cards/cf.md
+      - Bus tester: docs/cards/bus-tester.md
+      - 16-byte switch ROM: docs/cards/mem-switch.md
+      - 16-byte RAM latch: docs/cards/mem-register.md
+      - Address + TMP (retired): docs/cards/address-tmp.md
+      - Protocard: docs/cards/protocard.md
+      - Real-time clock (planned): docs/cards/rtc.md
+  - Design reviews:
+      - Several cards, 2026-09-21:
+          - Mechanical pass, every board: hardware/reviews/mechanical-2026-09-21.md
+          - Datapath cards: hardware/reviews/datapath-2026-09-21.md
+          - Control paths and I/O: hardware/reviews/control-io-2026-09-21.md
+      - Backplane:
+          - V2.0 control paths and I/O (2026-09-21): hardware/bus/backplane/reviews/v2.0-control-io-2026-09-21.md
+          - V2.0 mechanical pass (2026-09-21): hardware/bus/backplane/reviews/v2.0-mechanical-2026-09-21.md
+      - Sequencer logic:
+          - V2.1 control paths and I/O (2026-09-21): hardware/cards/sequencer-logic/reviews/v2.1-control-io-2026-09-21.md
+          - V2.1 mechanical pass (2026-09-21): hardware/cards/sequencer-logic/reviews/v2.1-mechanical-2026-09-21.md
+      - Sequencer memory:
+          - V2.1 control paths and I/O (2026-09-21): hardware/cards/sequencer-memory/reviews/v2.1-control-io-2026-09-21.md
+          - V2.1 mechanical pass (2026-09-21): hardware/cards/sequencer-memory/reviews/v2.1-mechanical-2026-09-21.md
+          - EEPROM adaptor mechanical pass (2026-09-21): hardware/cards/sequencer-memory/reviews/eeprom-adaptor-mechanical-2026-09-21.md
+      - ALU:
+          - V3.2 datapath (2026-09-21): hardware/cards/alu/reviews/v3.2-datapath-2026-09-21.md
+          - V3.2 mechanical pass (2026-09-21): hardware/cards/alu/reviews/v3.2-mechanical-2026-09-21.md
+      - Index registers:
+          - V1.1 datapath (2026-09-21): hardware/cards/register/reviews/v1.1-datapath-2026-09-21.md
+          - V1.1 mechanical pass (2026-09-21): hardware/cards/register/reviews/v1.1-mechanical-2026-09-21.md
+      - Memory:
+          - V2.0 before the build (2026-10-23): hardware/cards/memory/reviews/v2.0.md
+          - V1.3 datapath (2026-09-21): hardware/cards/memory/reviews/v1.3-datapath-2026-09-21.md
+          - V1.3 mechanical pass (2026-09-21): hardware/cards/memory/reviews/v1.3-mechanical-2026-09-21.md
+      - I/O:
+          - V1.1 control paths and I/O (2026-09-21): hardware/cards/io/reviews/v1.1-control-io-2026-09-21.md
+          - V1.1 mechanical pass (2026-09-21): hardware/cards/io/reviews/v1.1-mechanical-2026-09-21.md
+      - Video:
+          - V1.1 control paths and I/O (2026-09-21): hardware/cards/video/reviews/v1.1-control-io-2026-09-21.md
+          - V1.1 mechanical pass (2026-09-21): hardware/cards/video/reviews/v1.1-mechanical-2026-09-21.md
+      - Bus tester:
+          - V1.1 control paths and I/O (2026-09-21): hardware/cards/bus-tester/reviews/v1.1-control-io-2026-09-21.md
+          - V3.1 mechanical pass (2026-09-21): hardware/cards/bus-tester/reviews/v3.1-mechanical-2026-09-21.md
+          - V1.1 mechanical pass (2026-09-21): hardware/cards/bus-tester/reviews/v1.1-mechanical-2026-09-21.md
+      - 16-byte switch ROM:
+          - V1.1 datapath, with the RAM latch (2026-09-21): hardware/cards/mem-switch/reviews/v1.1-datapath-2026-09-21.md
+          - V1.1 mechanical pass (2026-09-21): hardware/cards/mem-switch/reviews/v1.1-mechanical-2026-09-21.md
+      - 16-byte RAM latch:
+          - V1.0 datapath (2026-09-21): hardware/cards/mem-register/reviews/v1.0-datapath-2026-09-21.md
+          - V1.0 mechanical pass (2026-09-21): hardware/cards/mem-register/reviews/v1.0-mechanical-2026-09-21.md
+      - Protocard:
+          - V1.0 mechanical pass (2026-09-21): hardware/cards/protocard/reviews/v1.0-mechanical-2026-09-21.md
+      - Blank card:
+          - V3.2 mechanical pass (2026-09-21): hardware/bus/blank-card/reviews/v3.2-mechanical-2026-09-21.md
+          - V3.1 mechanical pass (2026-09-21): hardware/bus/blank-card/reviews/v3.1-mechanical-2026-09-21.md
+      - Bus template:
+          - V3.2 mechanical pass (2026-09-21): hardware/bus/bus-template/reviews/v3.2-mechanical-2026-09-21.md
+      - Bus jumpers:
+          - Horizontal V3.2 mechanical pass (2026-09-21): hardware/bus/bus-jumper-horizontal/reviews/v3.2-mechanical-2026-09-21.md
+          - Vertical V3.0 mechanical pass (2026-09-21): hardware/bus/bus-jumper-vertical/reviews/v3.0-mechanical-2026-09-21.md
+  - Programming:
+      - Overview: docs/programming/README.md
+      - Instruction set: docs/programming/ISA-REFERENCE.md
+      - Memory map: docs/programming/MEMORY-MAP.md
+      - I/O ports: docs/programming/IO-PORTS.md
+      - Monitor ROM: docs/programming/MONITOR.md
+      - Assembler: docs/programming/ASSEMBLER.md
+      - C compiler: docs/programming/C-COMPILER.md
+      - Y1/OS: docs/programming/OS.md
+      - Emulators: docs/programming/EMULATORS.md
+      - Tool chain: docs/programming/TOOLCHAIN.md
+  - Software:
+      - Y1/OS: os/README.md
+      - y1cc C compiler: software/compiler/README.md
+      - RC/asm assembler: software/assembler/README.md
+      - Instruction-level emulator: software/emulator/README.md
+      - Microcode emulator: software/ucemu/README.md
+      - Debugger (y1dbg): software/y1dbg/README.md
+      - Microcode disassembler: software/disassembler/README.md
+      - Firmware: firmware/README.md
+      - Arduino firmware: embedded/README.md
+      - Tools: tools/README.md
+      - Tests: tests/README.md
+  - Microcode diagrams:
+      - Timing diagrams: docs/isa/README.md
+      - Microcode review: docs/isa/MICROCODE-REVIEW.md
+      - Review notes: docs/isa/MICROCODE-REVIEW-NOTES.md
+  - Procedures:
+      - Overview: docs/procedures/README.md
+      - Bring-up: docs/procedures/BRING-UP.md
+      - Testing: docs/procedures/TESTING.md
+      - CompactFlash cards: docs/procedures/CF-CARD.md
+      - Video card bring-up: docs/procedures/VIDEO-BRINGUP.md
+      - Kermit file transfer: docs/procedures/KERMIT.md
+      - System build notes: docs/procedures/System Build Notes.md
+  - Bills of materials:
+      - Overview: docs/bom/README.md
+      - ALU: docs/bom/alu.md
+      - Backplane: docs/bom/backplane.md
+      - Bus tester: docs/bom/bus-tester.md
+      - EEPROM adaptor: docs/bom/eeprom-adaptor.md
+      - I/O: docs/bom/io.md
+      - Memory: docs/bom/memory.md
+      - Index registers: docs/bom/register.md
+      - Sequencer logic: docs/bom/sequencer-logic.md
+      - Sequencer memory: docs/bom/sequencer-memory.md
+      - Video: docs/bom/video.md
+      - Switch ROM: docs/bom/mem-switch.md
+      - RAM latch: docs/bom/mem-register.md
+  - Status and backlog: BACKLOG.md
+  - Working on the code: repository.md
+  - History and references:
+      - Claude the debugger: docs/stories/claude-the-debugger.md
+      - History: docs/history/README.md
+      - Status in 2021: docs/history/status-2021.md
+      - Readme in 2021: docs/history/readme-2021.md
+      - References: docs/references/README.md
+      - Datasheets: docs/datasheets/README.md
+      - Documentation plan: docs/DOC-PLAN.md
+
+# lastupdated.py: the source of each page stage.py generates (the others are their own repository file)
+extra:
+  last_updated_sources:
+    "docs/isa/": "docs/isa/{name}.svg"     # one page per timing diagram

@@ -1,0 +1,12 @@
+cat /fruit.txt | sort | UNIQ
+dir /bin | grep vi
+sort < /fruit.txt|UNIQ|wc > /p1.txt
+cat /p1.txt
+cat /fruit.txt | sort | UNIQ | head -2
+awk '/e/ {print $1 "|" $3}' /fruit.txt | tail -2
+cat /man/more | more | wc
+cat /man/more | more
+ 
+echo a | b | c | d | e
+| sort
+exit

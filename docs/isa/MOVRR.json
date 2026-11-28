@@ -1,0 +1,153 @@
+{
+ "signal": [
+  {
+   "name": "uCODE CLK",
+   "wave": "p..........."
+  },
+  {
+   "name": "step",
+   "wave": "============",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ]
+  },
+  {},
+  {
+   "name": "-VMA",
+   "wave": "l...........",
+   "phase": -0.05
+  },
+  {
+   "name": "-MEM-RD",
+   "wave": "l.hl.h......",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "-REG-FUNC-RD",
+   "wave": "h.lh.lhl....",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-FUNC-LD",
+   "wave": "h......l....",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-UP",
+   "wave": "h.lh.lh.....",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-RD-LO",
+   "wave": "h.......l..h",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-RD-HI",
+   "wave": "h.......l..h",
+   "phase": -0.05
+  },
+  {
+   "name": "REG-LD-LO",
+   "wave": "l........hl.",
+   "phase": -0.05
+  },
+  {
+   "name": "REG-LD-HI",
+   "wave": "l........hl.",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "LD-INS-REG",
+   "wave": "lhl.........",
+   "phase": -0.05
+  },
+  {
+   "name": "-2-BYTE-OPERAND-SEL",
+   "wave": "h......l....",
+   "phase": -0.05
+  },
+  {
+   "name": "OPERAND-CLK",
+   "wave": "l...hl......",
+   "phase": -0.05
+  },
+  {
+   "name": "UCODE-COUNT-RESET",
+   "wave": "l..........h",
+   "phase": -0.05
+  },
+  {},
+  {},
+  {
+   "name": "ADDRESS BUS",
+   "wave": "=..=..=...=.",
+   "phase": -0.16999999999999998,
+   "data": [
+    "PC",
+    "PC+1",
+    "PC+2",
+    "target"
+   ]
+  },
+  {
+   "name": "DATA BUS",
+   "wave": "=.z=.z..=.=z",
+   "phase": -0.47,
+   "data": [
+    "M[PC]",
+    "M[PC+1]",
+    "PC+2.lo",
+    "target.lo"
+   ]
+  },
+  {
+   "name": "IR",
+   "wave": "==..........",
+   "phase": -0.05,
+   "data": [
+    "IR",
+    "MOVRR ($0F)"
+   ]
+  },
+  {
+   "name": "ACC",
+   "wave": "=...........",
+   "phase": -0.05,
+   "data": [
+    "ACC"
+   ]
+  },
+  {
+   "name": "PC (R0)",
+   "wave": "=..=..=...=.",
+   "phase": -0.05,
+   "data": [
+    "PC",
+    "PC+1",
+    "PC+2",
+    "target"
+   ]
+  }
+ ],
+ "head": {
+  "text": "MOVRR  (opcode $0F)  -  12 microcode steps",
+  "tick": 0
+ },
+ "config": {
+  "hscale": 2
+ }
+}

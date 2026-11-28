@@ -1,0 +1,23 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+
+/> rdn r /rf 5
+
+rdn r: 40973 bytes in 184 READNs, ok
+/> rdn k /rf 5
+
+rdn k: 70 READNs after SEEKs, ok
+/> rdn r /rf 5
+
+rdn r: 40973 bytes in 184 READNs, ok
+/> rdn w /rg 6 3
+
+rdn w: 3085 bytes, read back ok
+/> rdn 2 /rf 5 /rg 6
+
+rdn 2: 372 READNs, ok
+/> exit
+
+bye
+>

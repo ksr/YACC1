@@ -1,0 +1,22 @@
+sh /a.sh
+sh /c.sh
+sh /d.sh
+sh /e.sh
+shx /f.sh
+sh /g.sh
+cd /
+f.sh
+sh /bin
+sh /nope
+shx /nope.sh
+sh /h.sh
+dep 4ffe 01
+nosuch > /e.out
+cat /nope > /e2.out
+dep 4ffe 00
+type /e.out
+type /e2.out
+nosuch
+sh /p1.sh
+sh /q1.sh
+exit

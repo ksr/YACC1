@@ -1,0 +1,117 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+
+/> load /bin/hello
+
+loaded 146 bytes at $5000
+/> mkdir t
+
+/> load /bin/hello
+
+loaded 146 bytes at $5000
+/> dir
+
+    156  README  @B000
+         bin/
+         docs/
+     98  fruit.txt  @B000
+     94  fruit2.txt  @B000
+         lib/
+         man/
+         src/
+         t/
+/> cd t
+
+/t> save h.bin 5000 20
+
+saved 32 bytes
+/t> dir
+
+     32  h.bin  @5000
+/t> mkdir sub
+
+/t> dir
+
+     32  h.bin  @5000
+         sub/
+/t> rmdir /t
+
+not an empty directory
+/t> rmdir sub
+
+/t> cd ..
+
+/> cp /README /t/copy.txt
+
+/> cat /t/copy.txt
+
+Y1/OS on the YACC1: a P8XFS v2 volume built by os/Makefile.
+LBA 0 boot block, LBA 1.. the OS (Y1OS.BIN), root directory at LBA 33, /BIN holds the programs.
+/> ren /t/copy.txt keep.txt
+
+/> ren /t/keep.txt keep.txt
+
+cannot rename
+/> dir /t
+
+     32  h.bin  @5000
+    156  keep.txt  @B000
+/> del /t/h.bin
+
+/> del /t/h.bin
+
+del: not a file: /t/h.bin
+/> dir /t
+
+    156  keep.txt  @B000
+/> rmdir /t
+
+not an empty directory
+/> del /README
+
+/> dir
+
+         bin/
+         docs/
+     98  fruit.txt  @B000
+     94  fruit2.txt  @B000
+         lib/
+         man/
+         src/
+         t/
+/> mkdir /t2
+
+/> cp /bin/hello /t2/hello
+
+/> cd /t2
+
+/t2> hello x y
+
+hello from /bin/hello
+args: x y
+/t2> run /t2/hello 1 2 3
+
+hello from /bin/hello
+args: 1 2 3
+/t2> cd /
+
+/> save /saved.bin 5000 84
+
+saved 132 bytes
+/> mkdir /t2
+
+cannot mkdir
+/> load /bin/hello
+
+loaded 146 bytes at $5000
+/> save /t2/hello 5000 10
+
+saved 16 bytes
+/> dir /t2
+
+     16  hello  @5000
+/> exit
+
+bye
+>

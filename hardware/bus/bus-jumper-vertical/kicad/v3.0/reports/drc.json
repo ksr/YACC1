@@ -1,0 +1,220 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-23T17:36:49",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "bus-jumper-vertical-v3.0.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed (keepout area of X4)",
+            "items": [
+                {
+                    "description": "NPTH pad of X4",
+                    "pos": {
+                        "x": 78.3002,
+                        "y": 21.8451
+                    },
+                    "uuid": "3a2166b7-cbf7-487a-8535-a821b9747a5b"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X4)",
+            "items": [
+                {
+                    "description": "NPTH pad of X4",
+                    "pos": {
+                        "x": 78.3002,
+                        "y": 111.8449
+                    },
+                    "uuid": "b48321b7-a46e-4b24-9baf-6a37ca578a95"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X3)",
+            "items": [
+                {
+                    "description": "NPTH pad of X3",
+                    "pos": {
+                        "x": 17.3402,
+                        "y": 21.8451
+                    },
+                    "uuid": "8d572364-dc03-4ede-b649-1e30cd0d08f4"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X3)",
+            "items": [
+                {
+                    "description": "NPTH pad of X3",
+                    "pos": {
+                        "x": 17.3402,
+                        "y": 111.8449
+                    },
+                    "uuid": "4991b19a-c1ba-4e4b-bfac-641ced38d222"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Footprint 'MABC96R' does not match copy in library 'bus-jumper-vertical-v3.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X4",
+                    "pos": {
+                        "x": 78.605,
+                        "y": 66.845
+                    },
+                    "uuid": "42263e17-bcf4-4352-ae57-b9e77266b33e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MABC96R' does not match copy in library 'bus-jumper-vertical-v3.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X3",
+                    "pos": {
+                        "x": 17.645,
+                        "y": 66.845
+                    },
+                    "uuid": "5e5467e1-d1ea-4e7f-8368-a6dadf65d907"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of JP1 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.839,
+                        "y": 112.565
+                    },
+                    "uuid": "bc9b3a94-2458-4026-8945-a6ec4bd2274c"
+                },
+                {
+                    "description": "PTH pad 2 [V1] of JP1",
+                    "pos": {
+                        "x": 46.855,
+                        "y": 113.835
+                    },
+                    "uuid": "d1099ed7-a21b-4b7b-93f2-a76fc49306f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of JP1 on F.Silkscreen",
+                    "pos": {
+                        "x": 45.839,
+                        "y": 115.105
+                    },
+                    "uuid": "d09c2c55-3eb8-4306-b261-d510703e6da8"
+                },
+                {
+                    "description": "PTH pad 2 [V1] of JP1",
+                    "pos": {
+                        "x": 46.855,
+                        "y": 113.835
+                    },
+                    "uuid": "d1099ed7-a21b-4b7b-93f2-a76fc49306f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of JP1 on F.Silkscreen",
+                    "pos": {
+                        "x": 48.379,
+                        "y": 112.565
+                    },
+                    "uuid": "55d89e35-86c2-48f4-b600-0ae3175c017a"
+                },
+                {
+                    "description": "PTH pad 1 [V2] of JP1",
+                    "pos": {
+                        "x": 49.395,
+                        "y": 113.835
+                    },
+                    "uuid": "6bd9e820-d210-436f-9a69-11f0bfaff383"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of JP1 on F.Silkscreen",
+                    "pos": {
+                        "x": 48.379,
+                        "y": 115.105
+                    },
+                    "uuid": "6d2f6946-bc47-4809-b363-fedc9ec05ebf"
+                },
+                {
+                    "description": "PTH pad 1 [V2] of JP1",
+                    "pos": {
+                        "x": 49.395,
+                        "y": 113.835
+                    },
+                    "uuid": "6bd9e820-d210-436f-9a69-11f0bfaff383"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

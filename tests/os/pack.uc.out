@@ -1,0 +1,130 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+
+/> mkdir /pk
+
+/> echo gone > /pk/g.txt
+
+/> mkdir /pk/sub
+
+/> cp /docs/y1cc.md /pk/sub/y1cc.md
+
+/> echo one > /pk/log
+
+/> mkdir /pk/sub/deep
+
+/> cp /docs/mddemo.md /pk/sub/deep/md.md
+
+/> cp /bin/hello /pk/sub/h
+
+/> mkdir /pk/empty
+
+/> echo alpha > /pk/a.txt
+
+/> echo two >> /pk/log
+
+/> del /pk/g.txt
+
+/> rmdir /pk/empty
+
+/> echo alpha2 > /pk/a.txt
+
+/> sort /fruit.txt | UNIQ > /pk/u.txt
+
+/> del /fruit2.txt
+
+/> cd /pk/sub
+
+/pk/sub> pack
+
+pack: N sectors reclaimed, free pointer N (was N)
+pack: N files and N directories moved
+/pk/sub> pwd
+
+/pk/sub
+/pk/sub> dir
+
+         deep/
+    146  h  @5000
+  73334  y1cc.md  @B000
+/pk/sub> cd deep
+
+/pk/sub/deep> dir
+
+    549  md.md  @B000
+/pk/sub/deep> cd ..
+
+/pk/sub> cd ..
+
+/pk> pwd
+
+/pk
+/pk> dir
+
+      7  a.txt
+      8  log
+         sub/
+     69  u.txt
+/pk> cat log
+
+one
+two
+/pk> cat a.txt
+
+alpha2
+/pk> cat u.txt
+
+apple 3 red
+banana 12 yellow
+cherry 40 red
+fig 7 purple
+pear 5 green
+/pk> cmp /pk/sub/y1cc.md /docs/y1cc.md
+
+/pk> cmp /pk/sub/deep/md.md /docs/mddemo.md
+
+/pk> run /pk/sub/h 1 2
+
+hello from /bin/hello
+args: 1 2
+/pk> head -3 /man/pack
+
+NAME
+    pack - compact the volume, reclaiming dead sectors
+
+/pk> echo new > /pk/new.txt
+
+/pk> cat /pk/new.txt
+
+new
+/pk> pack > /x.txt
+
+pack: not with < > >> or a pipe (a redirect file is open)
+/pk> cat /fruit.txt | pack
+
+pack: not with < > >> or a pipe (a redirect file is open)
+/pk> pack < /fruit.txt
+
+pack: not with < > >> or a pipe (a redirect file is open)
+/pk> del /x.txt
+
+/pk> echo mid > /pk/sub/deep/mid.txt
+
+/pk> cd /
+
+/> pack
+
+pack: 2 sectors reclaimed, free pointer N (was N)
+pack: 1 files and 0 directories moved
+/> echo last > /pk/sub/deep/last.txt
+
+/> dir /pk/sub/deep
+
+      5  last.txt
+    549  md.md  @B000
+      4  mid.txt
+/> exit
+
+bye
+>

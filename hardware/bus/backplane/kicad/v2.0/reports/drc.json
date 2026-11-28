@@ -1,0 +1,2675 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-23T17:36:18",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "backplane-v2.0.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed (keepout area of X6)",
+            "items": [
+                {
+                    "description": "NPTH pad of X6",
+                    "pos": {
+                        "x": 295.968407,
+                        "y": 232.496867
+                    },
+                    "uuid": "e423771f-83d1-4f53-afda-86bdf10a98ee"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X6)",
+            "items": [
+                {
+                    "description": "NPTH pad of X6",
+                    "pos": {
+                        "x": 232.316351,
+                        "y": 296.148923
+                    },
+                    "uuid": "06ef9fa3-b594-40a3-a1ad-94fdcf388cc2"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X4)",
+            "items": [
+                {
+                    "description": "NPTH pad of X4",
+                    "pos": {
+                        "x": 232.552385,
+                        "y": 28.397548
+                    },
+                    "uuid": "80f48a32-fb19-4f3f-86ab-66d077d2f759"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X4)",
+            "items": [
+                {
+                    "description": "NPTH pad of X4",
+                    "pos": {
+                        "x": 296.204441,
+                        "y": 92.049604
+                    },
+                    "uuid": "2e9c2763-dbf5-4c4c-80db-242b31a0a080"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X3)",
+            "items": [
+                {
+                    "description": "NPTH pad of X3",
+                    "pos": {
+                        "x": 117.467393,
+                        "y": 18.001003
+                    },
+                    "uuid": "097d099e-5e86-4351-a176-596370a4a5e4"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X3)",
+            "items": [
+                {
+                    "description": "NPTH pad of X3",
+                    "pos": {
+                        "x": 207.484993,
+                        "y": 18.001003
+                    },
+                    "uuid": "a81a2191-9f6f-47f2-bc28-778f7dc271d5"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X8)",
+            "items": [
+                {
+                    "description": "NPTH pad of X8",
+                    "pos": {
+                        "x": 306.951383,
+                        "y": 117.467393
+                    },
+                    "uuid": "fb2d8a63-03a2-4c0e-aa08-ef09432094bb"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X8)",
+            "items": [
+                {
+                    "description": "NPTH pad of X8",
+                    "pos": {
+                        "x": 306.951383,
+                        "y": 207.484993
+                    },
+                    "uuid": "ffa8bbf1-4290-4d6d-866e-e5afae958bef"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X7)",
+            "items": [
+                {
+                    "description": "NPTH pad of X7",
+                    "pos": {
+                        "x": 91.865651,
+                        "y": 296.648535
+                    },
+                    "uuid": "3a2019ab-2028-4262-bf6a-c17057f6b578"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X7)",
+            "items": [
+                {
+                    "description": "NPTH pad of X7",
+                    "pos": {
+                        "x": 28.213595,
+                        "y": 232.996479
+                    },
+                    "uuid": "121c99d5-fde3-485c-8a71-bf631f399c16"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X1)",
+            "items": [
+                {
+                    "description": "NPTH pad of X1",
+                    "pos": {
+                        "x": 18.001003,
+                        "y": 207.484993
+                    },
+                    "uuid": "3abb9504-e146-42ef-b1f8-14270d3980f0"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X1)",
+            "items": [
+                {
+                    "description": "NPTH pad of X1",
+                    "pos": {
+                        "x": 18.001003,
+                        "y": 117.467393
+                    },
+                    "uuid": "4348cc46-6f8b-4388-8391-bf695adf31be"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X5)",
+            "items": [
+                {
+                    "description": "NPTH pad of X5",
+                    "pos": {
+                        "x": 28.431488,
+                        "y": 92.48196
+                    },
+                    "uuid": "24365437-bfb5-4202-91f5-1b07d40d9945"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X5)",
+            "items": [
+                {
+                    "description": "NPTH pad of X5",
+                    "pos": {
+                        "x": 92.083544,
+                        "y": 28.829904
+                    },
+                    "uuid": "18212a80-f8ae-46b3-87d1-9251a56f309f"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X2)",
+            "items": [
+                {
+                    "description": "NPTH pad of X2",
+                    "pos": {
+                        "x": 207.484993,
+                        "y": 306.951383
+                    },
+                    "uuid": "5d996f8f-8755-4148-853e-39e82c13f84a"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X2)",
+            "items": [
+                {
+                    "description": "NPTH pad of X2",
+                    "pos": {
+                        "x": 117.467393,
+                        "y": 306.951383
+                    },
+                    "uuid": "5d7007e7-78d9-437d-a932-f85fc6a0e2fb"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1270 mm; actual 0.0496 mm)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C1",
+                    "pos": {
+                        "x": 33.090275,
+                        "y": 200.422114
+                    },
+                    "uuid": "233ba158-e42b-4aae-94d1-90b4d6204654"
+                },
+                {
+                    "description": "Track [SIG9] on In2.Cu, length 37.7171 mm",
+                    "pos": {
+                        "x": 47.541193,
+                        "y": 213.276193
+                    },
+                    "uuid": "96ee4096-c634-4d58-85f7-89c92fdcaf8e"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and SIG54)",
+            "items": [
+                {
+                    "description": "PTH pad - [GND] of C3",
+                    "pos": {
+                        "x": 200.857908,
+                        "y": 296.724214
+                    },
+                    "uuid": "a9dbe0fc-c506-44e2-a62f-d38c2efbee8e"
+                },
+                {
+                    "description": "Track [SIG54] on In1.Cu, length 21.5526 mm",
+                    "pos": {
+                        "x": 199.941193,
+                        "y": 299.001193
+                    },
+                    "uuid": "dbb07a5b-7e73-4213-9ffd-1d770ea9b44a"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG4)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C2",
+                    "pos": {
+                        "x": 97.398041,
+                        "y": 281.021982
+                    },
+                    "uuid": "6a3ffa5c-de07-4041-beca-d3c4457930e3"
+                },
+                {
+                    "description": "Track [SIG4] on In2.Cu, length 8.2550 mm",
+                    "pos": {
+                        "x": 96.436193,
+                        "y": 274.236193
+                    },
+                    "uuid": "cf7ebc4e-3f1b-46d5-930a-f22deb03b0ff"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG7)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C6",
+                    "pos": {
+                        "x": 226.56606,
+                        "y": 43.468169
+                    },
+                    "uuid": "693c1644-e6fe-45d9-8f60-ef788e684012"
+                },
+                {
+                    "description": "Track [SIG7] on In1.Cu, length 23.4950 mm",
+                    "pos": {
+                        "x": 218.991193,
+                        "y": 42.461193
+                    },
+                    "uuid": "e81d1380-57c2-44d5-8d19-a30d2edcd45b"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1270 mm; actual 0.0364 mm)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C7",
+                    "pos": {
+                        "x": 123.414347,
+                        "y": 32.9362
+                    },
+                    "uuid": "5bd29bab-1e7f-4f4f-a7ab-d58bf6786e9a"
+                },
+                {
+                    "description": "Track [SIG13] on In1.Cu, length 19.7566 mm",
+                    "pos": {
+                        "x": 118.026193,
+                        "y": 36.746193
+                    },
+                    "uuid": "9c2475f8-af72-4085-ba27-bdbce08f0f65"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG25)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C5",
+                    "pos": {
+                        "x": 291.798286,
+                        "y": 124.376193
+                    },
+                    "uuid": "0e2065f2-ab6c-4a7a-9258-7661a338f7ec"
+                },
+                {
+                    "description": "Track [SIG25] on In2.Cu, length 2.5400 mm",
+                    "pos": {
+                        "x": 292.651193,
+                        "y": 123.741193
+                    },
+                    "uuid": "de9084f7-9ba9-4a59-a631-5aa8496d8fd7"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG25)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C5",
+                    "pos": {
+                        "x": 291.798286,
+                        "y": 124.376193
+                    },
+                    "uuid": "0e2065f2-ab6c-4a7a-9258-7661a338f7ec"
+                },
+                {
+                    "description": "Track [SIG25] on In2.Cu, length 0.8980 mm",
+                    "pos": {
+                        "x": 292.016193,
+                        "y": 123.106193
+                    },
+                    "uuid": "ed4c3612-b0ac-4925-8143-eb771c696885"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and SIG34)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of GND0",
+                    "pos": {
+                        "x": 24.046187,
+                        "y": 214.546186
+                    },
+                    "uuid": "307ebbc2-dc72-4c9d-893a-13ed51bf414d"
+                },
+                {
+                    "description": "Track [SIG34] on In1.Cu, length 0.6350 mm",
+                    "pos": {
+                        "x": 22.141193,
+                        "y": 215.181193
+                    },
+                    "uuid": "6fc7aeb6-a9b2-4038-beb4-fc0021c52ccd"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and SIG34)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of GND0",
+                    "pos": {
+                        "x": 24.046187,
+                        "y": 214.546186
+                    },
+                    "uuid": "307ebbc2-dc72-4c9d-893a-13ed51bf414d"
+                },
+                {
+                    "description": "Track [SIG34] on In1.Cu, length 11.6743 mm",
+                    "pos": {
+                        "x": 22.141193,
+                        "y": 214.546193
+                    },
+                    "uuid": "c5e0fced-8cf0-475a-807f-f2be2857afcb"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and SIG34)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [GND] of GND0",
+                    "pos": {
+                        "x": 24.046187,
+                        "y": 214.546186
+                    },
+                    "uuid": "307ebbc2-dc72-4c9d-893a-13ed51bf414d"
+                },
+                {
+                    "description": "Track [SIG34] on In1.Cu, length 3.5921 mm",
+                    "pos": {
+                        "x": 24.681193,
+                        "y": 217.721193
+                    },
+                    "uuid": "d0af0c79-bdf4-4996-b358-e7bd62bad28b"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and SIG2)",
+            "items": [
+                {
+                    "description": "PTH pad - [GND] of C2",
+                    "pos": {
+                        "x": 93.805939,
+                        "y": 284.614084
+                    },
+                    "uuid": "49e8a8e5-0964-4dc2-b65a-d4602aeddf62"
+                },
+                {
+                    "description": "Track [SIG2] on In2.Cu, length 6.2862 mm",
+                    "pos": {
+                        "x": 98.341193,
+                        "y": 290.111193
+                    },
+                    "uuid": "b0220b61-497d-4c7b-87e2-67abbe8c9e2a"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets GND and SIG2)",
+            "items": [
+                {
+                    "description": "PTH pad - [GND] of C2",
+                    "pos": {
+                        "x": 93.805939,
+                        "y": 284.614084
+                    },
+                    "uuid": "49e8a8e5-0964-4dc2-b65a-d4602aeddf62"
+                },
+                {
+                    "description": "Track [SIG2] on In2.Cu, length 1.9050 mm",
+                    "pos": {
+                        "x": 93.896193,
+                        "y": 285.666193
+                    },
+                    "uuid": "c94deeb9-b693-4733-9b62-c5ba49894884"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.1270 mm; actual 0.0496 mm)",
+            "items": [
+                {
+                    "description": "PTH pad - [GND] of C7",
+                    "pos": {
+                        "x": 123.414347,
+                        "y": 27.8562
+                    },
+                    "uuid": "380f5ea7-e830-457f-9e21-188671dec688"
+                },
+                {
+                    "description": "Track [SIG5] on In1.Cu, length 13.4704 mm",
+                    "pos": {
+                        "x": 119.931193,
+                        "y": 32.936193
+                    },
+                    "uuid": "ba413ff3-dfed-4563-bb9a-72f1af9ee81f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets SIG8 and GND)",
+            "items": [
+                {
+                    "description": "Track [SIG8] on In2.Cu, length 2.5400 mm",
+                    "pos": {
+                        "x": 285.031193,
+                        "y": 229.786193
+                    },
+                    "uuid": "42fd75c3-42ac-4e51-b2b2-48acb71d1cf7"
+                },
+                {
+                    "description": "PTH pad - [GND] of C4",
+                    "pos": {
+                        "x": 284.024212,
+                        "y": 230.992369
+                    },
+                    "uuid": "76219e05-ba42-48e8-8dc8-178b885d3b47"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG29)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C2",
+                    "pos": {
+                        "x": 97.398041,
+                        "y": 281.021982
+                    },
+                    "uuid": "6a3ffa5c-de07-4041-beca-d3c4457930e3"
+                },
+                {
+                    "description": "Track [SIG29] on In1.Cu, length 8.2550 mm",
+                    "pos": {
+                        "x": 101.516193,
+                        "y": 279.951193
+                    },
+                    "uuid": "af495cf0-59ca-4e10-abcc-2e68a6321225"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets SIG32 and 5V)",
+            "items": [
+                {
+                    "description": "Track [SIG32] on In1.Cu, length 11.6743 mm",
+                    "pos": {
+                        "x": 29.126193,
+                        "y": 223.436193
+                    },
+                    "uuid": "793ff6b2-8851-43c0-a732-a621500d0c8b"
+                },
+                {
+                    "description": "PTH pad 1 [5V] of UNK5V0",
+                    "pos": {
+                        "x": 27.85619,
+                        "y": 224.706186
+                    },
+                    "uuid": "c857fd09-4f55-447c-8ccd-c03f6acdd8c6"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG32)",
+            "items": [
+                {
+                    "description": "PTH pad 1 [5V] of UNK5V0",
+                    "pos": {
+                        "x": 27.85619,
+                        "y": 224.706186
+                    },
+                    "uuid": "c857fd09-4f55-447c-8ccd-c03f6acdd8c6"
+                },
+                {
+                    "description": "Track [SIG32] on In1.Cu, length 5.0800 mm",
+                    "pos": {
+                        "x": 34.206193,
+                        "y": 223.436193
+                    },
+                    "uuid": "d84565ab-60f8-4e7e-a45c-84236d29d907"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets 5V and SIG47)",
+            "items": [
+                {
+                    "description": "PTH pad + [5V] of C6",
+                    "pos": {
+                        "x": 226.56606,
+                        "y": 43.468169
+                    },
+                    "uuid": "693c1644-e6fe-45d9-8f60-ef788e684012"
+                },
+                {
+                    "description": "Track [SIG47] on In2.Cu, length 6.2862 mm",
+                    "pos": {
+                        "x": 227.881193,
+                        "y": 46.271193
+                    },
+                    "uuid": "f8299d45-0a1d-4e58-bcbf-f410b73757e0"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets SIG68 and 5V)",
+            "items": [
+                {
+                    "description": "Track [SIG68] on In2.Cu, length 4.4901 mm",
+                    "pos": {
+                        "x": 199.306193,
+                        "y": 294.556193
+                    },
+                    "uuid": "2be1dc25-51c7-42ef-93a4-a50c713d032a"
+                },
+                {
+                    "description": "PTH pad + [5V] of C3",
+                    "pos": {
+                        "x": 200.857908,
+                        "y": 291.644214
+                    },
+                    "uuid": "c73181a2-c2a0-42ca-89d7-d86ef126d633"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X6",
+                    "pos": {
+                        "x": 264.357905,
+                        "y": 264.538421
+                    },
+                    "uuid": "01053a71-a865-4f46-a587-e822bd7bed31"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X4",
+                    "pos": {
+                        "x": 264.593939,
+                        "y": 60.00805
+                    },
+                    "uuid": "27368767-652f-4fa8-829d-0d382c40f57c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X3",
+                    "pos": {
+                        "x": 162.476193,
+                        "y": 17.696203
+                    },
+                    "uuid": "50a8a9d9-a739-4d07-8c31-fccc793c5304"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X8",
+                    "pos": {
+                        "x": 307.256183,
+                        "y": 162.476193
+                    },
+                    "uuid": "64a4361d-5636-4a3c-bbcc-d4225903eb9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X7",
+                    "pos": {
+                        "x": 59.824097,
+                        "y": 265.038033
+                    },
+                    "uuid": "805172ff-ef7a-4c1e-b08b-dc78f664bbd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X1",
+                    "pos": {
+                        "x": 17.696203,
+                        "y": 162.476193
+                    },
+                    "uuid": "acad7b01-ea5d-4e3d-b3db-c5c8fae67432"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X5",
+                    "pos": {
+                        "x": 60.04199,
+                        "y": 60.440406
+                    },
+                    "uuid": "b1a2dfe3-166f-4ce8-a814-efafd904a134"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v2.0-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X2",
+                    "pos": {
+                        "x": 162.476193,
+                        "y": 307.256183
+                    },
+                    "uuid": "b63c6bc8-1380-4f76-b42c-c809202fdb10"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (a)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 304.208183
+                    },
+                    "uuid": "f4187c21-61f7-45ae-a274-c06dc5a5775f"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 132.631193,
+                        "y": 303.446183
+                    },
+                    "uuid": "fa4c21bc-aefe-4bd2-a3be-9257e6261f58"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (32)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 305.478183
+                    },
+                    "uuid": "0864bf57-763f-49b9-b754-027f870cef6a"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 132.631193,
+                        "y": 303.446183
+                    },
+                    "uuid": "fa4c21bc-aefe-4bd2-a3be-9257e6261f58"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 120.312193,
+                        "y": 303.827183
+                    },
+                    "uuid": "7404905c-7323-485d-adf7-02be1d49ee4f"
+                },
+                {
+                    "description": "Footprint text of X2 (a)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 304.208183
+                    },
+                    "uuid": "f4187c21-61f7-45ae-a274-c06dc5a5775f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (32)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 305.478183
+                    },
+                    "uuid": "0864bf57-763f-49b9-b754-027f870cef6a"
+                },
+                {
+                    "description": "Footprint text of X2 (a)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 304.208183
+                    },
+                    "uuid": "f4187c21-61f7-45ae-a274-c06dc5a5775f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 204.640193,
+                        "y": 303.827183
+                    },
+                    "uuid": "0ad43874-792a-4083-8d30-ebb47ef487a0"
+                },
+                {
+                    "description": "Footprint text of X2 (a)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 304.208183
+                    },
+                    "uuid": "f4187c21-61f7-45ae-a274-c06dc5a5775f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (c)",
+                    "pos": {
+                        "x": 119.623193,
+                        "y": 309.493183
+                    },
+                    "uuid": "3aba052f-26c8-4692-b6af-37fe817f8f21"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 119.931193,
+                        "y": 308.399183
+                    },
+                    "uuid": "809e1a9a-c5fa-46f9-b5da-8b825268bf97"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 119.931193,
+                        "y": 303.446183
+                    },
+                    "uuid": "47d19bab-8da8-4779-ab25-371db46812dd"
+                },
+                {
+                    "description": "Footprint text of X2 (a)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 304.208183
+                    },
+                    "uuid": "f4187c21-61f7-45ae-a274-c06dc5a5775f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 205.021193,
+                        "y": 303.446183
+                    },
+                    "uuid": "61ba2b0c-661c-45e2-b364-2f6252cde1be"
+                },
+                {
+                    "description": "Footprint text of X2 (A)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 304.208183
+                    },
+                    "uuid": "e0846467-ccec-4314-a2c1-87f5e4438a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 205.021193,
+                        "y": 303.446183
+                    },
+                    "uuid": "61ba2b0c-661c-45e2-b364-2f6252cde1be"
+                },
+                {
+                    "description": "Footprint text of X2 (1B)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 305.478183
+                    },
+                    "uuid": "71fb049c-8331-4d7e-950b-c48ce73c9d12"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (C)",
+                    "pos": {
+                        "x": 204.386193,
+                        "y": 309.923183
+                    },
+                    "uuid": "475b232f-17a4-4f63-9fc4-e1d81f689ced"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 203.370193,
+                        "y": 308.145183
+                    },
+                    "uuid": "88752e99-ab8b-4539-ad87-ad02f3943cb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (C)",
+                    "pos": {
+                        "x": 204.386193,
+                        "y": 309.923183
+                    },
+                    "uuid": "475b232f-17a4-4f63-9fc4-e1d81f689ced"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 203.751193,
+                        "y": 311.066183
+                    },
+                    "uuid": "a6b561fb-0e98-43ee-bbb4-158886d094e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (32)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 305.478183
+                    },
+                    "uuid": "0864bf57-763f-49b9-b754-027f870cef6a"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 120.312193,
+                        "y": 303.827183
+                    },
+                    "uuid": "7404905c-7323-485d-adf7-02be1d49ee4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (32)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 305.478183
+                    },
+                    "uuid": "0864bf57-763f-49b9-b754-027f870cef6a"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 119.931193,
+                        "y": 303.446183
+                    },
+                    "uuid": "47d19bab-8da8-4779-ab25-371db46812dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (32)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 305.478183
+                    },
+                    "uuid": "0864bf57-763f-49b9-b754-027f870cef6a"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 204.640193,
+                        "y": 303.827183
+                    },
+                    "uuid": "0ad43874-792a-4083-8d30-ebb47ef487a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (32)",
+                    "pos": {
+                        "x": 120.693193,
+                        "y": 305.478183
+                    },
+                    "uuid": "0864bf57-763f-49b9-b754-027f870cef6a"
+                },
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 119.931193,
+                        "y": 305.605183
+                    },
+                    "uuid": "8a52c841-ed57-403e-b4c7-8f6db890fea8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 204.640193,
+                        "y": 303.827183
+                    },
+                    "uuid": "0ad43874-792a-4083-8d30-ebb47ef487a0"
+                },
+                {
+                    "description": "Footprint text of X2 (A)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 304.208183
+                    },
+                    "uuid": "e0846467-ccec-4314-a2c1-87f5e4438a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (1B)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 305.478183
+                    },
+                    "uuid": "71fb049c-8331-4d7e-950b-c48ce73c9d12"
+                },
+                {
+                    "description": "Footprint text of X2 (A)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 304.208183
+                    },
+                    "uuid": "e0846467-ccec-4314-a2c1-87f5e4438a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X2 on F.Silkscreen",
+                    "pos": {
+                        "x": 204.640193,
+                        "y": 303.827183
+                    },
+                    "uuid": "0ad43874-792a-4083-8d30-ebb47ef487a0"
+                },
+                {
+                    "description": "Footprint text of X2 (1B)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 305.478183
+                    },
+                    "uuid": "71fb049c-8331-4d7e-950b-c48ce73c9d12"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X4 (DIN41612 -C)",
+                    "pos": {
+                        "x": 260.552824,
+                        "y": 64.049165
+                    },
+                    "uuid": "61cf9024-85c7-484f-b591-a57e96ad0546"
+                },
+                {
+                    "description": "Segment of X4 on F.Silkscreen",
+                    "pos": {
+                        "x": 293.869574,
+                        "y": 96.8271
+                    },
+                    "uuid": "7724ef45-42f2-4139-9549-0b3ee74e4f37"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X3 on F.Silkscreen",
+                    "pos": {
+                        "x": 209.212193,
+                        "y": 23.030203
+                    },
+                    "uuid": "15d342dc-95c9-41da-bcda-c363cd98d1d3"
+                },
+                {
+                    "description": "Footprint text of X3 (DIN41612 -C)",
+                    "pos": {
+                        "x": 162.476193,
+                        "y": 23.411203
+                    },
+                    "uuid": "b5b0e0c1-5af7-419f-897f-d9e5e7a5db2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 28.932016,
+                        "y": 235.762398
+                    },
+                    "uuid": "2cb1ea34-2778-4ecf-8e4c-97cc3fc4d940"
+                },
+                {
+                    "description": "Footprint text of X7 (c)",
+                    "pos": {
+                        "x": 27.940652,
+                        "y": 236.318184
+                    },
+                    "uuid": "3cc34c28-f340-4184-9c3e-dd3077832e6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (32)",
+                    "pos": {
+                        "x": 31.53629,
+                        "y": 234.235755
+                    },
+                    "uuid": "911ae6ed-4663-4126-baf6-84c43a2207e3"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 232.798914
+                    },
+                    "uuid": "b5a2b9c2-a119-4dfc-a380-e474c021acc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 232.798914
+                    },
+                    "uuid": "b5a2b9c2-a119-4dfc-a380-e474c021acc9"
+                },
+                {
+                    "description": "Footprint text of X7 (a)",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 233.337729
+                    },
+                    "uuid": "fffe2b1e-c7a7-4f1b-aa70-74ca889261ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.414572,
+                        "y": 241.240354
+                    },
+                    "uuid": "fb5fbdef-e2b7-47fc-832c-6a028bb8b27a"
+                },
+                {
+                    "description": "Footprint text of X7 (a)",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 233.337729
+                    },
+                    "uuid": "fffe2b1e-c7a7-4f1b-aa70-74ca889261ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (32)",
+                    "pos": {
+                        "x": 31.53629,
+                        "y": 234.235755
+                    },
+                    "uuid": "911ae6ed-4663-4126-baf6-84c43a2207e3"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 41.414572,
+                        "y": 241.240354
+                    },
+                    "uuid": "fb5fbdef-e2b7-47fc-832c-6a028bb8b27a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (32)",
+                    "pos": {
+                        "x": 31.53629,
+                        "y": 234.235755
+                    },
+                    "uuid": "911ae6ed-4663-4126-baf6-84c43a2207e3"
+                },
+                {
+                    "description": "Footprint text of X7 (a)",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 233.337729
+                    },
+                    "uuid": "fffe2b1e-c7a7-4f1b-aa70-74ca889261ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.063216,
+                        "y": 292.427814
+                    },
+                    "uuid": "444e8e14-982d-4029-be97-deaf8a04f4a1"
+                },
+                {
+                    "description": "Footprint text of X7 (a)",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 233.337729
+                    },
+                    "uuid": "fffe2b1e-c7a7-4f1b-aa70-74ca889261ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.063216,
+                        "y": 292.427814
+                    },
+                    "uuid": "444e8e14-982d-4029-be97-deaf8a04f4a1"
+                },
+                {
+                    "description": "Footprint text of X7 (32)",
+                    "pos": {
+                        "x": 31.53629,
+                        "y": 234.235755
+                    },
+                    "uuid": "911ae6ed-4663-4126-baf6-84c43a2207e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 232.260098
+                    },
+                    "uuid": "1d81da41-edda-4fca-a122-d55ba354a0d5"
+                },
+                {
+                    "description": "Footprint text of X7 (32)",
+                    "pos": {
+                        "x": 31.53629,
+                        "y": 234.235755
+                    },
+                    "uuid": "911ae6ed-4663-4126-baf6-84c43a2207e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 232.260098
+                    },
+                    "uuid": "1d81da41-edda-4fca-a122-d55ba354a0d5"
+                },
+                {
+                    "description": "Footprint text of X7 (a)",
+                    "pos": {
+                        "x": 32.434316,
+                        "y": 233.337729
+                    },
+                    "uuid": "fffe2b1e-c7a7-4f1b-aa70-74ca889261ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 30.907672,
+                        "y": 233.786742
+                    },
+                    "uuid": "05433ce1-7688-4bfe-aa1e-50877ee54cdd"
+                },
+                {
+                    "description": "Footprint text of X7 (32)",
+                    "pos": {
+                        "x": 31.53629,
+                        "y": 234.235755
+                    },
+                    "uuid": "911ae6ed-4663-4126-baf6-84c43a2207e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (1B)",
+                    "pos": {
+                        "x": 89.818152,
+                        "y": 292.517617
+                    },
+                    "uuid": "1c4ea8f7-c149-46db-985c-7c962bed490b"
+                },
+                {
+                    "description": "Footprint text of X7 (A)",
+                    "pos": {
+                        "x": 90.716178,
+                        "y": 291.619591
+                    },
+                    "uuid": "2404573a-a154-40d3-b9bf-e31be983412c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (1B)",
+                    "pos": {
+                        "x": 89.818152,
+                        "y": 292.517617
+                    },
+                    "uuid": "1c4ea8f7-c149-46db-985c-7c962bed490b"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.063216,
+                        "y": 292.427814
+                    },
+                    "uuid": "444e8e14-982d-4029-be97-deaf8a04f4a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (1B)",
+                    "pos": {
+                        "x": 89.818152,
+                        "y": 292.517617
+                    },
+                    "uuid": "1c4ea8f7-c149-46db-985c-7c962bed490b"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.602032,
+                        "y": 292.427814
+                    },
+                    "uuid": "82b65f93-01f1-4b17-9f45-903e6ff8dd96"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (A)",
+                    "pos": {
+                        "x": 90.716178,
+                        "y": 291.619591
+                    },
+                    "uuid": "2404573a-a154-40d3-b9bf-e31be983412c"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.602032,
+                        "y": 292.427814
+                    },
+                    "uuid": "82b65f93-01f1-4b17-9f45-903e6ff8dd96"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (A)",
+                    "pos": {
+                        "x": 90.716178,
+                        "y": 291.619591
+                    },
+                    "uuid": "2404573a-a154-40d3-b9bf-e31be983412c"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.063216,
+                        "y": 292.427814
+                    },
+                    "uuid": "444e8e14-982d-4029-be97-deaf8a04f4a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (C)",
+                    "pos": {
+                        "x": 87.573088,
+                        "y": 296.558732
+                    },
+                    "uuid": "6b405805-2fea-4e6a-8176-dbc752a73b90"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 86.315853,
+                        "y": 296.917942
+                    },
+                    "uuid": "f21fd6b4-1ca1-42d3-9621-53e41a250b75"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (C)",
+                    "pos": {
+                        "x": 87.573088,
+                        "y": 296.558732
+                    },
+                    "uuid": "6b405805-2fea-4e6a-8176-dbc752a73b90"
+                },
+                {
+                    "description": "Segment of X7 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.111904,
+                        "y": 294.583076
+                    },
+                    "uuid": "dd0ce39d-7890-4f64-ad0d-352e50ddab11"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.506203,
+                        "y": 119.931193
+                    },
+                    "uuid": "067cbc87-e15d-4b91-9f94-2c41e9980828"
+                },
+                {
+                    "description": "Footprint text of X1 (32)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 120.693193
+                    },
+                    "uuid": "7894bd9c-9064-4fa7-b7e9-54bc610a0dae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.506203,
+                        "y": 119.931193
+                    },
+                    "uuid": "067cbc87-e15d-4b91-9f94-2c41e9980828"
+                },
+                {
+                    "description": "Footprint text of X1 (a)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 120.693193
+                    },
+                    "uuid": "e8063300-3ee1-4477-85df-13babcaa3168"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (32)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 120.693193
+                    },
+                    "uuid": "7894bd9c-9064-4fa7-b7e9-54bc610a0dae"
+                },
+                {
+                    "description": "Footprint text of X1 (a)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 120.693193
+                    },
+                    "uuid": "e8063300-3ee1-4477-85df-13babcaa3168"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (c)",
+                    "pos": {
+                        "x": 15.459203,
+                        "y": 119.623193
+                    },
+                    "uuid": "3a202655-a8a0-47c0-9382-4e7dea9ea948"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 16.553203,
+                        "y": 119.931193
+                    },
+                    "uuid": "4dc53c95-e5dc-4dd2-bac2-031d048c287f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (32)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 120.693193
+                    },
+                    "uuid": "7894bd9c-9064-4fa7-b7e9-54bc610a0dae"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 19.347203,
+                        "y": 119.931193
+                    },
+                    "uuid": "c7662995-aca1-46c8-9568-2c7201325ec1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.506203,
+                        "y": 132.631193
+                    },
+                    "uuid": "3270c8bf-aad8-4d4a-8513-be1b74759d4e"
+                },
+                {
+                    "description": "Footprint text of X1 (32)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 120.693193
+                    },
+                    "uuid": "7894bd9c-9064-4fa7-b7e9-54bc610a0dae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (32)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 120.693193
+                    },
+                    "uuid": "7894bd9c-9064-4fa7-b7e9-54bc610a0dae"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.125203,
+                        "y": 120.312193
+                    },
+                    "uuid": "9002b1f4-a333-47f1-a99d-81e375bcb4a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.125203,
+                        "y": 120.312193
+                    },
+                    "uuid": "9002b1f4-a333-47f1-a99d-81e375bcb4a0"
+                },
+                {
+                    "description": "Footprint text of X1 (a)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 120.693193
+                    },
+                    "uuid": "e8063300-3ee1-4477-85df-13babcaa3168"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.506203,
+                        "y": 132.631193
+                    },
+                    "uuid": "3270c8bf-aad8-4d4a-8513-be1b74759d4e"
+                },
+                {
+                    "description": "Footprint text of X1 (a)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 120.693193
+                    },
+                    "uuid": "e8063300-3ee1-4477-85df-13babcaa3168"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.125203,
+                        "y": 204.640193
+                    },
+                    "uuid": "76ffb8df-1878-46b7-8836-7bf842cf571d"
+                },
+                {
+                    "description": "Footprint text of X1 (32)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 120.693193
+                    },
+                    "uuid": "7894bd9c-9064-4fa7-b7e9-54bc610a0dae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.125203,
+                        "y": 204.640193
+                    },
+                    "uuid": "76ffb8df-1878-46b7-8836-7bf842cf571d"
+                },
+                {
+                    "description": "Footprint text of X1 (a)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 120.693193
+                    },
+                    "uuid": "e8063300-3ee1-4477-85df-13babcaa3168"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 23.030203,
+                        "y": 115.740193
+                    },
+                    "uuid": "1ae66206-e238-4392-9434-f9090a535451"
+                },
+                {
+                    "description": "Footprint text of X1 (DIN41612 -C)",
+                    "pos": {
+                        "x": 23.411203,
+                        "y": 162.476193
+                    },
+                    "uuid": "98e4fec3-9542-4f1d-afc8-2232a37653b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (1B)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 203.116193
+                    },
+                    "uuid": "6ddde612-eab4-4e10-b2b6-f761cb6a27e2"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.125203,
+                        "y": 204.640193
+                    },
+                    "uuid": "76ffb8df-1878-46b7-8836-7bf842cf571d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (A)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 203.116193
+                    },
+                    "uuid": "63526a61-9d5f-4f75-9924-e33abc4e9b18"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.125203,
+                        "y": 204.640193
+                    },
+                    "uuid": "76ffb8df-1878-46b7-8836-7bf842cf571d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (C)",
+                    "pos": {
+                        "x": 15.029203,
+                        "y": 204.386193
+                    },
+                    "uuid": "70892549-4d4a-4ee7-9c4c-6bd934e93b73"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 13.886203,
+                        "y": 203.751193
+                    },
+                    "uuid": "cb6fabfa-0a3d-439b-b8dd-12a9f66afae1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 16.807203,
+                        "y": 203.370193
+                    },
+                    "uuid": "1a8fe18d-fc0b-4ca7-8254-4a7c6c06b81a"
+                },
+                {
+                    "description": "Footprint text of X1 (C)",
+                    "pos": {
+                        "x": 15.029203,
+                        "y": 204.386193
+                    },
+                    "uuid": "70892549-4d4a-4ee7-9c4c-6bd934e93b73"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (A)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 203.116193
+                    },
+                    "uuid": "63526a61-9d5f-4f75-9924-e33abc4e9b18"
+                },
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.506203,
+                        "y": 205.021193
+                    },
+                    "uuid": "6917edc6-ff23-4247-b5c6-d3854c436da2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 21.506203,
+                        "y": 205.021193
+                    },
+                    "uuid": "6917edc6-ff23-4247-b5c6-d3854c436da2"
+                },
+                {
+                    "description": "Footprint text of X1 (1B)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 203.116193
+                    },
+                    "uuid": "6ddde612-eab4-4e10-b2b6-f761cb6a27e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (A)",
+                    "pos": {
+                        "x": 20.744203,
+                        "y": 203.116193
+                    },
+                    "uuid": "63526a61-9d5f-4f75-9924-e33abc4e9b18"
+                },
+                {
+                    "description": "Footprint text of X1 (1B)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 203.116193
+                    },
+                    "uuid": "6ddde612-eab4-4e10-b2b6-f761cb6a27e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 28.162081,
+                        "y": 86.932162
+                    },
+                    "uuid": "6ed80414-8ed6-4355-81e8-3c93a3831309"
+                },
+                {
+                    "description": "Footprint text of X5 (C)",
+                    "pos": {
+                        "x": 28.521291,
+                        "y": 88.189397
+                    },
+                    "uuid": "ac026a78-1470-4242-9ba9-8ae3649f6bb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (1B)",
+                    "pos": {
+                        "x": 32.562406,
+                        "y": 90.434461
+                    },
+                    "uuid": "43a87184-57e2-48ee-91fe-957895cb8553"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.652209,
+                        "y": 93.218341
+                    },
+                    "uuid": "98b6858e-6198-4eaa-8dbd-11a9830e9ddb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (1B)",
+                    "pos": {
+                        "x": 32.562406,
+                        "y": 90.434461
+                    },
+                    "uuid": "43a87184-57e2-48ee-91fe-957895cb8553"
+                },
+                {
+                    "description": "Footprint text of X5 (A)",
+                    "pos": {
+                        "x": 33.460432,
+                        "y": 91.332487
+                    },
+                    "uuid": "77762f46-dfa9-4692-950d-23c04acfbe34"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (1B)",
+                    "pos": {
+                        "x": 32.562406,
+                        "y": 90.434461
+                    },
+                    "uuid": "43a87184-57e2-48ee-91fe-957895cb8553"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.652209,
+                        "y": 92.679525
+                    },
+                    "uuid": "ff139659-a72e-4e7f-9504-807ac9ae41e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 30.496947,
+                        "y": 88.728213
+                    },
+                    "uuid": "36dc0fe4-4bec-4b04-93fa-81e6b0a715ba"
+                },
+                {
+                    "description": "Footprint text of X5 (C)",
+                    "pos": {
+                        "x": 28.521291,
+                        "y": 88.189397
+                    },
+                    "uuid": "ac026a78-1470-4242-9ba9-8ae3649f6bb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (DIN41612 -C)",
+                    "pos": {
+                        "x": 64.083105,
+                        "y": 64.481521
+                    },
+                    "uuid": "bfccd945-86b4-4bef-9e60-a5bcc92fdb88"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 96.86104,
+                        "y": 31.164770999999998
+                    },
+                    "uuid": "e73f6439-e985-492c-825c-0db4d027877f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (c)",
+                    "pos": {
+                        "x": 88.761839,
+                        "y": 28.556961
+                    },
+                    "uuid": "4290e543-c12d-4e9b-9e75-f428591ee679"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 89.317625,
+                        "y": 29.548325
+                    },
+                    "uuid": "68268bf0-63c8-4195-9099-4fefd66c6f15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (A)",
+                    "pos": {
+                        "x": 33.460432,
+                        "y": 91.332487
+                    },
+                    "uuid": "77762f46-dfa9-4692-950d-23c04acfbe34"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.652209,
+                        "y": 92.679525
+                    },
+                    "uuid": "ff139659-a72e-4e7f-9504-807ac9ae41e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (32)",
+                    "pos": {
+                        "x": 90.844268,
+                        "y": 32.152599
+                    },
+                    "uuid": "c8238889-8048-4764-b8a3-0a4d0e056807"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.652209,
+                        "y": 92.679525
+                    },
+                    "uuid": "ff139659-a72e-4e7f-9504-807ac9ae41e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (a)",
+                    "pos": {
+                        "x": 91.742294,
+                        "y": 33.050625
+                    },
+                    "uuid": "211ac317-a74c-455c-acd6-5f1a5ebf0fb9"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.652209,
+                        "y": 92.679525
+                    },
+                    "uuid": "ff139659-a72e-4e7f-9504-807ac9ae41e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (A)",
+                    "pos": {
+                        "x": 33.460432,
+                        "y": 91.332487
+                    },
+                    "uuid": "77762f46-dfa9-4692-950d-23c04acfbe34"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 32.652209,
+                        "y": 93.218341
+                    },
+                    "uuid": "98b6858e-6198-4eaa-8dbd-11a9830e9ddb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.839669,
+                        "y": 42.030881
+                    },
+                    "uuid": "8fbdd20c-d36a-4272-82e3-97812afcf13d"
+                },
+                {
+                    "description": "Footprint text of X5 (32)",
+                    "pos": {
+                        "x": 90.844268,
+                        "y": 32.152599
+                    },
+                    "uuid": "c8238889-8048-4764-b8a3-0a4d0e056807"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (a)",
+                    "pos": {
+                        "x": 91.742294,
+                        "y": 33.050625
+                    },
+                    "uuid": "211ac317-a74c-455c-acd6-5f1a5ebf0fb9"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.839669,
+                        "y": 42.030881
+                    },
+                    "uuid": "8fbdd20c-d36a-4272-82e3-97812afcf13d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (a)",
+                    "pos": {
+                        "x": 91.742294,
+                        "y": 33.050625
+                    },
+                    "uuid": "211ac317-a74c-455c-acd6-5f1a5ebf0fb9"
+                },
+                {
+                    "description": "Footprint text of X5 (32)",
+                    "pos": {
+                        "x": 90.844268,
+                        "y": 32.152599
+                    },
+                    "uuid": "c8238889-8048-4764-b8a3-0a4d0e056807"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (a)",
+                    "pos": {
+                        "x": 91.742294,
+                        "y": 33.050625
+                    },
+                    "uuid": "211ac317-a74c-455c-acd6-5f1a5ebf0fb9"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.819925,
+                        "y": 33.050625
+                    },
+                    "uuid": "49c28040-910f-4cbc-8a8c-871f644a107e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (a)",
+                    "pos": {
+                        "x": 91.742294,
+                        "y": 33.050625
+                    },
+                    "uuid": "211ac317-a74c-455c-acd6-5f1a5ebf0fb9"
+                },
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.281109,
+                        "y": 33.050625
+                    },
+                    "uuid": "4bc8b77b-2ed5-4c44-a32e-7fad7b8d322a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.281109,
+                        "y": 33.050625
+                    },
+                    "uuid": "4bc8b77b-2ed5-4c44-a32e-7fad7b8d322a"
+                },
+                {
+                    "description": "Footprint text of X5 (32)",
+                    "pos": {
+                        "x": 90.844268,
+                        "y": 32.152599
+                    },
+                    "uuid": "c8238889-8048-4764-b8a3-0a4d0e056807"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.819925,
+                        "y": 33.050625
+                    },
+                    "uuid": "49c28040-910f-4cbc-8a8c-871f644a107e"
+                },
+                {
+                    "description": "Footprint text of X5 (32)",
+                    "pos": {
+                        "x": 90.844268,
+                        "y": 32.152599
+                    },
+                    "uuid": "c8238889-8048-4764-b8a3-0a4d0e056807"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of X5 on F.Silkscreen",
+                    "pos": {
+                        "x": 91.293281,
+                        "y": 31.523981
+                    },
+                    "uuid": "9ec421ba-9ab7-4940-a85a-6eec196898b1"
+                },
+                {
+                    "description": "Footprint text of X5 (32)",
+                    "pos": {
+                        "x": 90.844268,
+                        "y": 32.152599
+                    },
+                    "uuid": "c8238889-8048-4764-b8a3-0a4d0e056807"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of X2 (1B)",
+                    "pos": {
+                        "x": 203.116193,
+                        "y": 305.478183
+                    },
+                    "uuid": "71fb049c-8331-4d7e-950b-c48ce73c9d12"
+                },
+                {
+                    "description": "PTH pad A1 [GND] of X2",
+                    "pos": {
+                        "x": 201.846193,
+                        "y": 304.716183
+                    },
+                    "uuid": "d2042bdc-8120-4eb9-a6f7-d390ecab8173"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of X7 (1B)",
+                    "pos": {
+                        "x": 89.818152,
+                        "y": 292.517617
+                    },
+                    "uuid": "1c4ea8f7-c149-46db-985c-7c962bed490b"
+                },
+                {
+                    "description": "PTH pad A1 [GND] of X7",
+                    "pos": {
+                        "x": 89.458942,
+                        "y": 291.080776
+                    },
+                    "uuid": "805baf74-ea3c-4a98-bca7-3ab5edaaded4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of X1 (1B)",
+                    "pos": {
+                        "x": 19.474203,
+                        "y": 203.116193
+                    },
+                    "uuid": "6ddde612-eab4-4e10-b2b6-f761cb6a27e2"
+                },
+                {
+                    "description": "PTH pad A1 [GND] of X1",
+                    "pos": {
+                        "x": 20.236203,
+                        "y": 201.846193
+                    },
+                    "uuid": "816e71ac-9482-4e6b-b5ca-75accdfcddff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of X5 (1B)",
+                    "pos": {
+                        "x": 32.562406,
+                        "y": 90.434461
+                    },
+                    "uuid": "43a87184-57e2-48ee-91fe-957895cb8553"
+                },
+                {
+                    "description": "PTH pad A1 [GND] of X5",
+                    "pos": {
+                        "x": 33.999247,
+                        "y": 90.075251
+                    },
+                    "uuid": "e28dc247-6373-4b02-80b4-272b2447a401"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

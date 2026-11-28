@@ -1,0 +1,22 @@
+echo hello > /r1.txt
+cat /r1.txt
+echo more >>/r1.txt
+type /fruit.txt >/r2.txt
+echo third>>/r1.txt
+cat /r1.txt
+wc < /r1.txt
+cmp /fruit.txt /r2.txt
+cd /bin
+pwd > /r3.txt
+cd /
+type r3.txt
+cp /fruit.txt /r4.txt > /r5.txt
+save /r6.bin 5000 10 >> /r1.txt
+echo x > /bin
+cat < /nope
+echo a >
+echo a > b c
+echo "a > b" 'c|d'
+sort /r2.txt > /r2.txt
+head -3 /r2.txt
+exit

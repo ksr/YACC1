@@ -1,0 +1,2647 @@
+yacc1 -> Native
+2 Classes read.
+96 Patterns read.
+    1 0000:             ; Author: Ken Rother (original)
+    2 0000:             ; Changes: Claude (Anthropic), 2026 - see tools/patched_files.txt
+    3 0000:             
+    4 0000:             ;
+    5 0000:             ; Basic Interpreter Entry points
+    6 0000:             ;
+    7 0000:             basic_list:   EQU 0e000h
+    8 0000:             basic_run:    EQU 0e010h
+    9 0000:             basic_cold:   EQU 0e020h
+   10 0000:             basic_test:   EQU 0e030h
+   11 0000:             basic_interprter: EQU 0e040h
+   12 0000:             basic_parse:  EQU 0e050h
+   13 0000:             basic_copy:   EQU 0e060h
+   14 0000:             ;
+   15 0000:             ; Hardware info
+   16 0000:             ;
+   17 0000:             UARTA0:       EQU 000h
+   18 0000:             UARTA1:       EQU 008h
+   19 0000:             UARTA2:       EQU 010h
+   20 0000:             UARTA3:       EQU 018h
+   21 0000:             UARTA4:       EQU 020h
+   22 0000:             UARTA5:       EQU 028h
+   23 0000:             UARTA6:       EQU 030h
+   24 0000:             UARTA7:       EQU 038h
+   25 0000:             
+   26 0000:             SWITCHLED:    EQU 001H
+   27 0000:             LCDENABLE:    EQU 002H
+   28 0000:             LCDREGISTER:  EQU 004H
+   29 0000:             UARTCS:       EQU 040H
+   30 0000:             TIL311:       EQU 080H
+   31 0000:             
+   32 0000:             CNTL-PORT:    EQU "P0"
+   33 0000:             DATAPORT:     EQU "P1"
+   34 0000:             
+   35 0000:             ;
+   36 0000:             ; MONITOR MODES
+   37 0000:             ;
+   38 0000:             NOMODE:       EQU 0
+   39 0000:             EXAMINEMODE:  EQU 1
+   40 0000:             DUMPMODE:     EQU 2
+   41 0000:             BLOCKMODE:    EQU 3
+   42 0000:             FILLMODE:     EQU 4
+   43 0000:             LOADMODE:     EQU 5         ; 2026-09-23: after a ':' load, CR/LF at the prompt do nothing
+   44 0000:             
+   45 0000:             ;
+   46 0000:             ; Monitor variables 0x0f00 - 0x0fff
+   47 0000:             ;
+   48 0000:             monmode:        EQU 0f00h
+   49 0000:             continue_addr:  EQU 0f02h
+   50 0000:             lderr:          EQU 0f01h    ; 2026-09-23: nonzero when a record of the current ':' load failed
+   51 0000:             interupt_cnt:   EQU 0f04h
+   52 0000:             ;
+   53 0000:             ; CompactFlash driver variables (YACC1-D 2026-09-22) and the OS/program argument buffer
+   54 0000:             ;
+   55 0000:             CFLBA0:         EQU 0f10h    ; sector number for CFREAD/CFWRITE, low byte
+   56 0000:             CFLBA1:         EQU 0f11h
+   57 0000:             CFLBA2:         EQU 0f12h    ; high byte (24-bit LBA)
+   58 0000:             ARGBUF:         EQU 0f40h    ; 64 bytes: the OS leaves a program's command tail here (NUL-terminated)
+   59 0000:             OSBASE:         EQU 1000h    ; where the boot command loads the OS image (LBA 1..OSCNT) and calls it
+   60 0000:             line_buffer:    EQU 0f80h    ; 112 bytes long max ($0FF0-$0FFF are the video variables since 2026-09-25)
+   61 0000:             ;
+   62 0000:             ; Video card (YACC1-D 2026-09-25): MC6845 CRTC + IDT7134 dual-port RAM in the $D000 block (docs/cards/video.md).
+   63 0000:             ; The driver is always in the ROM; VIDAUTO decides whether reset also starts it. Until the card is debugged it does
+   64 0000:             ; not: reset only probes $D000 (VIDPRES, the banner says VIDEO CARD FOUND) and homes the cursor variables; V I
+   65 0000:             ; initialises the CRTC and clears the screen, V M1 (or Y1/OS's `video on`) turns the mirroring on.
+   66 0000:             ;
+   67 0000:             VIDAUTO:        EQU 0        ; 1 = reset also runs V I (CRTC table, clear, home) and sets VIDMIR when a card is found
+   68 0000:             VIDRAM:         EQU 0d000h   ; display RAM, CPU side (A11 = 0); its first byte is the probe byte
+   69 0000:             VIDSIZE:        EQU 2048     ; the RAM the CPU reaches (IC15 A11R grounded): VIDRAM..VIDRAM+2047
+   70 0000:             VROWS:          EQU 24       ; screen geometry: VCOLSV x 24, one byte per character (2026-10-22: the columns are a
+   71 0000:                                          ;   variable, 80 or 64, set from the card's latch by vmode; cols*(VROWS-1) must be a
+   72 0000:                                          ;   multiple of 8 and at most 2,040: the scroll's loop - 80: 230 passes, 64: 184)
+   73 0000:             VLATCH:         EQU 0d801h   ; the JP1 read-back latch (IC2), read only (a write fights it): bit 2 = 0 a V1.3 card,
+   74 0000:                                          ;   bit 0 its DOTS jumper (1 = 6 dots, 0 = 8 dots); the V1.0-V1.2 card reads bit 2 = 1
+   75 0000:             VCRTCA:         EQU 0d800h   ; 6845 address register: A11 = 1, A1 = 0, A0 = 0 (the netlist reading of the card; the
+   76 0000:             VCRTCD:         EQU 0d802h   ;   card README says $D400/$D402 - one edit here). Data register: A1 = 1, after the
+   77 0000:                                          ;   RS-to-A1 bench fix (hardware/cards/video/docs/fix-6845-register-select.md)
+   78 0000:             VIDPRES:        EQU 0ff0h    ; 1 = display RAM answered at VIDRAM at reset (or at the last V P)
+   79 0000:             VIDMIR:         EQU 0ff1h    ; nonzero = CHAROUT/UARTOUT also write to the screen (only while VIDPRES is 1)
+   80 0000:             VIDCUR:         EQU 0ff2h    ; nonzero = keep the CRTC's cursor (R14/R15) at the text cursor (set by V I)
+   81 0000:             VROW:           EQU 0ff3h    ; text cursor row 0..VROWS-1
+   82 0000:             VCOL:           EQU 0ff4h    ; text cursor column 0..VCOLSV-1
+   83 0000:             VCHAR:          EQU 0ff5h    ; the driver's scratch byte
+   84 0000:             VLINE:          EQU 0ff6h    ; word ($0FF6 high, $0FF7 low): the address of the cursor row's first byte
+   85 0000:             VCOLSV:         EQU 0ff8h    ; (2026-10-22) the screen's columns: 80, or 64 on a V1.3 card with DOTS fitted
+   86 0000:             VSCRLN:         EQU 0ff9h    ;   and the scroll's passes for it, VCOLSV*(VROWS-1)/8 (both set by vmode)
+   87 0000:             
+   88 0000:             
+   89 0000:             ;
+   90 0000:             ; Setup Stack, use R1 0eff -> down to 0c00 (but no checking)
+   91 0000:             ;
+   92 0000:             STACK: EQU 0EFFh
+   93 0000:             
+   94 0000:             ;
+   95 0000:             ; remap eprom from 0x0000 to 0xf000 by initial access to 0xf003 via BRanch
+   96 0000:             ;
+   97 0000:                      ORG 0f000h
+   98 f000: a0 f0 03             BR eprom
+   99 f003:                      ORG 0f003h
+  100 f003:             eprom:
+  101 f003:             ;
+  102 f003:             ; Setup Stack
+  103 f003:             ;
+  104 f003: 19 0e ff             MVIW R1,STACK
+  105 f006:             
+  106 f006:             ; SERIAL OUT SETUP
+  107 f006:             ;
+  108 f006: 70 58                OUTI  P0,(UARTA3!UARTCS)
+  109 f008: 71 80                OUTI  P1,080H
+  110 f00a:             
+  111 f00a: 70 40                OUTI  P0,(UARTA0!UARTCS)
+  112 f00c:             ;         OUTI  P1,12 ;9600
+  113 f00c: 71 03                OUTI P1,3 ;38400
+  114 f00e:             
+  115 f00e: 70 48                OUTI  P0,(UARTA1!UARTCS)
+  116 f010: 71 00                OUTI  P1,00
+  117 f012:             
+  118 f012: 70 58                OUTI  P0,(UARTA3!UARTCS)
+  119 f014: 71 03                OUTI  P1,03H
+  120 f016:             
+  121 f016:             ; Set intial monitor mode
+  122 f016:             
+  123 f016:             ;         MVIB R6,NOMODE
+  124 f016:             
+  125 f016: 0e 00                 LDAI NOMODE
+  126 f018: e5 0f 00              STA MONMODE
+  127 f01b: 0e 05                 ldai 05h
+  128 f01d: e5 0f 04              sta interupt_cnt
+  129 f020: 04 f5 0f              JSR vidreset     ; 2026-09-25: probe the video card, home its cursor (starts it only if VIDAUTO)
+  130 f023:             ;
+  131 f023:             ; Main
+  132 f023:             ;
+  133 f023: 04 fa c2              JSR lblink
+  134 f026: 1f fa d7              MVIW R7,hello
+  135 f029: 04 fa 3f              JSR stringout
+  136 f02c: e4 0f f0              LDA VIDPRES
+  137 f02f: a1 f0 38              BRZ novidmsg
+  138 f032: 1f fe 97              MVIW R7,MSGVIDEO
+  139 f035: 04 fa 3f              JSR stringout
+  140 f038:             novidmsg:
+  141 f038: 04 e0 20              JSR basic_cold   ; initialize basic interpreter
+  142 f03b:                                        ; hack should this pass in token buffer ptr
+  143 f03b:             ;
+  144 f03b:             ; additional proof of life
+  145 f03b:             ;
+  146 f03b:             ; show first 16 bytes of ROM & REGISTERS
+  147 f03b:             ;
+  148 f03b: 1f f0 00             MVIW R7,0f000h
+  149 f03e: 04 f9 33             JSR showaddr
+  150 f041: 04 f9 c0             JSR show16
+  151 f044: 04 f9 7b             JSR showregs
+  152 f047: 1f fb 04             MVIW R7,CRLF
+  153 f04a: 04 fa 3f             JSR stringout
+  154 f04d:             ;
+  155 f04d:             ; show test code addr to use with go command
+  156 f04d:             ;
+  157 f04d: 1f f0 60             MVIW R7,tttt
+  158 f050: 04 f9 33             JSR showaddr
+  159 f053: 1f fb 04             MVIW R7,CRLF
+  160 f056: 04 fa 3f             JSR stringout
+  161 f059:             ;
+  162 f059:             ; if INPUT high start the monitor
+  163 f059:             ;
+  164 f059: fe ff 90            iaddr isrcode
+  165 f05c: fb                  INTE
+  166 f05d: a3 f0 6a            BRINH cmdloop
+  167 f060:             ;
+  168 f060:             ; else run test/code below at completetion blink OUT LED jump to cmdloop
+  169 f060:             ;
+  170 f060:             tttt:
+  171 f060: 1f ff 7c            MVIW R7,TESTMSG
+  172 f063: 04 fa 3f            JSR stringout
+  173 f066:             ;
+  174 f066:             ; Tests to be run at startup
+  175 f066:             ;
+  176 f066:             
+  177 f066:             ;
+  178 f066:             ; startup tests complete
+  179 f066:             ;
+  180 f066: a0 f0 6a            BR cmdloop
+  181 f069:             ;
+  182 f069:             ;
+  183 f069:             ;
+  184 f069:             ; (the T-menu bench tests, 1,062 bytes, were removed 2026-09-22 to make room for the CF driver and the boot command;
+  185 f069:             ;  they are in git history and in tests/assembler/history-2020/)
+  186 f069:             ; added for emulator eat cr
+  187 f069:             eat_nl:
+  188 f069:             ;1      BRDEV eat_nl_done
+  189 f069:             ;1      PUSH
+  190 f069:             ;1      JSR uartin
+  191 f069:             ;1      pop
+  192 f069:             eat_nl_done:
+  193 f069: 05                ret
+  194 f06a:             ;
+  195 f06a:             ; Output Prompt
+  196 f06a:             :
+  197 f06a:             
+  198 f06a:             cmdloop:
+  199 f06a: 1f fb 02          MVIW R7,PROMPT
+  200 f06d: 04 fa 3f          JSR stringout
+  201 f070:             ;
+  202 f070:             ;
+  203 f070:             ; Input test
+  204 f070:             ;
+  205 f070:             ;intest:
+  206 f070:             ;      JSR uartin
+  207 f070:             ;      jsr showbytea
+  208 f070:             ;      BR intest
+  209 f070:             ;
+  210 f070:             ; end test
+  211 f070:             ;
+  212 f070: 04 fa 77          JSR uartin
+  213 f073: 04 f9 2a          JSR toupper
+  214 f076:             
+  215 f076:             ;
+  216 f076:             ; added for emulator eat cr
+  217 f076:             ;
+  218 f076: 04 f0 69          jsr eat_nl
+  219 f079: 0d 48             LDTI 'H'
+  220 f07b: aa f0 8d          BRNEQ testexamine
+  221 f07e: 1f fb 04          MVIW R7,CRLF
+  222 f081: 04 fa 3f          JSR stringout
+  223 f084: 1f fb 81          MVIW R7,helpmenu
+  224 f087: 04 fa 3f          JSR stringout
+  225 f08a: a0 f0 6a          BR cmdloop
+  226 f08d:             
+  227 f08d:             testexamine:
+  228 f08d: 0d 3a             LDTI ':'          ; 2026-09-23: an Intel-hex record starts load mode
+  229 f08f: a8 f3 38          BREQ hexload
+  230 f092: 0d 30             LDTI '0'
+  231 f094: a8 f1 19          BREQ cmd_exit
+  232 f097: 0d 42             LDTI 'B'
+  233 f099: a8 f1 7e          BREQ dumpblock
+  234 f09c: 0d 43             LDTI 'C'
+  235 f09e: a8 f1 66          BREQ cmd_basic_copy
+  236 f0a1: 0d 44             LDTI 'D'
+  237 f0a3: a8 f1 a1          BREQ dump
+  238 f0a6: 0d 45             LDTI 'E'
+  239 f0a8: a8 f1 c7          BREQ examine
+  240 f0ab: 0d 46             LDTI 'F'
+  241 f0ad: a8 f2 21          BREQ fillblock
+  242 f0b0: 0d 47             LDTI 'G'
+  243 f0b2: a8 f2 61          BREQ go
+  244 f0b5: 0d 4f             LDTI 'O'
+  245 f0b7: a8 f4 73          BREQ boot
+  246 f0ba: 0d 49             ldti 'I'
+  247 f0bc: a8 f1 54          BREQ interpreter
+  248 f0bf: 0d 4c             LDTI 'L'
+  249 f0c1: a8 f1 5a          BREQ cmd_basiclist
+  250 f0c4: 0d 50             LDTI 'P'
+  251 f0c6: a8 f1 29          BREQ cmd_basicparse
+  252 f0c9: 0d 52             LDTI 'R'
+  253 f0cb: a8 f2 6f          BREQ dumpreg
+  254 f0ce: 0d 56             LDTI 'V'          ; 2026-09-25: the video unit
+  255 f0d0: a8 f7 38          BREQ cmd_video
+  256 f0d3: 0d 59             LDTI 'Y'
+  257 f0d5: a8 f1 72          BREQ cmd_basic_test
+  258 f0d8: 0d 5a             LDTI 'Z'
+  259 f0da: a8 f1 1d          BREQ cmd_basic
+  260 f0dd: 0d 0d             LDTI 0Dh        ; hardware continue
+  261 f0df: a8 f0 fc          BREQ continue
+  262 f0e2:             ;
+  263 f0e2:             ; add for emulator
+  264 f0e2:             ; hardware sends 0dh on CR but emulator sends 0dh 0ah
+  265 f0e2:             ; code at top of loop eats the 0dh if running in emulator
+  266 f0e2:             ; so continue on 0ah as well
+  267 f0e2:             ;
+  268 f0e2: 0d 0a             LDTI 0ah      ; emulator continue
+  269 f0e4: a8 f0 fc          BREQ continue
+  270 f0e7:             
+  271 f0e7: 1f fb 04          MVIW R7,CRLF
+  272 f0ea:             
+  273 f0ea: 04 fa 3f          JSR stringout
+  274 f0ed:             
+  275 f0ed: 1f fb 07          MVIW R7,ERROR
+  276 f0f0: 04 fa 3f          JSR stringout
+  277 f0f3:             
+  278 f0f3: 1f fb 81          MVIW R7,helpmenu
+  279 f0f6: 04 fa 3f          JSR stringout
+  280 f0f9: a0 f0 6a          BR cmdloop
+  281 f0fc:             ;
+  282 f0fc:             continue:
+  283 f0fc:             
+  284 f0fc:             ;       MVRLA R6
+  285 f0fc: e4 0f 00           LDA MONMODE
+  286 f0ff:             
+  287 f0ff: 0d 03              LDTI BLOCKMODE
+  288 f101: a8 f1 95           BREQ dumpblockcont
+  289 f104:             
+  290 f104: 0d 02              LDTI DUMPMODE
+  291 f106: a8 f1 b8           BREQ dumpcont
+  292 f109:             
+  293 f109: 0d 01              LDTI EXAMINEMODE
+  294 f10b: a8 f1 de           BREQ examinecont
+  295 f10e:             
+  296 f10e: 0d 04              LDTI FILLMODE
+  297 f110: a8 f2 38           BREQ fillcont
+  298 f113: a0 f0 6a           BR cmdloop
+  299 f116:             
+  300 f116: a0 f1 16    stop:   BR stop
+  301 f119:             
+  302 f119:             cmd_exit:
+  303 f119: af f1 16          BRDEV stop
+  304 f11c: 00                DB 0
+  305 f11d:             
+  306 f11d:             cmd_basic:
+  307 f11d: 1f fb 04            MVIW R7,CRLF
+  308 f120: 04 fa 3f            JSR stringout
+  309 f123: 04 e0 10           jsr basic_run
+  310 f126: a0 f0 6a           BR cmdloop
+  311 f129:             
+  312 f129:             cmd_basicparse:
+  313 f129:                     ;build input string
+  314 f129:                     ;point register to BUFFER
+  315 f129:                     ;loop fetch chars
+  316 f129:                     ;until CR
+  317 f129:                     ;be sure line ends with a NULL or CR
+  318 f129:                     ;what does parse require???
+  319 f129: 1f fb 73            MVIW R7,BASIC_PARSEMSG
+  320 f12c: 04 fa 3f            JSR stringout
+  321 f12f:             
+  322 f12f: 1b 0f 80            mviw r3,line_buffer
+  323 f132:             parse_inputloop:
+  324 f132: 04 fa 77            jsr uartin
+  325 f135: 4b                  stavr r3
+  326 f136: 53                  incr r3
+  327 f137: 0d 0a               ldti 0ah  ;1 changed from 0a to 0D for new emulator code, changed back
+  328 f139:             ;       halt
+  329 f139: aa f1 32            brneq parse_inputloop
+  330 f13c: 1f 0f 80            mviw r7,line_buffer
+  331 f13f: 04 f9 c0            jsr show16
+  332 f142: 1f 0f 80            mviw r7,line_buffer
+  333 f145: 04 e0 50            JSR BASIC_PARSE
+  334 f148: 1f 04 00            mviw r7,0400H
+  335 f14b:             ;        jsr show256
+  336 f14b: a0 f0 6a            BR cmdloop
+  337 f14e:             do_parse:
+  338 f14e: 04 e0 50            JSR basic_parse
+  339 f151: a0 f0 6a            BR cmdloop
+  340 f154:             
+  341 f154:             interpreter:
+  342 f154: 04 e0 40            JSR BASIC_INTERPRTER
+  343 f157: a0 f0 6a            BR CMDLOOP
+  344 f15a:             
+  345 f15a:             cmd_basiclist:
+  346 f15a: 1f fb 04            MVIW R7,CRLF
+  347 f15d: 04 fa 3f            JSR stringout
+  348 f160: 04 e0 00            JSR basic_list
+  349 f163: a0 f0 6a            BR cmdloop
+  350 f166:             
+  351 f166:             cmd_basic_copy:
+  352 f166: 1f fb 04            MVIW R7,CRLF
+  353 f169: 04 fa 3f            JSR stringout
+  354 f16c: 04 e0 60            JSR basic_copy
+  355 f16f: a0 f0 6a            BR cmdloop
+  356 f172:             
+  357 f172:             cmd_basic_test:
+  358 f172: 1f fb 04            MVIW R7,CRLF
+  359 f175: 04 fa 3f            JSR stringout
+  360 f178: 04 e0 30            JSR basic_test
+  361 f17b: a0 f0 6a            BR cmdloop
+  362 f17e:             
+  363 f17e:             dumpblock:
+  364 f17e:             ;      MVIB R6,BLOCKMODE
+  365 f17e: 0d 03              LDTI BLOCKMODE
+  366 f180: e7 0f 00           STT monmode
+  367 f183:             
+  368 f183: 1f fb 2c           MVIW R7,DUMPBLOCKMSG
+  369 f186: 04 fa 3f           JSR stringout
+  370 f189: 04 f8 f6           jsr getaddress
+  371 f18c: ef 0f 02           str r7,continue_addr
+  372 f18f: 1f fb 04           MVIW R7,CRLF
+  373 f192: 04 fa 3f           JSR stringout
+  374 f195:             
+  375 f195:             dumpblockcont:
+  376 f195: f7 0f 02           ldr r7,continue_addr
+  377 f198: 04 f9 da           jsr show256
+  378 f19b: ef 0f 02           str r7,continue_addr
+  379 f19e: a0 f0 6a           BR cmdloop
+  380 f1a1:             ;
+  381 f1a1:             ; dump 16 bytes on 16 byte boundry
+  382 f1a1:             ;
+  383 f1a1:             dump:
+  384 f1a1:             ;       MVIB R6,DUMPMODE
+  385 f1a1: 0d 02              LDTI DUMPMODE
+  386 f1a3: e7 0f 00           STT monmode
+  387 f1a6: 1f fb 1f           MVIW R7,DUMPMSG
+  388 f1a9: 04 fa 3f           JSR stringout
+  389 f1ac: 04 f8 f6           jsr getaddress
+  390 f1af: ef 0f 02           str r7,continue_addr
+  391 f1b2: 1f fb 04           MVIW R7,CRLF
+  392 f1b5: 04 fa 3f           JSR stringout
+  393 f1b8:             
+  394 f1b8:             dumpcont:
+  395 f1b8: f7 0f 02           ldr r7,continue_addr
+  396 f1bb: 04 f9 33           jsr showaddr
+  397 f1be: 04 f9 c0           jsr show16
+  398 f1c1: ef 0f 02           str r7,continue_addr
+  399 f1c4: a0 f0 6a           BR cmdloop
+  400 f1c7:             
+  401 f1c7:             examine:
+  402 f1c7:             ;       MVIB R6,EXAMINEMODE
+  403 f1c7: 0d 01             LDTI EXAMINEMODE
+  404 f1c9: e7 0f 00          STT monmode
+  405 f1cc: 1f fb 60          MVIW R7,EXAMINEMSG
+  406 f1cf: 04 fa 3f          JSR stringout
+  407 f1d2: 04 f8 f6          jsr getaddress
+  408 f1d5: ef 0f 02          str r7,continue_addr
+  409 f1d8: 1f fb 04          MVIW R7,CRLF
+  410 f1db: 04 fa 3f          JSR stringout
+  411 f1de:             
+  412 f1de:             examinecont:
+  413 f1de: f7 0f 02          ldr r7,continue_addr
+  414 f1e1: 04 f9 33          JSR showaddr
+  415 f1e4: 0e 20             LDAI ' '
+  416 f1e6: 04 fa 4d          JSR uartout
+  417 f1e9:             
+  418 f1e9: 04 f9 f1          JSR SHOWBYTE
+  419 f1ec:             
+  420 f1ec: 04 fa 77          JSR uartin
+  421 f1ef: 0d 1b             LDTI 01bh
+  422 f1f1: a8 f2 18          BREQ examdone
+  423 f1f4: 0d 2d             LDTI '-'
+  424 f1f6: a8 f2 18          BREQ examdone
+  425 f1f9: 0d 0d             LDTI 0dh
+  426 f1fb: a8 f2 07          BREQ examnext
+  427 f1fe: 0d 0a             LDTI 0ah
+  428 f200: a8 f2 07          BREQ examnext
+  429 f203: 04 f9 04          JSR getbytec      ; 2026-09-25: the shared two-digit reader
+  430 f206: 4f                STAVR R7
+  431 f207:             
+  432 f207:             examnext:
+  433 f207: 57                INCR R7
+  434 f208: ef 0f 02          str r7,continue_addr
+  435 f20b: 0e 0a             LDAI 0ah
+  436 f20d: 04 fa 4d          JSR uartout
+  437 f210: 0e 0d             LDAI 0dh
+  438 f212: 04 fa 4d          JSR uartout
+  439 f215: a0 f1 de          BR examinecont
+  440 f218:             
+  441 f218:             examdone:
+  442 f218: 1f fb 04          MVIW R7,CRLF
+  443 f21b: 04 fa 3f          JSR stringout
+  444 f21e: a0 f0 6a          BR cmdloop
+  445 f221:             
+  446 f221:             fillblock:
+  447 f221:             ;       MVIB R6,FILLMODE
+  448 f221: 0d 04              LDTI FILLMODE
+  449 f223: e7 0f 00           STT monmode
+  450 f226:             
+  451 f226: 1f fb 3f           MVIW R7,FILLMSG
+  452 f229: 04 fa 3f           JSR stringout
+  453 f22c: 04 f8 f6           jsr getaddress
+  454 f22f: ef 0f 02           STR r7,continue_addr
+  455 f232: 1f fb 04           MVIW R7,CRLF
+  456 f235: 04 fa 3f           JSR stringout
+  457 f238:             
+  458 f238:             fillcont:
+  459 f238: f7 0f 02          ldr r7,continue_addr
+  460 f23b: 04 f9 33          jsr showaddr
+  461 f23e: 1f fb 04          MVIW R7,CRLF
+  462 f241: 04 fa 3f          JSR stringout
+  463 f244: f7 0f 02          ldr r7,continue_addr
+  464 f247:             morefill:
+  465 f247: 0e 00             LDAI 0
+  466 f249: 4f                STAVR R7
+  467 f24a: 57                INCR R7
+  468 f24b: 27                MVRLA R7
+  469 f24c: b3 ff             ANDI  0FFH
+  470 f24e: a2 f2 47          BRNZ morefill
+  471 f251: ef 0f 02          str r7,continue_addr
+  472 f254: 0e 0a             LDAI 0ah
+  473 f256: 04 fa 4d          JSR uartout
+  474 f259: 0e 0d             LDAI 0dh
+  475 f25b: 04 fa 4d          JSR uartout
+  476 f25e: a0 f0 6a          BR cmdloop
+  477 f261:             
+  478 f261:             
+  479 f261:             go:
+  480 f261: 1f fb 52          MVIW R7,GOMSG
+  481 f264: 04 fa 3f          JSR stringout
+  482 f267: 04 f8 f6          jsr getaddress
+  483 f26a:             ;
+  484 f26a:             ; YACC1-D 2026-09-22: was BRVR R7, which is an INDIRECT jump (PC <- the word AT the address, see the
+  485 f26a:             ; microcode: branch() fetches the target through R7 like BR fetches its operand through the PC), so G jumped
+  486 f26a:             ; through whatever was stored at AAAA. JSRUR R7 jumps TO AAAA and pushes a return address: the program ends
+  487 f26a:             ; with RET and lands back in the command loop.
+  488 f26a:             ;
+  489 f26a: 06 07             JSRUR R7
+  490 f26c: a0 f0 6a          BR cmdloop
+  491 f26f:             
+  492 f26f:             dumpreg:
+  493 f26f: 04 f9 7b          JSR showregs
+  494 f272:             ;      MVIB R6,NOMODE
+  495 f272: 0d 00             LDTI NOMODE
+  496 f274: e7 0f 00          STT monmode
+  497 f277:             
+  498 f277: a0 f0 6a          BR cmdloop
+  499 f27a:             
+  500 f27a:             ;
+  501 f27a:             ; ---- CompactFlash driver (YACC1-D 2026-09-22) -----------------------------------------------------------
+  502 f27a:             ; The card sits on two ports: P8 = register-select latch (ATA task-file register 0-7), P9 = data.
+  503 f27a:             ; 8-bit True IDE mode. Registers: 0 data, 1 error/feature, 2 sector count, 3-5 LBA0-2, 6 drive/head, 7 status/cmd.
+  504 f27a:             ; Entry points (also BIOS vectors at 0FFECh..): cfinit  ACC = 0 ok / 1 error (absent card times out);
+  505 f27a:             ;   cfread   sector CFLBA0..2 -> (R7), R7 += 512, ACC = 0 ok / 1 error;   cfwrite  (R7) -> sector, R7 += 512, same;
+  506 f27a:             ;   R6 and TMP are clobbered. const  ACC = 1 when a console byte waits (0 otherwise).
+  507 f27a:             ;
+  508 f27a:             CFSEL_DATA:  EQU 0
+  509 f27a:             CFSEL_FEAT:  EQU 1
+  510 f27a:             CFSEL_SCNT:  EQU 2
+  511 f27a:             CFSEL_LBA0:  EQU 3
+  512 f27a:             CFSEL_LBA1:  EQU 4
+  513 f27a:             CFSEL_LBA2:  EQU 5
+  514 f27a:             CFSEL_HEAD:  EQU 6
+  515 f27a:             CFSEL_CMD:   EQU 7
+  516 f27a:             ;
+  517 f27a:             ; wait while BSY (bit 7), bounded to 65536 polls; returns the status in ACC
+  518 f27a:             cfwait:
+  519 f27a: 1e 00 00            MVIW R6,0
+  520 f27d:             cfwaitl:
+  521 f27d: 78 07               OUTI P8,CFSEL_CMD
+  522 f27f: 99                  INP P9
+  523 f280: b3 80               ANDI 080H
+  524 f282: a1 f2 8e            BRZ cfwaitd
+  525 f285: 5e                  DECR R6
+  526 f286: 26                  MVRLA R6
+  527 f287: a2 f2 7d            BRNZ cfwaitl
+  528 f28a: 2e                  MVRHA R6
+  529 f28b: a2 f2 7d            BRNZ cfwaitl
+  530 f28e:             cfwaitd:
+  531 f28e: 78 07               OUTI P8,CFSEL_CMD
+  532 f290: 99                  INP P9
+  533 f291: 05                  RET
+  534 f292:             ;
+  535 f292:             ; wait until DRQ (bit 3), bounded; returns the status in ACC
+  536 f292:             cfdrq:
+  537 f292: 1e 00 00            MVIW R6,0
+  538 f295:             cfdrql:
+  539 f295: 78 07               OUTI P8,CFSEL_CMD
+  540 f297: 99                  INP P9
+  541 f298: b3 08               ANDI 008H
+  542 f29a: a2 f2 a6            BRNZ cfdrqd
+  543 f29d: 5e                  DECR R6
+  544 f29e: 26                  MVRLA R6
+  545 f29f: a2 f2 95            BRNZ cfdrql
+  546 f2a2: 2e                  MVRHA R6
+  547 f2a3: a2 f2 95            BRNZ cfdrql
+  548 f2a6:             cfdrqd:
+  549 f2a6: 78 07               OUTI P8,CFSEL_CMD
+  550 f2a8: 99                  INP P9
+  551 f2a9: 05                  RET
+  552 f2aa:             ;
+  553 f2aa:             cfinit:
+  554 f2aa: 04 f2 7a            JSR cfwait
+  555 f2ad: 78 06               OUTI P8,CFSEL_HEAD
+  556 f2af: 79 e0               OUTI P9,0E0H            ; LBA mode, drive 0
+  557 f2b1: 78 01               OUTI P8,CFSEL_FEAT
+  558 f2b3: 79 01               OUTI P9,001H            ; feature 1: 8-bit transfers
+  559 f2b5: 78 07               OUTI P8,CFSEL_CMD
+  560 f2b7: 79 ef               OUTI P9,0EFH            ; SET FEATURES
+  561 f2b9: 04 f2 7a            JSR cfwait
+  562 f2bc: b3 01               ANDI 001H               ; ERR bit; an absent card reads FFh and times out -> 1
+  563 f2be: 05                  RET
+  564 f2bf:             ;
+  565 f2bf:             ; task file <- CFLBA0..2, LBA mode, one sector
+  566 f2bf:             cfsetl:
+  567 f2bf: 78 03               OUTI P8,CFSEL_LBA0
+  568 f2c1: e4 0f 10            LDA CFLBA0
+  569 f2c4: 69                  OUTA P9
+  570 f2c5: 78 04               OUTI P8,CFSEL_LBA1
+  571 f2c7: e4 0f 11            LDA CFLBA1
+  572 f2ca: 69                  OUTA P9
+  573 f2cb: 78 05               OUTI P8,CFSEL_LBA2
+  574 f2cd: e4 0f 12            LDA CFLBA2
+  575 f2d0: 69                  OUTA P9
+  576 f2d1: 78 06               OUTI P8,CFSEL_HEAD
+  577 f2d3: 79 e0               OUTI P9,0E0H
+  578 f2d5: 78 02               OUTI P8,CFSEL_SCNT
+  579 f2d7: 79 01               OUTI P9,1
+  580 f2d9: 05                  RET
+  581 f2da:             ;
+  582 f2da:             cfread:
+  583 f2da: 04 f2 7a            JSR cfwait
+  584 f2dd: 04 f2 bf            JSR cfsetl
+  585 f2e0: 78 07               OUTI P8,CFSEL_CMD
+  586 f2e2: 79 20               OUTI P9,020H            ; READ SECTORS
+  587 f2e4: 04 f2 92            JSR cfdrq
+  588 f2e7: b3 08               ANDI 008H
+  589 f2e9: a1 f3 00            BRZ cferr
+  590 f2ec: 78 00               OUTI P8,CFSEL_DATA
+  591 f2ee: 1e 02 00            MVIW R6,512
+  592 f2f1:             cfrdl:
+  593 f2f1: 99                  INP P9
+  594 f2f2: 4f                  STAVR R7
+  595 f2f3: 57                  INCR R7
+  596 f2f4: 5e                  DECR R6
+  597 f2f5: 26                  MVRLA R6
+  598 f2f6: a2 f2 f1            BRNZ cfrdl
+  599 f2f9: 2e                  MVRHA R6
+  600 f2fa: a2 f2 f1            BRNZ cfrdl
+  601 f2fd: 0e 00               LDAI 0
+  602 f2ff: 05                  RET
+  603 f300:             cferr:
+  604 f300: 0e 01               LDAI 1
+  605 f302: 05                  RET
+  606 f303:             ;
+  607 f303:             cfwrite:
+  608 f303: 04 f2 7a            JSR cfwait
+  609 f306: 04 f2 bf            JSR cfsetl
+  610 f309: 78 07               OUTI P8,CFSEL_CMD
+  611 f30b: 79 30               OUTI P9,030H            ; WRITE SECTORS
+  612 f30d: 04 f2 92            JSR cfdrq
+  613 f310: b3 08               ANDI 008H
+  614 f312: a1 f3 00            BRZ cferr
+  615 f315: 78 00               OUTI P8,CFSEL_DATA
+  616 f317: 1e 02 00            MVIW R6,512
+  617 f31a:             cfwrl:
+  618 f31a: 47                  LDAVR R7
+  619 f31b: 69                  OUTA P9
+  620 f31c: 57                  INCR R7
+  621 f31d: 5e                  DECR R6
+  622 f31e: 26                  MVRLA R6
+  623 f31f: a2 f3 1a            BRNZ cfwrl
+  624 f322: 2e                  MVRHA R6
+  625 f323: a2 f3 1a            BRNZ cfwrl
+  626 f326: 04 f2 7a            JSR cfwait
+  627 f329: b3 01               ANDI 001H
+  628 f32b: 05                  RET
+  629 f32c:             ;
+  630 f32c:             ; const: ACC = 1 when a console byte is waiting. The emulator's port-2 console has no status: always ready.
+  631 f32c:             const:
+  632 f32c: af f3 32            BRDEV consthw
+  633 f32f: 0e 01               LDAI 1
+  634 f331: 05                  RET
+  635 f332:             consthw:
+  636 f332: 70 68               OUTI P0,(UARTCS!UARTA5)
+  637 f334: 91                  INP P1
+  638 f335: b3 01               ANDI 001H
+  639 f337: 05                  RET
+  640 f338:             ;
+  641 f338:             ; O command: boot. Read the boot block (LBA 0) to OSBASE, check 'P8' and OSCNT, read OSCNT sectors from LBA 1
+  642 f338:             ; to OSBASE and call it; the OS returns with RET.
+  643 f338:             ;
+  644 f338:             ;
+  645 f338:             ; ':' - Intel-hex loader (YACC1-D 2026-09-23). A ':' at the prompt starts load mode: the rest of the record is read
+  646 f338:             ; without echo (uartinne), its bytes stored from its address on, and the record acknowledged with one character:
+  647 f338:             ;   .  stored and the checksum is right
+  648 f338:             ;   ?  a bad hex digit or a bad checksum
+  649 f338:             ;   !  refused or not verified: an address outside $1000-$DFFF (the monitor's page, the stack and the ROM are
+  650 f338:             ;      protected; any write to $E000-$FFFF would reach the 28C64, review M2), or the byte read back differently
+  651 f338:             ; Between records everything up to the next ':' is skipped (CR, LF, blanks), so an assembler .img can be pasted into
+  652 f338:             ; a terminal or sent as is; ESC (or a NUL, the emulators' end of input) abandons, between records or inside one. The end record (type 01) prints
+  653 f338:             ; LOADED, or LOADED WITH ERRORS when any record failed, and returns to the prompt. Records of other types are read
+  654 f338:             ; and checked but not stored. Host side: tools/monload.py paces the characters (the UART has no FIFO enabled: one
+  655 f338:             ; character of buffering) and waits for each acknowledgement. Registers: R3 checksum, R4 count, R5 type,
+  656 f338:             ; R6 record status (0 ok, 1 bad hex, 2 refused/unverified), R7 the address; never R2.
+  657 f338:             ;
+  658 f338:             hexload:
+  659 f338: 0d 05               LDTI  LOADMODE
+  660 f33a: e7 0f 00            STT   monmode
+  661 f33d: 0d 00               LDTI  0
+  662 f33f: e7 0f 01            STT   lderr
+  663 f342:             ldrec:
+  664 f342: 1b 00 00            MVIW  R3,0
+  665 f345: 1c 00 00            MVIW  R4,0
+  666 f348: 1e 00 00            MVIW  R6,0
+  667 f34b: 04 f3 f3            JSR   ldbyte            ; byte count
+  668 f34e: 34                  MVARL R4
+  669 f34f: 04 f3 f3            JSR   ldbyte            ; address high
+  670 f352: 3f                  MVARH R7
+  671 f353: 04 f3 f3            JSR   ldbyte            ; address low
+  672 f356: 37                  MVARL R7
+  673 f357: 04 f3 f3            JSR   ldbyte            ; record type
+  674 f35a: 35                  MVARL R5
+  675 f35b:             ldloop:
+  676 f35b: 24                  MVRLA R4
+  677 f35c: a1 f3 8b            BRZ   ldsum
+  678 f35f: 04 f3 f3            JSR   ldbyte
+  679 f362: 09                  PUSH
+  680 f363: 25                  MVRLA R5
+  681 f364: a2 f3 85            BRNZ  ldskip            ; not a data record: check only
+  682 f367: 2f                  MVRHA R7                ; protect everything outside $1000-$DFFF
+  683 f368: 0d 0f               LDTI  00fh
+  684 f36a: a9 f3 70            BRGT  ldlowok
+  685 f36d: a0 f3 82            BR    ldref
+  686 f370:             ldlowok:
+  687 f370: 0d df               LDTI  0dfh
+  688 f372: a9 f3 82            BRGT  ldref
+  689 f375: 0a                  POP
+  690 f376: 4f                  STAVR R7
+  691 f377: 0b                  MVAT
+  692 f378: 47                  LDAVR R7                ; read it back
+  693 f379: a8 f3 86            BREQ  ldnext
+  694 f37c: 1e 00 02            MVIW  R6,2
+  695 f37f: a0 f3 86            BR    ldnext
+  696 f382:             ldref:
+  697 f382: 1e 00 02            MVIW  R6,2
+  698 f385:             ldskip:
+  699 f385: 0a                  POP
+  700 f386:             ldnext:
+  701 f386: 57                  INCR  R7
+  702 f387: 5c                  DECR  R4
+  703 f388: a0 f3 5b            BR    ldloop
+  704 f38b:             ldsum:
+  705 f38b: 04 f3 f3            JSR   ldbyte            ; the checksum: the record's bytes now sum to zero
+  706 f38e: 26                  MVRLA R6
+  707 f38f: 0d 01               LDTI  1
+  708 f391: a8 f3 aa            BREQ  ldbadrec
+  709 f394: 23                  MVRLA R3
+  710 f395: a2 f3 aa            BRNZ  ldbadrec
+  711 f398: 26                  MVRLA R6
+  712 f399: a2 f3 af            BRNZ  ldrefrec
+  713 f39c: 25                  MVRLA R5
+  714 f39d: 0d 01               LDTI  1
+  715 f39f: a8 f3 d2            BREQ  ldeof
+  716 f3a2: 0e 2e               LDAI  '.'
+  717 f3a4: 04 fa 4d            JSR   uartout
+  718 f3a7: a0 f3 bf            BR    ldwait
+  719 f3aa:             ldbadrec:
+  720 f3aa: 0e 3f               LDAI  '?'
+  721 f3ac: a0 f3 b1            BR    ldflag
+  722 f3af:             ldrefrec:
+  723 f3af: 0e 21               LDAI  '!'
+  724 f3b1:             ldflag:
+  725 f3b1: 04 fa 4d            JSR   uartout
+  726 f3b4: 0d 01               LDTI  1
+  727 f3b6: e7 0f 01            STT   lderr
+  728 f3b9: 25                  MVRLA R5
+  729 f3ba: 0d 01               LDTI  1
+  730 f3bc: a8 f3 d2            BREQ  ldeof
+  731 f3bf:             ldwait:
+  732 f3bf: 04 fa 95            JSR   uartinne          ; skip to the next ':'
+  733 f3c2: a1 f3 ea            BRZ   ldabort
+  734 f3c5: 0d 3a               LDTI  ':'
+  735 f3c7: a8 f3 42            BREQ  ldrec
+  736 f3ca: 0d 1b               LDTI  01bh
+  737 f3cc: a8 f3 ea            BREQ  ldabort
+  738 f3cf: a0 f3 bf            BR    ldwait
+  739 f3d2:             ldeof:
+  740 f3d2: e4 0f 01            LDA   lderr
+  741 f3d5: a2 f3 e1            BRNZ  ldeofbad
+  742 f3d8: 1f f4 3e            MVIW  R7,MSGLOADED
+  743 f3db: 04 fa 3f            JSR   stringout
+  744 f3de: a0 f0 6a            BR    cmdloop
+  745 f3e1:             ldeofbad:
+  746 f3e1: 1f f4 49            MVIW  R7,MSGLOADERR
+  747 f3e4: 04 fa 3f            JSR   stringout
+  748 f3e7: a0 f0 6a            BR    cmdloop
+  749 f3ea:             ldabort:
+  750 f3ea: 1f f4 60            MVIW  R7,MSGLOADAB
+  751 f3ed: 04 fa 3f            JSR   stringout
+  752 f3f0: a0 f0 6a            BR    cmdloop
+  753 f3f3:             ;
+  754 f3f3:             ; ldbyte: two hex digits (no echo) -> ACC, added into the checksum R3; a bad digit sets R6 = 1 and gives 0
+  755 f3f3:             ;
+  756 f3f3:             ldbyte:
+  757 f3f3: 04 f4 0a            JSR   ldhex
+  758 f3f6: b6                  SHL
+  759 f3f7: b6                  SHL
+  760 f3f8: b6                  SHL
+  761 f3f9: b6                  SHL
+  762 f3fa: b3 f0               ANDI  0f0h
+  763 f3fc: 09                  PUSH
+  764 f3fd: 04 f4 0a            JSR   ldhex
+  765 f400: 0b                  MVAT
+  766 f401: 0a                  POP
+  767 f402: ba                  ORT
+  768 f403: 09                  PUSH
+  769 f404: 0b                  MVAT
+  770 f405: 23                  MVRLA R3
+  771 f406: b8                  ADDT
+  772 f407: 33                  MVARL R3
+  773 f408: 0a                  POP
+  774 f409: 05                  RET
+  775 f40a:             ;
+  776 f40a:             ; ldhex: one hex digit (no echo) -> ACC 0..15; anything else sets R6 = 1 and gives 0
+  777 f40a:             ;
+  778 f40a:             ldhex:
+  779 f40a: 04 fa 95            JSR   uartinne
+  780 f40d: a1 f4 38            BRZ   ldhexab           ; NUL (the emulators' end of input) or ESC abandon, even inside a record
+  781 f410: 0d 1b               LDTI  01bh
+  782 f412: a8 f4 38            BREQ  ldhexab
+  783 f415: 04 f9 2a            JSR   toupper
+  784 f418: 0d 30               LDTI  '0'
+  785 f41a: a7 f4 32            BRLT  ldhexbad
+  786 f41d: 0d 39               LDTI  '9'
+  787 f41f: a9 f4 25            BRGT  ldhexaf
+  788 f422: b1 30               SUBI  '0'
+  789 f424: 05                  RET
+  790 f425:             ldhexaf:
+  791 f425: 0d 41               LDTI  'A'
+  792 f427: a7 f4 32            BRLT  ldhexbad
+  793 f42a: 0d 46               LDTI  'F'
+  794 f42c: a9 f4 32            BRGT  ldhexbad
+  795 f42f: b1 37               SUBI  037h
+  796 f431: 05                  RET
+  797 f432:             ldhexbad:
+  798 f432: 1e 00 01            MVIW  R6,1
+  799 f435: 0e 00               LDAI  0
+  800 f437: 05                  RET
+  801 f438:             ldhexab:                        ; out of any depth of ldbyte/ldhex: the loader runs from the command loop, whose
+  802 f438: 19 0e ff            MVIW  R1,STACK          ; stack is empty, so resetting it drops the return addresses and pushed bytes
+  803 f43b: a0 f3 ea            BR    ldabort
+  804 f43e: 0a 0d 4c 4f 
+            41 44 45 44 
+            0a 0d 00    MSGLOADED: DB 0ah,0dh,"LOADED",0ah,0dh,0
+  805 f449: 0a 0d 4c 4f 
+            41 44 45 44 
+            20 57 49 54 
+            48 20 45 52 
+            52 4f 52 53 
+            0a 0d 00    MSGLOADERR: DB 0ah,0dh,"LOADED WITH ERRORS",0ah,0dh,0
+  806 f460: 0a 0d 4c 4f 
+            41 44 20 41 
+            42 41 4e 44 
+            4f 4e 45 44 
+            0a 0d 00    MSGLOADAB: DB 0ah,0dh,"LOAD ABANDONED",0ah,0dh,0
+  807 f473:             ;
+  808 f473:             boot:
+  809 f473: 1f f4 df            MVIW R7,MSGBOOT
+  810 f476: 04 fa 3f            JSR stringout
+  811 f479: 04 f2 aa            JSR cfinit
+  812 f47c: a2 f4 cd            BRNZ bootfail
+  813 f47f: 0e 00               LDAI 0
+  814 f481: e5 0f 10            STA CFLBA0
+  815 f484: e5 0f 11            STA CFLBA1
+  816 f487: e5 0f 12            STA CFLBA2
+  817 f48a: 1f 10 00            MVIW R7,OSBASE
+  818 f48d: 04 f2 da            JSR cfread
+  819 f490: a2 f4 cd            BRNZ bootfail
+  820 f493: e4 10 00            LDA OSBASE
+  821 f496: 0d 50               LDTI 'P'
+  822 f498: aa f4 d6            BRNEQ bootnos
+  823 f49b: e4 10 01            LDA OSBASE+1
+  824 f49e: 0d 38               LDTI '8'
+  825 f4a0: aa f4 d6            BRNEQ bootnos
+  826 f4a3: e4 10 03            LDA OSBASE+3            ; OSCNT
+  827 f4a6: a1 f4 d6            BRZ bootnos
+  828 f4a9: 35                  MVARL R5
+  829 f4aa: 1f 10 00            MVIW R7,OSBASE
+  830 f4ad: 0e 01               LDAI 1
+  831 f4af: e5 0f 10            STA CFLBA0
+  832 f4b2:             bootl:
+  833 f4b2: 04 f2 da            JSR cfread
+  834 f4b5: a2 f4 cd            BRNZ bootfail
+  835 f4b8: e4 0f 10            LDA CFLBA0
+  836 f4bb: b0 01               ADDI 1
+  837 f4bd: e5 0f 10            STA CFLBA0
+  838 f4c0: 5d                  DECR R5
+  839 f4c1: 25                  MVRLA R5
+  840 f4c2: a2 f4 b2            BRNZ bootl
+  841 f4c5: 1f 10 00            MVIW R7,OSBASE
+  842 f4c8: 06 07               JSRUR R7
+  843 f4ca: a0 f0 6a            BR cmdloop
+  844 f4cd:             bootfail:
+  845 f4cd: 1f f4 f0            MVIW R7,MSGCFERR
+  846 f4d0: 04 fa 3f            JSR stringout
+  847 f4d3: a0 f0 6a            BR cmdloop
+  848 f4d6:             bootnos:
+  849 f4d6: 1f f4 fb            MVIW R7,MSGNOOS
+  850 f4d9: 04 fa 3f            JSR stringout
+  851 f4dc: a0 f0 6a            BR cmdloop
+  852 f4df: 0a 0d 42 4f 
+            4f 54 20 46 
+            52 4f 4d 20 
+            43 46 0a 0d 
+            00          MSGBOOT: DB 0ah,0dh,"BOOT FROM CF",0ah,0dh,0
+  853 f4f0: 43 46 20 45 
+            52 52 4f 52 
+            0a 0d 00    MSGCFERR: DB "CF ERROR",0ah,0dh,0
+  854 f4fb: 4e 4f 20 4f 
+            53 20 4f 4e 
+            20 54 48 45 
+            20 43 41 52 
+            44 0a 0d 00 MSGNOOS: DB "NO OS ON THE CARD",0ah,0dh,0
+  855 f50f:             ;
+  856 f50f:             ; ---- Video card driver (YACC1-D 2026-09-25) --------------------------------------------------------------------
+  857 f50f:             ; The screen is VCOLSV x VROWS bytes from VIDRAM, row after row; a byte's bits 0-5 pick one of the 64 glyphs of the
+  858 f50f:             ; character EPROM (the card latches VDATA0..5 only), bit 7 is inverse video, bit 6 is unused. The driver stores
+  859 f50f:             ; ASCII with $60-$7F moved to $40-$5F (upper case), so a 2513-style set (code = ASCII bits 0-5) shows the text as sent. Cursor: VROW/VCOL, VLINE =
+  860 f50f:             ; the address of the row. vputc handles CR (column 0), LF (column 0 of the next row: Y1/OS ends lines with LF
+  861 f50f:             ; alone), BS (one left, no erase), TAB (spaces to the next multiple of 8), FF (clear + home); other control bytes and
+  862 f50f:             ; DEL are ignored; a character in the last column wraps; LF on the last row scrolls (the whole screen moves up one
+  863 f50f:             ; row, the last row is blanked). Only instructions of the 2021 set: no LDZ/STZ/ADDIW/SHL16/BRUR, no R2.
+  864 f50f:             ;
+  865 f50f:             ; vidreset: at reset. Mirroring and the CRTC cursor off, cursor home, probe; with VIDAUTO also V I + mirroring on.
+  866 f50f:             vidreset:
+  867 f50f: 0e 00               LDAI 0
+  868 f511: e5 0f f1            STA VIDMIR
+  869 f514: e5 0f f2            STA VIDCUR
+  870 f517: 04 f5 c0            JSR vhome
+  871 f51a: 04 f5 31            JSR vprobe
+  872 f51d: 0e 00               LDAI VIDAUTO
+  873 f51f: a1 f5 30            BRZ vidrx
+  874 f522: e4 0f f0            LDA VIDPRES
+  875 f525: a1 f5 30            BRZ vidrx
+  876 f528: 04 f5 98            JSR vinit
+  877 f52b: 0e 01               LDAI 1
+  878 f52d: e5 0f f1            STA VIDMIR
+  879 f530: 05          vidrx:  RET
+  880 f531:             ;
+  881 f531:             ; vprobe: VIDPRES (and ACC) = 1 when the byte at VIDRAM keeps $55 and then $AA, else 0; the old byte is put back.
+  882 f531:             ; An undecoded block reads what was last on the bus: between each STA and its LDA the LDA's own opcode and operand
+  883 f531:             ; bytes ($E4 $D0 $00) cross the bus, so a floating bus reads $00, not the pattern.
+  884 f531:             vprobe:
+  885 f531: e4 d0 00            LDA VIDRAM
+  886 f534: 09                  PUSH
+  887 f535: 0e 55               LDAI 055h
+  888 f537: e5 d0 00            STA VIDRAM
+  889 f53a: e4 d0 00            LDA VIDRAM
+  890 f53d: 0d 55               LDTI 055h
+  891 f53f: aa f5 54            BRNEQ vprno
+  892 f542: 0e aa               LDAI 0aah
+  893 f544: e5 d0 00            STA VIDRAM
+  894 f547: e4 d0 00            LDA VIDRAM
+  895 f54a: 0d aa               LDTI 0aah
+  896 f54c: aa f5 54            BRNEQ vprno
+  897 f54f: 0e 01               LDAI 1
+  898 f551: a0 f5 56            BR vprset
+  899 f554: 0e 00       vprno:  LDAI 0
+  900 f556: e5 0f f0    vprset: STA VIDPRES
+  901 f559: 0a                  POP
+  902 f55a: e5 d0 00            STA VIDRAM
+  903 f55d: 04 f5 64            JSR vmode
+  904 f560: e4 0f f0            LDA VIDPRES
+  905 f563: 05                  RET
+  906 f564:             ;
+  907 f564:             ; vmode (2026-10-22): the card's geometry from the JP1 latch at VLATCH ($D801, read only when the probe found a card).
+  908 f564:             ; Bit 2 = 1: the V1.0-V1.2 card (11.0592 MHz, 6 dots, 80 x 24; on the card in the machine a jumper on JP1 3-4 holds
+  909 f564:             ; the bit high). Bit 2 = 0: a V1.3 card at 12 MHz, its DOTS jumper on bit 0: 1 (open) = 6 dots, 80 x 24; 0 (fitted)
+  910 f564:             ; = 8 dots, 64 x 24. Sets VCOLSV and VSCRLN; R6 = the CRTC's R0..R3 for vinit (the rest are common: vcrtab)
+  911 f564: 1e f8 de    vmode:  MVIW R6,vcr10
+  912 f567: 0e 50               LDAI 80
+  913 f569: e5 0f f8            STA VCOLSV
+  914 f56c: 0e e6               LDAI 230                ; 80*(VROWS-1)/8
+  915 f56e: e5 0f f9            STA VSCRLN
+  916 f571: e4 0f f0            LDA VIDPRES
+  917 f574: a1 f5 97            BRZ vmodex
+  918 f577: e4 d8 01            LDA VLATCH
+  919 f57a: b3 04               ANDI 4
+  920 f57c: a2 f5 97            BRNZ vmodex
+  921 f57f: 1e f8 e2            MVIW R6,vcr13
+  922 f582: e4 d8 01            LDA VLATCH
+  923 f585: b3 01               ANDI 1
+  924 f587: a2 f5 97            BRNZ vmodex
+  925 f58a: 1e f8 e6            MVIW R6,vcr64
+  926 f58d: 0e 40               LDAI 64
+  927 f58f: e5 0f f8            STA VCOLSV
+  928 f592: 0e b8               LDAI 184                ; 64*(VROWS-1)/8
+  929 f594: e5 0f f9            STA VSCRLN
+  930 f597: 05          vmodex: RET
+  931 f598:             ;
+  932 f598:             ; vinit: the CRTC's 16 registers - R0..R3 for the card vmode found, R4..R15 from vcrtab - the CRTC cursor on, then
+  933 f598:             ; vcls (R6, R7 clobbered)
+  934 f598: 04 f5 64    vinit:  JSR vmode
+  935 f59b: 0e 00               LDAI 0
+  936 f59d: e5 d8 00    vinitl: STA VCRTCA
+  937 f5a0: 09                  PUSH
+  938 f5a1: 0d 04               LDTI 4
+  939 f5a3: aa f5 a9            BRNEQ vinitn
+  940 f5a6: 1e f8 ea            MVIW R6,vcrtab
+  941 f5a9: 46          vinitn: LDAVR R6
+  942 f5aa: e5 d8 02            STA VCRTCD
+  943 f5ad: 56                  INCR R6
+  944 f5ae: 0a                  POP
+  945 f5af: b0 01               ADDI 1
+  946 f5b1: 0d 10               LDTI 16
+  947 f5b3: aa f5 9d            BRNEQ vinitl
+  948 f5b6: 0e 01               LDAI 1
+  949 f5b8: e5 0f f2            STA VIDCUR
+  950 f5bb:             ; vcls: every byte of the display RAM a space, cursor home
+  951 f5bb: 0e 20       vcls:   LDAI ' '
+  952 f5bd: 04 f5 cf            JSR vfill
+  953 f5c0:             ; vhome: cursor to row 0, column 0 (R7 clobbered)
+  954 f5c0: 0e 00       vhome:  LDAI 0
+  955 f5c2: e5 0f f3            STA VROW
+  956 f5c5: e5 0f f4            STA VCOL
+  957 f5c8: 1f d0 00            MVIW R7,VIDRAM
+  958 f5cb: ef 0f f6            STR R7,VLINE
+  959 f5ce: 05                  RET
+  960 f5cf:             ;
+  961 f5cf:             ; vfill: ACC to all VIDSIZE bytes of the display RAM, 8 per pass (R7, TMP clobbered, R5 kept)
+  962 f5cf: 07 05       vfill:  PUSHR R5
+  963 f5d1: 0b                  MVAT
+  964 f5d2: 1f d0 00            MVIW R7,VIDRAM
+  965 f5d5: 15 00               MVIB R5,(VIDSIZE/8).0
+  966 f5d7: 0c          vfilll: MVTA
+  967 f5d8: 4f                  STAVR R7
+  968 f5d9: 57                  INCR R7
+  969 f5da: 4f                  STAVR R7
+  970 f5db: 57                  INCR R7
+  971 f5dc: 4f                  STAVR R7
+  972 f5dd: 57                  INCR R7
+  973 f5de: 4f                  STAVR R7
+  974 f5df: 57                  INCR R7
+  975 f5e0: 4f                  STAVR R7
+  976 f5e1: 57                  INCR R7
+  977 f5e2: 4f                  STAVR R7
+  978 f5e3: 57                  INCR R7
+  979 f5e4: 4f                  STAVR R7
+  980 f5e5: 57                  INCR R7
+  981 f5e6: 4f                  STAVR R7
+  982 f5e7: 57                  INCR R7
+  983 f5e8: 5d                  DECR R5
+  984 f5e9: 25                  MVRLA R5
+  985 f5ea: a2 f5 d7            BRNZ vfilll
+  986 f5ed: 08 50               POPR R5
+  987 f5ef: 05                  RET
+  988 f5f0:             ;
+  989 f5f0:             ; vputc: ACC to the screen at the cursor (see above). Keeps R3-R7 and TMP; ACC is not kept (charout has its copy).
+  990 f5f0: e5 0f f5    vputc:  STA VCHAR
+  991 f5f3: 0c                  MVTA
+  992 f5f4: 09                  PUSH
+  993 f5f5: 07 07               PUSHR R7
+  994 f5f7: e4 0f f5            LDA VCHAR
+  995 f5fa: b3 7f               ANDI 07fh
+  996 f5fc: 0d 20               LDTI 020h
+  997 f5fe: a7 f6 14            BRLT vpctl
+  998 f601: 0d 7f               LDTI 07fh
+  999 f603: a8 f6 0c            BREQ vpdone
+ 1000 f606: 04 f6 e4            JSR vupper
+ 1001 f609: 04 f6 5f            JSR vpchar
+ 1002 f60c: 04 f6 fa    vpdone: JSR vcursor
+ 1003 f60f: 08 70               POPR R7
+ 1004 f611: 0a                  POP
+ 1005 f612: 0b                  MVAT
+ 1006 f613: 05                  RET
+ 1007 f614: 0d 0d       vpctl:  LDTI 0dh
+ 1008 f616: a8 f6 3d            BREQ vpcr
+ 1009 f619: 0d 0a               LDTI 0ah
+ 1010 f61b: a8 f6 45            BREQ vplf
+ 1011 f61e: 0d 08               LDTI 08h
+ 1012 f620: a8 f6 4b            BREQ vpbs
+ 1013 f623: 0d 0c               LDTI 0ch
+ 1014 f625: a8 f6 59            BREQ vpff
+ 1015 f628: 0d 09               LDTI 09h
+ 1016 f62a: aa f6 0c            BRNEQ vpdone
+ 1017 f62d: 0e 20       vptab:  LDAI ' '
+ 1018 f62f: 04 f6 5f            JSR vpchar
+ 1019 f632: e4 0f f4            LDA VCOL
+ 1020 f635: b3 07               ANDI 7
+ 1021 f637: a2 f6 2d            BRNZ vptab
+ 1022 f63a: a0 f6 0c            BR vpdone
+ 1023 f63d: 0e 00       vpcr:   LDAI 0
+ 1024 f63f: e5 0f f4            STA VCOL
+ 1025 f642: a0 f6 0c            BR vpdone
+ 1026 f645: 04 f6 77    vplf:   JSR vlf
+ 1027 f648: a0 f6 0c            BR vpdone
+ 1028 f64b: e4 0f f4    vpbs:   LDA VCOL
+ 1029 f64e: a1 f6 0c            BRZ vpdone
+ 1030 f651: b1 01               SUBI 1
+ 1031 f653: e5 0f f4            STA VCOL
+ 1032 f656: a0 f6 0c            BR vpdone
+ 1033 f659: 04 f5 bb    vpff:   JSR vcls
+ 1034 f65c: a0 f6 0c            BR vpdone
+ 1035 f65f:             ;
+ 1036 f65f:             ; vpchar: ACC stored at the cursor, the cursor one right; past the last column to the next row (R7, TMP clobbered)
+ 1037 f65f: 09          vpchar: PUSH
+ 1038 f660: 04 f6 ec            JSR vcaddr
+ 1039 f663: 0a                  POP
+ 1040 f664: 4f                  STAVR R7
+ 1041 f665: e4 0f f4            LDA VCOL
+ 1042 f668: b0 01               ADDI 1
+ 1043 f66a: e5 0f f4            STA VCOL
+ 1044 f66d: e6 0f f8            LDT VCOLSV
+ 1045 f670: aa f6 76            BRNEQ vpchx
+ 1046 f673: 04 f6 77            JSR vlf
+ 1047 f676: 05          vpchx:  RET
+ 1048 f677:             ;
+ 1049 f677:             ; vlf: column 0 of the next row; on the last row the screen scrolls instead (R7, TMP clobbered)
+ 1050 f677: 0e 00       vlf:    LDAI 0
+ 1051 f679: e5 0f f4            STA VCOL
+ 1052 f67c: e4 0f f3            LDA VROW
+ 1053 f67f: b0 01               ADDI 1
+ 1054 f681: 0d 18               LDTI VROWS
+ 1055 f683: a8 f6 96            BREQ vscroll
+ 1056 f686: e5 0f f3            STA VROW
+ 1057 f689: f7 0f f6            LDR R7,VLINE
+ 1058 f68c: e6 0f f8            LDT VCOLSV
+ 1059 f68f: 04 f6 f2            JSR vaddt
+ 1060 f692: ef 0f f6            STR R7,VLINE
+ 1061 f695: 05                  RET
+ 1062 f696:             ;
+ 1063 f696:             ; vscroll: rows 1..VROWS-1 up one row (8 bytes per pass), the last row blanked; R5/R6 kept, R7 clobbered
+ 1064 f696:             vscroll:
+ 1065 f696: 07 06               PUSHR R6
+ 1066 f698: 07 05               PUSHR R5
+ 1067 f69a: 1f d0 00            MVIW R7,VIDRAM
+ 1068 f69d: e6 0f f8            LDT VCOLSV
+ 1069 f6a0: 04 f6 f2            JSR vaddt
+ 1070 f6a3: 07 07               PUSHR R7
+ 1071 f6a5: 08 60               POPR R6                 ; R6 = VIDRAM + VCOLSV: row 1
+ 1072 f6a7: 1f d0 00            MVIW R7,VIDRAM
+ 1073 f6aa: e4 0f f9            LDA VSCRLN
+ 1074 f6ad: 35                  MVARL R5
+ 1075 f6ae: 46          vscrl:  LDAVR R6
+ 1076 f6af: 4f                  STAVR R7
+ 1077 f6b0: 56                  INCR R6
+ 1078 f6b1: 57                  INCR R7
+ 1079 f6b2: 46                  LDAVR R6
+ 1080 f6b3: 4f                  STAVR R7
+ 1081 f6b4: 56                  INCR R6
+ 1082 f6b5: 57                  INCR R7
+ 1083 f6b6: 46                  LDAVR R6
+ 1084 f6b7: 4f                  STAVR R7
+ 1085 f6b8: 56                  INCR R6
+ 1086 f6b9: 57                  INCR R7
+ 1087 f6ba: 46                  LDAVR R6
+ 1088 f6bb: 4f                  STAVR R7
+ 1089 f6bc: 56                  INCR R6
+ 1090 f6bd: 57                  INCR R7
+ 1091 f6be: 46                  LDAVR R6
+ 1092 f6bf: 4f                  STAVR R7
+ 1093 f6c0: 56                  INCR R6
+ 1094 f6c1: 57                  INCR R7
+ 1095 f6c2: 46                  LDAVR R6
+ 1096 f6c3: 4f                  STAVR R7
+ 1097 f6c4: 56                  INCR R6
+ 1098 f6c5: 57                  INCR R7
+ 1099 f6c6: 46                  LDAVR R6
+ 1100 f6c7: 4f                  STAVR R7
+ 1101 f6c8: 56                  INCR R6
+ 1102 f6c9: 57                  INCR R7
+ 1103 f6ca: 46                  LDAVR R6
+ 1104 f6cb: 4f                  STAVR R7
+ 1105 f6cc: 56                  INCR R6
+ 1106 f6cd: 57                  INCR R7
+ 1107 f6ce: 5d                  DECR R5
+ 1108 f6cf: 25                  MVRLA R5
+ 1109 f6d0: a2 f6 ae            BRNZ vscrl
+ 1110 f6d3: e4 0f f8            LDA VCOLSV
+ 1111 f6d6: 35                  MVARL R5
+ 1112 f6d7: d7 20       vscrb:  LDIVR R7,' '
+ 1113 f6d9: 57                  INCR R7
+ 1114 f6da: 5d                  DECR R5
+ 1115 f6db: 25                  MVRLA R5
+ 1116 f6dc: a2 f6 d7            BRNZ vscrb
+ 1117 f6df: 08 50               POPR R5
+ 1118 f6e1: 08 60               POPR R6
+ 1119 f6e3: 05                  RET
+ 1120 f6e4:             ;
+ 1121 f6e4:             ; vupper: $60-$7F down to $40-$5F (lower case to upper; the monitor's toupper also moves [ \ ] ^ _, which the
+ 1122 f6e4:             ; 64-glyph set has)
+ 1123 f6e4: 0d 60       vupper: LDTI 060h
+ 1124 f6e6: a7 f6 eb            BRLT vuppx
+ 1125 f6e9: b1 20               SUBI 020h
+ 1126 f6eb: 05          vuppx:  RET
+ 1127 f6ec:             ;
+ 1128 f6ec:             ; vcaddr: R7 = VLINE + VCOL, the cursor's address (TMP clobbered)
+ 1129 f6ec: e6 0f f4    vcaddr: LDT VCOL
+ 1130 f6ef: f7 0f f6            LDR R7,VLINE
+ 1131 f6f2:             ; vaddt: R7 += TMP (8 bits). The ADDIC follows the ADDI with only register moves between: the carry is the add's
+ 1132 f6f2:             ; on the machine and on both emulators (docs/programming/ISA-REFERENCE.md section 6)
+ 1133 f6f2: 27          vaddt:  MVRLA R7
+ 1134 f6f3: b8                  ADDT
+ 1135 f6f4: 37                  MVARL R7
+ 1136 f6f5: 2f                  MVRHA R7
+ 1137 f6f6: e2 00               ADDIC 0
+ 1138 f6f8: 3f                  MVARH R7
+ 1139 f6f9: 05                  RET
+ 1140 f6fa:             ;
+ 1141 f6fa:             ; vcursor: with VIDCUR set, the CRTC's cursor registers R14/R15 <- the cursor's offset from VIDRAM (R7 clobbered)
+ 1142 f6fa:             vcursor:
+ 1143 f6fa: e4 0f f2            LDA VIDCUR
+ 1144 f6fd: a1 f7 17            BRZ vcurx
+ 1145 f700: 04 f6 ec            JSR vcaddr
+ 1146 f703: 0e 0e               LDAI 14
+ 1147 f705: e5 d8 00            STA VCRTCA
+ 1148 f708: 2f                  MVRHA R7
+ 1149 f709: b1 d0               SUBI (VIDRAM).1
+ 1150 f70b: e5 d8 02            STA VCRTCD
+ 1151 f70e: 0e 0f               LDAI 15
+ 1152 f710: e5 d8 00            STA VCRTCA
+ 1153 f713: 27                  MVRLA R7
+ 1154 f714: e5 d8 02            STA VCRTCD
+ 1155 f717: 05          vcurx:  RET
+ 1156 f718:             ;
+ 1157 f718:             ; vidctl: the video entry at $FFBC (JSR vidctl / RET, below the full vector table), for Y1/OS and programs.
+ 1158 f718:             ; ACC = 0 probe (ACC = VIDPRES), 1 init (V I), 2 clear + home (V C); anything else: ACC = VIDPRES.
+ 1159 f718:             ; A caller checks that $FFBC holds $04 (JSR) first: an older ROM has $FF there. Clobbers R5-R7, TMP.
+ 1160 f718: 0d 01       vidctl: LDTI 1
+ 1161 f71a: a8 f7 2b            BREQ vctli
+ 1162 f71d: 0d 02               LDTI 2
+ 1163 f71f: a8 f7 31            BREQ vctlc
+ 1164 f722: a2 f7 34            BRNZ vctlx
+ 1165 f725: 04 f5 31            JSR vprobe
+ 1166 f728: a0 f7 34            BR vctlx
+ 1167 f72b: 04 f5 98    vctli:  JSR vinit
+ 1168 f72e: a0 f7 34            BR vctlx
+ 1169 f731: 04 f5 bb    vctlc:  JSR vcls
+ 1170 f734: e4 0f f0    vctlx:  LDA VIDPRES
+ 1171 f737: 05                  RET
+ 1172 f738:             ;
+ 1173 f738:             ; ---- V: the video unit (monitor command) ---------------------------------------------------------------------
+ 1174 f738:             ; V then a letter (blanks skipped); numbers are hex, blanks between them optional. V? (or any other letter) lists:
+ 1175 f738:             ;   VS  status          VP  probe again      VI  init (CRTC, clear, home)     VC  clear, home
+ 1176 f738:             ;   VM1 / VM0  mirror on / off               VW rr cc text  text at row rr, column cc (not the cursor)
+ 1177 f738:             ;   VB aaaa bb bb ..  bytes from aaaa ($Dxxx only)   VF bb  fill the 2K     VD  the screen as text (not mirrored)
+ 1178 f738:             ;   VR rr [vv]  write CRTC register rr, or read it
+ 1179 f738:             ;
+ 1180 f738:             cmd_video:
+ 1181 f738: 0d 00               LDTI NOMODE
+ 1182 f73a: e7 0f 00            STT monmode
+ 1183 f73d: 04 f8 cf            JSR vskip
+ 1184 f740: 04 f9 2a            JSR toupper
+ 1185 f743: 0d 53               LDTI 'S'
+ 1186 f745: a8 f7 95            BREQ vcstat
+ 1187 f748: 0d 50               LDTI 'P'
+ 1188 f74a: a8 f7 7b            BREQ vcprob
+ 1189 f74d: 0d 49               LDTI 'I'
+ 1190 f74f: a8 f7 81            BREQ vcinit
+ 1191 f752: 0d 43               LDTI 'C'
+ 1192 f754: a8 f7 87            BREQ vcclr
+ 1193 f757: 0d 4d               LDTI 'M'
+ 1194 f759: a8 f7 8d            BREQ vcmir
+ 1195 f75c: 0d 57               LDTI 'W'
+ 1196 f75e: a8 f7 d5            BREQ vcwrt
+ 1197 f761: 0d 42               LDTI 'B'
+ 1198 f763: a8 f8 2d            BREQ vcbyt
+ 1199 f766: 0d 46               LDTI 'F'
+ 1200 f768: a8 f8 52            BREQ vcfil
+ 1201 f76b: 0d 44               LDTI 'D'
+ 1202 f76d: a8 f8 5b            BREQ vcdump
+ 1203 f770: 0d 52               LDTI 'R'
+ 1204 f772: a8 f8 a4            BREQ vcreg
+ 1205 f775: 1f fe e0            MVIW R7,VHELP
+ 1206 f778: a0 f7 b9            BR vcmsg
+ 1207 f77b: 04 f5 31    vcprob: JSR vprobe
+ 1208 f77e: a0 f7 95            BR vcstat
+ 1209 f781: 04 f5 98    vcinit: JSR vinit
+ 1210 f784: a0 f7 95            BR vcstat
+ 1211 f787: 04 f5 bb    vcclr:  JSR vcls
+ 1212 f78a: a0 f7 b6            BR vcok
+ 1213 f78d: 04 f8 cf    vcmir:  JSR vskip                ; '1' ($31) -> 1, '0' ($30) -> 0
+ 1214 f790: b3 01               ANDI 1
+ 1215 f792: e5 0f f1            STA VIDMIR
+ 1216 f795: 1f fe aa    vcstat: MVIW R7,MSGVST          ; VIDPRES, VIDMIR, VIDCUR, VROW, VCOL ($0FF0-$0FF4), each after its label
+ 1217 f798: 1e 0f f0            MVIW R6,VIDPRES
+ 1218 f79b: 04 fa 3f    vcstl:  JSR stringout
+ 1219 f79e: 57                  INCR R7
+ 1220 f79f: 46                  LDAVR R6
+ 1221 f7a0: 04 fa 02            JSR showbytea
+ 1222 f7a3: 56                  INCR R6
+ 1223 f7a4: 26                  MVRLA R6
+ 1224 f7a5: 0d f5               LDTI (VCOL+1).0
+ 1225 f7a7: aa f7 9b            BRNEQ vcstl
+ 1226 f7aa: 1f fe d3            MVIW R7,MSGVCOL         ; 2026-10-22: the columns vmode set ($50 or $40)
+ 1227 f7ad: 04 fa 3f            JSR stringout
+ 1228 f7b0: e4 0f f8            LDA VCOLSV
+ 1229 f7b3: 04 fa 02            JSR showbytea
+ 1230 f7b6: 1f fb 04    vcok:   MVIW R7,CRLF
+ 1231 f7b9: 04 fa 3f    vcmsg:  JSR stringout
+ 1232 f7bc: a0 f0 6a            BR cmdloop
+ 1233 f7bf: 19 0e ff    vcbad:  MVIW R1,STACK           ; from any depth: the V command runs from the command loop, whose stack is empty
+ 1234 f7c2: 04 fa 77    vcbadl: JSR uartin              ; the rest of the line is dropped (else its characters would run as commands:
+ 1235 f7c5: 0d 0a               LDTI 0ah                ; a 0 would stop the machine)
+ 1236 f7c7: a8 f7 cf            BREQ vcbadx
+ 1237 f7ca: 0d 0d               LDTI 0dh
+ 1238 f7cc: aa f7 c2            BRNEQ vcbadl
+ 1239 f7cf: 1f fe db    vcbadx: MVIW R7,MSGVBAD
+ 1240 f7d2: a0 f7 b9            BR vcmsg
+ 1241 f7d5:             ;
+ 1242 f7d5:             ; VW rr cc text: rows 0..VROWS-1, columns 0..VCOLSV-1; one blank after cc is the separator, the text runs to CR/LF
+ 1243 f7d5:             ; (upper-cased, stored as typed, it may run on into the next rows but stops at the end of the display RAM)
+ 1244 f7d5: 04 f8 d8    vcwrt:  JSR vgetb
+ 1245 f7d8: 0d 17               LDTI VROWS-1
+ 1246 f7da: a9 f7 bf            BRGT vcbad
+ 1247 f7dd: 09                  PUSH
+ 1248 f7de: 04 f8 d8            JSR vgetb
+ 1249 f7e1: e5 0f f5            STA VCHAR
+ 1250 f7e4: e4 0f f8            LDA VCOLSV
+ 1251 f7e7: b1 01               SUBI 1
+ 1252 f7e9: 0b                  MVAT
+ 1253 f7ea: e4 0f f5            LDA VCHAR
+ 1254 f7ed: a9 f7 bf            BRGT vcbad
+ 1255 f7f0: 0a                  POP
+ 1256 f7f1: 1f d0 00            MVIW R7,VIDRAM
+ 1257 f7f4: a1 f8 04    vcwrl:  BRZ vcwrc
+ 1258 f7f7: 09                  PUSH
+ 1259 f7f8: e6 0f f8            LDT VCOLSV
+ 1260 f7fb: 04 f6 f2            JSR vaddt
+ 1261 f7fe: 0a                  POP
+ 1262 f7ff: b1 01               SUBI 1
+ 1263 f801: a0 f7 f4            BR vcwrl
+ 1264 f804: e6 0f f5    vcwrc:  LDT VCHAR
+ 1265 f807: 04 f6 f2            JSR vaddt
+ 1266 f80a: 04 fa 77            JSR uartin
+ 1267 f80d: 0d 20               LDTI ' '
+ 1268 f80f: aa f8 15            BRNEQ vcwrs
+ 1269 f812: 04 fa 77    vcwrn:  JSR uartin
+ 1270 f815: 0d 0d       vcwrs:  LDTI 0dh
+ 1271 f817: a8 f7 b6            BREQ vcok
+ 1272 f81a: 0d 0a               LDTI 0ah
+ 1273 f81c: a8 f7 b6            BREQ vcok
+ 1274 f81f: 04 f6 e4            JSR vupper
+ 1275 f822: 4f                  STAVR R7
+ 1276 f823: 57                  INCR R7
+ 1277 f824: 2f                  MVRHA R7
+ 1278 f825: 0d d8               LDTI (VIDRAM+VIDSIZE).1
+ 1279 f827: aa f8 12            BRNEQ vcwrn
+ 1280 f82a: a0 f7 b6            BR vcok
+ 1281 f82d:             ;
+ 1282 f82d:             ; VB aaaa bb bb ..: bytes stored from aaaa on, to CR/LF; aaaa must be in VIDRAM's 4K block and the bytes stop at its
+ 1283 f82d:             ; end (never the ROM). Mind the card: an odd address in the CRTC half is the JP1 latch, which drives the bus even
+ 1284 f82d:             ; while the CPU writes (docs/cards/video.md finding 6.4)
+ 1285 f82d: 04 f8 d8    vcbyt:  JSR vgetb
+ 1286 f830: 3f                  MVARH R7
+ 1287 f831: 04 f8 d8            JSR vgetb
+ 1288 f834: 37                  MVARL R7
+ 1289 f835: 2f          vcbytl: MVRHA R7
+ 1290 f836: b3 f0               ANDI 0f0h
+ 1291 f838: 0d d0               LDTI (VIDRAM).1
+ 1292 f83a: aa f7 bf            BRNEQ vcbad             ; outside the block (or run off its end): ? and nothing stored there
+ 1293 f83d: 04 f8 cf            JSR vskip
+ 1294 f840: 0d 0d               LDTI 0dh
+ 1295 f842: a8 f7 b6            BREQ vcok
+ 1296 f845: 0d 0a               LDTI 0ah
+ 1297 f847: a8 f7 b6            BREQ vcok
+ 1298 f84a: 04 f9 04            JSR getbytec
+ 1299 f84d: 4f                  STAVR R7
+ 1300 f84e: 57                  INCR R7
+ 1301 f84f: a0 f8 35            BR vcbytl
+ 1302 f852:             ;
+ 1303 f852:             ; VF bb: fill the 2K display RAM (a RAM test by eye: VF55, VD)
+ 1304 f852: 04 f8 d8    vcfil:  JSR vgetb
+ 1305 f855: 04 f5 cf            JSR vfill
+ 1306 f858: a0 f7 b6            BR vcok
+ 1307 f85b:             ;
+ 1308 f85b:             ; VD: the screen as text, one row per line after its hex row number; each byte shown as its glyph would be under the
+ 1309 f85b:             ; 2513-style assumption (bits 0-5: 00-1F = @..underscore, 20-3F = blank..?). Mirroring is paused meanwhile.
+ 1310 f85b: e4 0f f1    vcdump: LDA VIDMIR
+ 1311 f85e: 09                  PUSH
+ 1312 f85f: 0e 00               LDAI 0
+ 1313 f861: e5 0f f1            STA VIDMIR
+ 1314 f864: 1f fb 04            MVIW R7,CRLF
+ 1315 f867: 04 fa 3f            JSR stringout
+ 1316 f86a: 1f d0 00            MVIW R7,VIDRAM
+ 1317 f86d: 15 00               MVIB R5,0
+ 1318 f86f: 25          vcdrow: MVRLA R5
+ 1319 f870: 04 fa 02            JSR showbytea
+ 1320 f873: 0e 20               LDAI ' '
+ 1321 f875: 04 fa 4d            JSR charout
+ 1322 f878: e4 0f f8            LDA VCOLSV
+ 1323 f87b: 36                  MVARL R6
+ 1324 f87c: 47          vcdcol: LDAVR R7
+ 1325 f87d: b0 20               ADDI 020h
+ 1326 f87f: b3 3f               ANDI 03fh
+ 1327 f881: b0 20               ADDI 020h
+ 1328 f883: 04 fa 4d            JSR charout
+ 1329 f886: 57                  INCR R7
+ 1330 f887: 5e                  DECR R6
+ 1331 f888: 26                  MVRLA R6
+ 1332 f889: a2 f8 7c            BRNZ vcdcol
+ 1333 f88c: 07 07               PUSHR R7
+ 1334 f88e: 1f fb 04            MVIW R7,CRLF
+ 1335 f891: 04 fa 3f            JSR stringout
+ 1336 f894: 08 70               POPR R7
+ 1337 f896: 55                  INCR R5
+ 1338 f897: 25                  MVRLA R5
+ 1339 f898: 0d 18               LDTI VROWS
+ 1340 f89a: aa f8 6f            BRNEQ vcdrow
+ 1341 f89d: 0a                  POP
+ 1342 f89e: e5 0f f1            STA VIDMIR
+ 1343 f8a1: a0 f0 6a            BR cmdloop
+ 1344 f8a4:             ;
+ 1345 f8a4:             ; VR rr [vv]: rr to the CRTC's address register, then vv to its data register, or with no vv read the data register
+ 1346 f8a4:             ; (only R12-R17 read back on a 6845; the rest read what the bus floats to)
+ 1347 f8a4: 04 f8 d8    vcreg:  JSR vgetb
+ 1348 f8a7: e5 d8 00            STA VCRTCA
+ 1349 f8aa: 04 f8 cf            JSR vskip
+ 1350 f8ad: 0d 0d               LDTI 0dh
+ 1351 f8af: a8 f8 c0            BREQ vcregr
+ 1352 f8b2: 0d 0a               LDTI 0ah
+ 1353 f8b4: a8 f8 c0            BREQ vcregr
+ 1354 f8b7: 04 f9 04            JSR getbytec
+ 1355 f8ba: e5 d8 02            STA VCRTCD
+ 1356 f8bd: a0 f7 b6            BR vcok
+ 1357 f8c0: 1f fb 04    vcregr: MVIW R7,CRLF
+ 1358 f8c3: 04 fa 3f            JSR stringout
+ 1359 f8c6: e4 d8 02            LDA VCRTCD
+ 1360 f8c9: 04 fa 02            JSR showbytea
+ 1361 f8cc: a0 f7 b6            BR vcok
+ 1362 f8cf:             ;
+ 1363 f8cf:             ; vskip: the next console character that is not a blank; vgetb: two hex digits after any blanks -> ACC
+ 1364 f8cf: 04 fa 77    vskip:  JSR uartin
+ 1365 f8d2: 0d 20               LDTI ' '
+ 1366 f8d4: a8 f8 cf            BREQ vskip
+ 1367 f8d7: 05                  RET
+ 1368 f8d8: 04 f8 cf    vgetb:  JSR vskip
+ 1369 f8db: a0 f9 04            BR getbytec
+ 1370 f8de:             ;
+ 1371 f8de:             ; the CRTC registers R0..R15 for vinit, as measured on the card 2026-10-21: an 11.0592 MHz crystal (Q2, SV4 on 1-2),
+ 1372 f8de:             ; 6 dots a character (IC28 a 74163), 8 scan lines a row (RA0..2): a 1.8432 MHz character clock, 117 characters a line
+ 1373 f8de:             ; = 63.5 us (15.75 kHz), 32 rows + 6 lines = 262 lines (60.1 Hz), non-interlaced - a TV-rate monitor. 80 columns
+ 1374 f8de:             ; (43.4 us of text) fit such a monitor's visible ~48 us with a margin each side (R2 94 centres them); a 9 MHz crystal
+ 1375 f8de:             ; gave room for only 64. The character EPROM gets ~540 ns a character (an MBM2732A is a 450 ns part). R1/R6 follow
+ 1376 f8de:             ; VROWS; tools/vidsim.py timing checks a table.
+ 1377 f8de:             ; 2026-10-22: R0..R3 per card (vmode picks one, R6), R4..R15 common. A V1.3 card runs from 12 MHz: 6 dots a 2.0 MHz
+ 1378 f8de:             ; character, 127 a line (15.75 kHz), 80 x 24 (40 us of text, R2 98 centres it); 8 dots a 1.5 MHz character, 95 a line
+ 1379 f8de:             ; (15.79 kHz), 64 x 24 - the 64-column table proven on the monitor 2026-10-21 (then from 9 MHz / 6, the same 1.5 MHz).
+ 1380 f8de: 74 50 5e 09 vcr10:  DB 116,80,94,9    ; V1.0-V1.2, 11.0592 MHz: R0 total-1, R1 displayed, R2 sync position, R3 sync width
+ 1381 f8e2: 7e 50 62 0a vcr13:  DB 126,80,98,10   ; V1.3, DOTS open: 6 dots, 80 x 24
+ 1382 f8e6: 5e 40 4b 08 vcr64:  DB 94,64,75,8     ; V1.3, DOTS fitted: 8 dots, 64 x 24
+ 1383 f8ea: 1f          vcrtab: DB 31             ; R4  vertical total - 1 (rows)
+ 1384 f8eb: 06                  DB 6              ; R5  vertical total adjust (scan lines)
+ 1385 f8ec: 18                  DB VROWS          ; R6  rows displayed
+ 1386 f8ed: 1b                  DB 27             ; R7  vertical sync position (row)
+ 1387 f8ee: 00                  DB 0              ; R8  interlace mode: off
+ 1388 f8ef: 07                  DB 7              ; R9  scan lines per row - 1
+ 1389 f8f0: 67                  DB 067h           ; R10 cursor start line 7, blinking (1/16 field rate)
+ 1390 f8f1: 07                  DB 7              ; R11 cursor end line 7
+ 1391 f8f2: 00                  DB 0              ; R12 start address high
+ 1392 f8f3: 00                  DB 0              ; R13 start address low
+ 1393 f8f4: 00                  DB 0              ; R14 cursor address high
+ 1394 f8f5: 00                  DB 0              ; R15 cursor address low
+ 1395 f8f6:             ;
+ 1396 f8f6:             getaddress:
+ 1397 f8f6:             ;
+ 1398 f8f6:             ; Read 4 char address and return in R7 (2026-09-25: two getbyte calls; getbyte is shared with E and V)
+ 1399 f8f6:             ;
+ 1400 f8f6: 09                      Push
+ 1401 f8f7: 04 f9 01                JSR getbyte
+ 1402 f8fa: 3f                      MVARH R7
+ 1403 f8fb: 04 f9 01                JSR getbyte
+ 1404 f8fe: 37                      MVARL R7
+ 1405 f8ff: 0a                      POP
+ 1406 f900: 05                      RET
+ 1407 f901:             ;
+ 1408 f901:             ; getbyte: two hex digits from the console -> ACC; getbytec: the same with the first digit already read, in ACC
+ 1409 f901:             ;
+ 1410 f901: 04 fa 77    getbyte:    JSR uartin
+ 1411 f904: 04 f9 1a    getbytec:   JSR getnibblec
+ 1412 f907: b6                      SHL
+ 1413 f908: b6                      SHL
+ 1414 f909: b6                      SHL
+ 1415 f90a: b6                      SHL
+ 1416 f90b: b3 f0                   ANDI 0f0h
+ 1417 f90d: 09                      Push
+ 1418 f90e: 04 f9 17                JSR getnibble
+ 1419 f911: b3 0f                   ANDI 0FH
+ 1420 f913: 0b                      MVAT
+ 1421 f914: 0a                      Pop
+ 1422 f915: ba                      ORT
+ 1423 f916: 05                      RET
+ 1424 f917:             ;
+ 1425 f917:             ; getnibble return in accumulator
+ 1426 f917:             ;
+ 1427 f917:             getnibble:
+ 1428 f917: 04 fa 77              JSR uartin
+ 1429 f91a:             getnibblec:
+ 1430 f91a: 0d 39                 LDTI '9'
+ 1431 f91c: a9 f9 22              BRGT INAF
+ 1432 f91f: b1 30                 SUBI '0'
+ 1433 f921: 05                    RET
+ 1434 f922: 04 f9 2a    INAF:     JSR toupper
+ 1435 f925: b1 41                 SUBI 'A'
+ 1436 f927: b0 0a                 ADDI 10
+ 1437 f929: 05                    RET
+ 1438 f92a:             ;
+ 1439 f92a:             ; value in accumulator convert to uppercase
+ 1440 f92a:             ;
+ 1441 f92a: 0d 5a       toupper:  LDTI 'Z'
+ 1442 f92c: a9 f9 30              BRGT lower
+ 1443 f92f: 05                    RET
+ 1444 f930:             lower:
+ 1445 f930: b1 20                 SUBI 020h
+ 1446 f932: 05                    RET
+ 1447 f933:             ;
+ 1448 f933:             ; display R7 (old r3) followed by
+ 1449 f933:             ; ":" and " " for showaddr and nothing for shownum
+ 1450 f933:             ;
+ 1451 f933: 09          showaddr:   Push
+ 1452 f934: 2f                      MVRHA R7
+ 1453 f935: b7                      SHR
+ 1454 f936: b7                      SHR
+ 1455 f937: b7                      SHR
+ 1456 f938: b7                      SHR
+ 1457 f939: 04 fa 25                JSR shownibble
+ 1458 f93c: 2f                      MVRHA R7
+ 1459 f93d: b3 0f                   ANDI 0FH
+ 1460 f93f: 04 fa 25                JSR shownibble
+ 1461 f942: 27                      MVRLA R7
+ 1462 f943: b7                      SHR
+ 1463 f944: b7                      SHR
+ 1464 f945: b7                      SHR
+ 1465 f946: b7                      SHR
+ 1466 f947: 04 fa 25                JSR shownibble
+ 1467 f94a: 27                      MVRLA R7
+ 1468 f94b: b3 0f                   ANDI 0FH
+ 1469 f94d: 04 fa 25                JSR shownibble
+ 1470 f950: 0e 3a                   LDAI ':'
+ 1471 f952: 04 fa 4d                JSR uartout
+ 1472 f955: 0e 20                   LDAI ' '
+ 1473 f957: 04 fa 4d                JSR uartout
+ 1474 f95a: 0a                      POP
+ 1475 f95b: 05                      RET
+ 1476 f95c:             
+ 1477 f95c:             shownum:
+ 1478 f95c: 09          showr7:     Push
+ 1479 f95d: 2f                      MVRHA R7
+ 1480 f95e: b7                      SHR
+ 1481 f95f: b7                      SHR
+ 1482 f960: b7                      SHR
+ 1483 f961: b7                      SHR
+ 1484 f962: 04 fa 25                JSR shownibble
+ 1485 f965: 2f                      MVRHA R7
+ 1486 f966: b3 0f                   ANDI 0FH
+ 1487 f968: 04 fa 25                JSR shownibble
+ 1488 f96b: 27                      MVRLA R7
+ 1489 f96c: b7                      SHR
+ 1490 f96d: b7                      SHR
+ 1491 f96e: b7                      SHR
+ 1492 f96f: b7                      SHR
+ 1493 f970: 04 fa 25                JSR shownibble
+ 1494 f973: 27                      MVRLA R7
+ 1495 f974: b3 0f                   ANDI 0FH
+ 1496 f976: 04 fa 25                JSR shownibble
+ 1497 f979: 0a                      POP
+ 1498 f97a: 05                      RET
+ 1499 f97b:             ;
+ 1500 f97b:             ;
+ 1501 f97b:             ;
+ 1502 f97b:             showregs:
+ 1503 f97b: 07 07                   pushr r7
+ 1504 f97d: 07 07                   pushr r7
+ 1505 f97f: 1f fb 04                MVIW R7,CRLF
+ 1506 f982: 04 fa 3f                JSR stringout
+ 1507 f985: 0f 70                   MOVRR r0,r7
+ 1508 f987: 04 f9 33                jsr showaddr
+ 1509 f98a: 0f 71                   MOVRR r1,r7
+ 1510 f98c: 04 f9 33                jsr showaddr
+ 1511 f98f: 0f 72                   MOVRR r2,r7
+ 1512 f991: 04 f9 33                jsr showaddr
+ 1513 f994: 0f 73                   MOVRR r3,r7
+ 1514 f996: 04 f9 33                jsr showaddr
+ 1515 f999: 0f 74                   MOVRR r4,r7
+ 1516 f99b: 04 f9 33                jsr showaddr
+ 1517 f99e: 0f 75                   MOVRR r5,r7
+ 1518 f9a0: 04 f9 33                jsr showaddr
+ 1519 f9a3: 0f 76                   MOVRR r6,r7
+ 1520 f9a5: 04 f9 33                jsr showaddr
+ 1521 f9a8: 08 70                   popr r7
+ 1522 f9aa: 04 f9 33                jsr showaddr
+ 1523 f9ad: 09                      push
+ 1524 f9ae: 0e 20                   ldai ' '
+ 1525 f9b0: 04 fa 4d                jsr uartout
+ 1526 f9b3: 0a                      pop
+ 1527 f9b4: 04 fa 13                jsr showcarry
+ 1528 f9b7:             
+ 1529 f9b7: 1f fb 04                MVIW R7,CRLF
+ 1530 f9ba: 04 fa 3f                JSR stringout
+ 1531 f9bd: 08 70                   popr r7
+ 1532 f9bf: 05                      RET
+ 1533 f9c0:             ;
+ 1534 f9c0:             ; display upto 16 bytes point to by R7 (old r3), stops on a 16 byte boundry
+ 1535 f9c0:             ; increments R7
+ 1536 f9c0:             ;
+ 1537 f9c0: 04 f9 f1    show16:     JSR showbyte
+ 1538 f9c3: 57                      INCR R7
+ 1539 f9c4: 0e 20                   LDAI ' '
+ 1540 f9c6: 04 fa 4d                JSR uartout
+ 1541 f9c9: 27                      MVRLA R7
+ 1542 f9ca: b3 0f                   ANDI 0FH
+ 1543 f9cc: a2 f9 c0                BRNZ show16
+ 1544 f9cf: 0e 0a                   LDAI 0ah
+ 1545 f9d1: 04 fa 4d                JSR uartout
+ 1546 f9d4: 0e 0d                   LDAI 0dh
+ 1547 f9d6: 04 fa 4d                JSR uartout
+ 1548 f9d9: 05                      RET
+ 1549 f9da:             ;
+ 1550 f9da:             ; display upto 256 bytes point to by R7 (old r3),
+ 1551 f9da:             ; stops on a 256 byte boundry, increments R7
+ 1552 f9da:             ;
+ 1553 f9da:             show256:
+ 1554 f9da: 09                    push
+ 1555 f9db:             show256loop:
+ 1556 f9db: 04 f9 33              jsr showaddr
+ 1557 f9de: 04 f9 c0              jsr show16
+ 1558 f9e1:             
+ 1559 f9e1:             ;         MVIW R7,CRLF
+ 1560 f9e1:             ;         JSR stringout
+ 1561 f9e1:             
+ 1562 f9e1: 27                    MVRLA R7
+ 1563 f9e2: b3 ff                 ANDI  0FFH
+ 1564 f9e4: a2 f9 db              BRNZ show256loop
+ 1565 f9e7: 04 fa 4d              JSR uartout
+ 1566 f9ea: 0e 0d                 LDAI 0dh
+ 1567 f9ec: 04 fa 4d              JSR uartout
+ 1568 f9ef: 0a                    pop
+ 1569 f9f0: 05                    RET
+ 1570 f9f1:             ;
+ 1571 f9f1:             ; Output ASCII representation of a BYTE pointed to by R7 (OLD r7)
+ 1572 f9f1:             ; or use showbytea in accumulator
+ 1573 f9f1:             ; both destructive for accumulator - no longer true with push/pop
+ 1574 f9f1:             :
+ 1575 f9f1: 09          showbyte:   PUSH
+ 1576 f9f2: 47                      LDAVR R7
+ 1577 f9f3: b7                      SHR
+ 1578 f9f4: b7                      SHR
+ 1579 f9f5: b7                      SHR
+ 1580 f9f6: b7                      SHR
+ 1581 f9f7: 04 fa 25                JSR shownibble
+ 1582 f9fa: 47                      LDAVR R7
+ 1583 f9fb: b3 0f                   ANDI 0FH
+ 1584 f9fd: 04 fa 25                JSR shownibble
+ 1585 fa00: 0a                      POP
+ 1586 fa01: 05                      RET
+ 1587 fa02:             ;
+ 1588 fa02: 09          showbytea:  PUSH
+ 1589 fa03: 09                      PUSH
+ 1590 fa04: b7                      SHR
+ 1591 fa05: b7                      SHR
+ 1592 fa06: b7                      SHR
+ 1593 fa07: b7                      SHR
+ 1594 fa08: 04 fa 25                JSR shownibble
+ 1595 fa0b: 0a                      POP
+ 1596 fa0c: b3 0f                   ANDI 0FH
+ 1597 fa0e: 04 fa 25                JSR shownibble
+ 1598 fa11: 0a                      POP
+ 1599 fa12: 05                      RET
+ 1600 fa13:             ;
+ 1601 fa13:             ; Show carry flag
+ 1602 fa13:             ;
+ 1603 fa13:             showcarry:
+ 1604 fa13: 09                      Push
+ 1605 fa14: a6 fa 1e                brc show_yescarry
+ 1606 fa17: 0e 58                   ldai 'X'
+ 1607 fa19: 04 fa 4d                JSR uartout
+ 1608 fa1c: 0a                      pop
+ 1609 fa1d: 05                      ret
+ 1610 fa1e:             show_yescarry:
+ 1611 fa1e: 0e 43                   ldai 'C'
+ 1612 fa20: 04 fa 4d                JSR uartout
+ 1613 fa23: 0a                      pop
+ 1614 fa24: 05                      ret
+ 1615 fa25:             
+ 1616 fa25:             ;
+ 1617 fa25:             ; Display nibble in accumulator ((this looks wrong) destructive)
+ 1618 fa25:             ;  destroys tmp register  - maybe add pusht - popt
+ 1619 fa25:             ;
+ 1620 fa25: 09          shownibble:  PUSH
+ 1621 fa26: 0d 09                    LDTI 9
+ 1622 fa28: a9 fa 32                 BRGT AF
+ 1623 fa2b: b0 30                    ADDI '0'
+ 1624 fa2d: 04 fa 4d                 JSR uartout
+ 1625 fa30: 0a                       Pop
+ 1626 fa31: 05                       RET
+ 1627 fa32:             
+ 1628 fa32: b1 0a       AF:          SUBI 10
+ 1629 fa34: b0 41                    ADDI 'A'
+ 1630 fa36: 04 fa 4d                 JSR uartout
+ 1631 fa39: 0a                       Pop
+ 1632 fa3a: 05                       RET
+ 1633 fa3b:             ;
+ 1634 fa3b:             ;
+ 1635 fa3b:             ; output accumulator to LEDS or Hex displays (non distructive)
+ 1636 fa3b:             ;
+ 1637 fa3b:             ledout:
+ 1638 fa3b: 70 01               OUTI  P0,(SWITCHLED)
+ 1639 fa3d: 61                  OUTA  P1
+ 1640 fa3e: 05                  RET
+ 1641 fa3f:             ;
+ 1642 fa3f:             ; OLD: Output null terminated string pointed to by R2 to UART then send CR and LF
+ 1643 fa3f:             ; Advances R2 to end of string
+ 1644 fa3f:             ;
+ 1645 fa3f:             ; Output null terminated string pointed to by R7 to UART
+ 1646 fa3f:             ; Advances R7 to end of string
+ 1647 fa3f:             ;
+ 1648 fa3f:             stringout:
+ 1649 fa3f: 09                  Push
+ 1650 fa40:             sloop:
+ 1651 fa40: 47                  LDAVR R7
+ 1652 fa41: a1 fa 4b            BRZ sloopdone
+ 1653 fa44: 04 fa 4d            JSR uartout
+ 1654 fa47: 57                  INCR R7
+ 1655 fa48: a0 fa 40            BR sloop
+ 1656 fa4b:             ;
+ 1657 fa4b:             ; (not done send CR and LF)
+ 1658 fa4b:             ;
+ 1659 fa4b:             sloopdone:
+ 1660 fa4b: 0a                  POP
+ 1661 fa4c: 05                  RET
+ 1662 fa4d:             ;
+ 1663 fa4d:             ; output accumulator to UART, wait for UART out available
+ 1664 fa4d:             ;
+ 1665 fa4d:             charout:
+ 1666 fa4d:             uartout:
+ 1667 fa4d:             ;
+ 1668 fa4d:             ; 2026-09-25: the video mirror. With VIDMIR and VIDPRES set the byte also goes to the screen (vputc, which keeps
+ 1669 fa4d:             ; every register and TMP); with VIDMIR 0 this costs a PUSH, an LDA, a BRZ and a POP, and the UART path below is as
+ 1670 fa4d:             ; it was. ACC, TMP and R3-R7 are kept either way (R2 is LDA's address register, as in every LDA).
+ 1671 fa4d:             ;
+ 1672 fa4d: 09                  PUSH
+ 1673 fa4e: e4 0f f1            LDA VIDMIR
+ 1674 fa51: a1 fa 61            BRZ chnovid
+ 1675 fa54: e4 0f f0            LDA VIDPRES
+ 1676 fa57: b1 01               SUBI 1                  ; 2026-10-22: VIDPRES exactly 1 (vprobe writes 1 or 0): RAM never set by a reset
+ 1677 fa59: a2 fa 61            BRNZ chnovid            ;   ($FF on the emulators) must not turn the mirror on with VCOLSV/VLINE garbage
+ 1678 fa5c: 0a                  POP
+ 1679 fa5d: 09                  PUSH
+ 1680 fa5e: 04 f5 f0            JSR vputc
+ 1681 fa61:             chnovid:
+ 1682 fa61: 0a                  POP
+ 1683 fa62:             ;
+ 1684 fa62:             ; add for emulator, outputs via putch
+ 1685 fa62:             ;
+ 1686 fa62: af fa 67            BRDEV emulator2
+ 1687 fa65: 62                  outa p2
+ 1688 fa66: 05                  ret
+ 1689 fa67:             ;
+ 1690 fa67:             emulator2:
+ 1691 fa67: 09                  PUSH
+ 1692 fa68: 09                  push
+ 1693 fa69:             ;
+ 1694 fa69:             ; doubt 2nd push pop is needed, to be tested
+ 1695 fa69:             ;
+ 1696 fa69:             uartoutw:
+ 1697 fa69:             ;
+ 1698 fa69:             ; test uart out is available
+ 1699 fa69:             ;
+ 1700 fa69: 70 68               OUTI  P0,(UARTCS!UARTA5)
+ 1701 fa6b: 91                  INP   p1
+ 1702 fa6c: b3 40               ANDI  040h
+ 1703 fa6e: a1 fa 69            BRZ   uartoutw
+ 1704 fa71: 0a                  POP
+ 1705 fa72: 70 40               OUTI  P0,UARTCS
+ 1706 fa74: 61                  OUTA  P1
+ 1707 fa75:             ;
+ 1708 fa75:             ; may not be needed
+ 1709 fa75: 0a                 Pop
+ 1710 fa76: 05                 RET
+ 1711 fa77:             
+ 1712 fa77:             ;
+ 1713 fa77:             ; wait for UART character available then input to accumulator
+ 1714 fa77:             ;
+ 1715 fa77:             ; Looks like this echos out character
+ 1716 fa77:             ; should this be settable via a flag
+ 1717 fa77:             ;
+ 1718 fa77:             uartin:
+ 1719 fa77:             ;
+ 1720 fa77:             ; added for emulator, emulator P2 reads a char via getch
+ 1721 fa77:             ;
+ 1722 fa77: af fa 7c            BRDEV emulator3
+ 1723 fa7a: 92                  inp p2
+ 1724 fa7b: 05                  ret
+ 1725 fa7c:             ;
+ 1726 fa7c:             emulator3:
+ 1727 fa7c:             ;
+ 1728 fa7c:             ; wait for a charater available at input
+ 1729 fa7c:             ;
+ 1730 fa7c: 70 68               OUTI  P0,(UARTCS!UARTA5)
+ 1731 fa7e: 91                  INP   p1
+ 1732 fa7f: b3 01               ANDI  01h
+ 1733 fa81: a1 fa 77            BRZ   uartin
+ 1734 fa84: 70 40               OUTI  P0,(UARTCS)
+ 1735 fa86: 91                  INP   P1
+ 1736 fa87: 0d 0d               ldti 0dh          ; cobvert 0x0d to 0x0a
+ 1737 fa89: aa fa 8e            brneq uartinc
+ 1738 fa8c: 0e 0a               ldai 0ah
+ 1739 fa8e:             uartinc:
+ 1740 fa8e: 04 fa 3b            JSR   LEDOUT
+ 1741 fa91:             ;
+ 1742 fa91:             ; emulator
+ 1743 fa91:             ;
+ 1744 fa91:             ;        ldti  0ah
+ 1745 fa91:             ;        breq uartin
+ 1746 fa91: 04 fa 4d            JSR   uartout
+ 1747 fa94: 05                  RET
+ 1748 fa95:             ;
+ 1749 fa95:             ; uartinne: uartin WITHOUT the echo and the LED (2026-09-23, vector $FFFC): Y1/OS's CONIN syscall reads the
+ 1750 fa95:             ; console for a program (a filter reading its input) and the shell echoes what it wants itself. Same paths:
+ 1751 fa95:             ; port 2 on the instruction-level emulator (BRDEV), the UART on the machine; CR becomes LF.
+ 1752 fa95:             ;
+ 1753 fa95:             uartinne:
+ 1754 fa95: af fa 9a            BRDEV uartinnehw
+ 1755 fa98: 92                  inp p2
+ 1756 fa99: 05                  ret
+ 1757 fa9a:             uartinnehw:
+ 1758 fa9a: 70 68               OUTI  P0,(UARTCS!UARTA5)
+ 1759 fa9c: 91                  INP   p1
+ 1760 fa9d: b3 01               ANDI  01h
+ 1761 fa9f: a1 fa 9a            BRZ   uartinnehw
+ 1762 faa2: 70 40               OUTI  P0,(UARTCS)
+ 1763 faa4: 91                  INP   P1
+ 1764 faa5: 0d 0d               ldti 0dh
+ 1765 faa7: aa fa ac            brneq uartinnec
+ 1766 faaa: 0e 0a               ldai 0ah
+ 1767 faac:             uartinnec:
+ 1768 faac: 05                  RET
+ 1769 faad:             ;
+ 1770 faad:             ; (LONGDELAY, SHORTDELAY, switchtoggle, switchin, TIL311out and nblink - never called - and the T-menu's help
+ 1771 faad:             ;  strings were removed 2026-09-25 to make room for the video unit; git history has them)
+ 1772 faad:             ;
+ 1773 faad:             ; quick blink LED
+ 1774 faad:             ;
+ 1775 faad:             blink:
+ 1776 faad:             ;
+ 1777 faad:             ; added for emulator, return immediately to skip counting
+ 1778 faad:             ; destroys r7
+ 1779 faad:             ;
+ 1780 faad:             ;       ret
+ 1781 faad: 09                  Push
+ 1782 faae: 01                  ON
+ 1783 faaf: 1f 03 ff            MVIW R7,03FFh
+ 1784 fab2:             onloop:
+ 1785 fab2: 5f                  DECR R7
+ 1786 fab3: 2f                  MVRHA R7
+ 1787 fab4: a2 fa b2            BRNZ onloop
+ 1788 fab7:             
+ 1789 fab7: 02                  OFF
+ 1790 fab8: 1f 03 ff            MVIW R7,003FFh
+ 1791 fabb:             offloop:
+ 1792 fabb: 5f                  DECR R7
+ 1793 fabc: 2f                  MVRHA R7
+ 1794 fabd: a2 fa bb            BRNZ offloop
+ 1795 fac0: 0a                  Pop
+ 1796 fac1: 05                  RET
+ 1797 fac2:             ;
+ 1798 fac2:             ; long blink LED
+ 1799 fac2:             ;
+ 1800 fac2:             lblink:
+ 1801 fac2:             ;
+ 1802 fac2:             ; emulator change, return immediately to skip counting
+ 1803 fac2:             ; destroys r7
+ 1804 fac2:             ;
+ 1805 fac2:             ;       ret
+ 1806 fac2: 09                  Push
+ 1807 fac3: 01                  ON
+ 1808 fac4: 1f 18 ff            MVIW R7,018FFh
+ 1809 fac7:             lonloop:
+ 1810 fac7: 5f                  DECR R7
+ 1811 fac8: 2f                  MVRHA R7
+ 1812 fac9: a2 fa c7            BRNZ lonloop
+ 1813 facc:             
+ 1814 facc: 02                  OFF
+ 1815 facd: 1f 18 ff            MVIW R7,018FFh
+ 1816 fad0:             loffloop:
+ 1817 fad0: 5f                  DECR R7
+ 1818 fad1: 2f                  MVRHA R7
+ 1819 fad2: a2 fa d0            BRNZ loffloop
+ 1820 fad5: 0a                  Pop
+ 1821 fad6: 05                  RET
+ 1822 fad7:             ;
+ 1823 fad7:             ;
+ 1824 fad7:             ; MONITOR STRINGS
+ 1825 fad7:             ;
+ 1826 fad7: 0a 0d 59 41 
+            43 43 20 32 
+            30 32 30 3a 
+            20 48 45 4c 
+            4c 4f 20 57 
+            4f 52 4c 44 
+            20 20 52 4f 
+            4d 20 32 30 
+            32 36 2d 31 
+            30 2d 32 32 
+            0a 0d 00    hello:  DB 0ah,0dh,"YACC 2020: hello world  ROM 2026-10-22",0ah,0dh,0    ; the build date tells ROMs apart at a glance
+ 1827 fb02: 3e 00       PROMPT: DB ">",0
+ 1828 fb04: 0a 0d 00    CRLF: DB 0ah,0dh,0
+ 1829 fb07: 55 4e 52 45 
+            43 4f 47 49 
+            4e 49 5a 45 
+            44 20 43 4f 
+            4d 4d 41 4e 
+            44 0a 0d 00 ERROR: DB "UNRECOGINIZED COMMAND",0ah,0dh,0
+ 1830 fb1f: 0a 0d 44 55 
+            4d 50 20 41 
+            44 44 52 3a 
+            00          DUMPMSG: DB 0ah,0dh,"DUMP ADDR:",0
+ 1831 fb2c: 0a 0d 44 55 
+            4d 50 20 42 
+            4c 4f 43 4b 
+            20 41 44 44 
+            52 3a 00    DUMPBLOCKMSG: DB 0ah,0dh,"DUMP BLOCK ADDR:",0
+ 1832 fb3f: 0a 0d 46 49 
+            4c 4c 20 42 
+            4c 4f 43 4b 
+            20 41 44 44 
+            52 3a 00    FILLMSG: DB 0ah,0dh,"FILL BLOCK ADDR:",0
+ 1833 fb52: 0a 0d 47 4f 
+            20 41 44 44 
+            52 45 53 53 
+            3a 00       GOMSG: DB 0ah,0dh,"GO ADDRESS:",0
+ 1834 fb60: 0a 0d 45 58 
+            41 4d 49 4e 
+            45 20 41 44 
+            44 52 45 53 
+            53 3a 00    EXAMINEMSG: DB 0ah,0Dh,"EXAMINE ADDRESS:",0
+ 1835 fb73: 0a 0d 45 4e 
+            54 45 52 20 
+            4c 49 4e 45 
+            3a 00       BASIC_PARSEMSG: DB 0ah,0dh,"Enter Line:",0
+ 1836 fb81:             ;
+ 1837 fb81:             helpmenu:                   ; (2026-09-25: reworded shorter to make room for the video unit)
+ 1838 fb81: 30 20 20 20 
+            20 20 20 45 
+            58 49 54 20 
+            28 45 4d 55 
+            4c 41 54 4f 
+            52 20 4f 4e 
+            4c 59 29 0a 
+            0d          DB "0      EXIT (EMULATOR ONLY)",0ah,0dh
+ 1839 fb9e: 48 20 20 20 
+            20 20 20 54 
+            48 49 53 20 
+            48 45 4c 50 
+            0a 0d 0a 0d DB "H      THIS HELP",0ah,0dh,0ah,0dh
+ 1840 fbb2: 42 20 41 41 
+            41 41 20 53 
+            48 4f 57 20 
+            4d 45 4d 4f 
+            52 59 20 46 
+            52 4f 4d 20 
+            41 41 41 41 
+            20 54 4f 20 
+            41 20 32 35 
+            36 20 42 4f 
+            55 4e 44 41 
+            52 59 2c 20 
+            43 52 20 54 
+            48 45 20 4e 
+            45 58 54 20 
+            32 35 36 0a 
+            0d          DB "B AAAA SHOW MEMORY FROM AAAA TO A 256 BOUNDARY, CR THE NEXT 256",0ah,0dh
+ 1841 fbf3: 43 20 20 20 
+            20 20 20 43 
+            4f 50 59 20 
+            54 48 45 20 
+            42 41 53 49 
+            43 20 54 45 
+            53 54 20 50 
+            52 4f 47 52 
+            41 4d 20 49 
+            4e 54 4f 20 
+            54 48 45 20 
+            49 4e 54 45 
+            52 50 52 45 
+            54 45 52 20 
+            42 55 46 46 
+            45 52 0a 0d DB "C      COPY THE BASIC TEST PROGRAM INTO THE INTERPRETER BUFFER",0ah,0dh
+ 1842 fc33: 44 20 41 41 
+            41 41 20 53 
+            48 4f 57 20 
+            4d 45 4d 4f 
+            52 59 20 46 
+            52 4f 4d 20 
+            41 41 41 41 
+            20 54 4f 20 
+            41 20 31 36 
+            20 42 4f 55 
+            4e 44 41 52 
+            59 2c 20 43 
+            52 20 54 48 
+            45 20 4e 45 
+            58 54 20 31 
+            36 0a 0d    DB "D AAAA SHOW MEMORY FROM AAAA TO A 16 BOUNDARY, CR THE NEXT 16",0ah,0dh
+ 1843 fc72: 45 20 41 41 
+            41 41 20 53 
+            48 4f 57 20 
+            41 41 41 41 
+            3a 58 58 3b 
+            20 48 45 58 
+            20 58 58 20 
+            53 54 4f 52 
+            45 53 2c 20 
+            43 52 20 54 
+            48 45 20 4e 
+            45 58 54 2c 
+            20 45 53 43 
+            20 4f 52 20 
+            2d 20 45 4e 
+            44 53 0a 0d DB "E AAAA SHOW AAAA:XX; HEX XX STORES, CR THE NEXT, ESC OR - ENDS",0ah,0dh
+ 1844 fcb2: 46 20 41 41 
+            41 41 20 46 
+            49 4c 4c 20 
+            57 49 54 48 
+            20 30 20 46 
+            52 4f 4d 20 
+            41 41 41 41 
+            20 54 4f 20 
+            41 20 32 35 
+            36 20 42 4f 
+            55 4e 44 41 
+            52 59 2c 20 
+            43 52 20 54 
+            48 45 20 4e 
+            45 58 54 20 
+            32 35 36 0a 
+            0d          DB "F AAAA FILL WITH 0 FROM AAAA TO A 256 BOUNDARY, CR THE NEXT 256",0ah,0dh
+ 1845 fcf3: 47 20 41 41 
+            41 41 20 43 
+            41 4c 4c 20 
+            41 41 41 41 
+            20 28 4a 53 
+            52 55 52 20 
+            52 37 3a 20 
+            54 48 45 20 
+            50 52 4f 47 
+            52 41 4d 20 
+            45 4e 44 53 
+            20 57 49 54 
+            48 20 52 45 
+            54 29 0a 0d DB "G AAAA CALL AAAA (JSRUR R7: THE PROGRAM ENDS WITH RET)",0ah,0dh
+ 1846 fd2b: 49 20 20 20 
+            20 20 20 42 
+            41 53 49 43 
+            0a 0d       DB "I      BASIC",0ah,0dh
+ 1847 fd39: 4c 20 20 20 
+            20 20 20 4c 
+            49 53 54 20 
+            42 41 53 49 
+            43 0a 0d    DB "L      LIST BASIC",0ah,0dh
+ 1848 fd4c: 4f 20 20 20 
+            20 20 20 42 
+            4f 4f 54 20 
+            54 48 45 20 
+            4f 53 20 46 
+            52 4f 4d 20 
+            54 48 45 20 
+            43 46 20 43 
+            41 52 44 20 
+            28 4c 42 41 
+            20 31 2e 2e 
+            2c 20 4f 53 
+            43 4e 54 20 
+            53 45 43 54 
+            4f 52 53 2c 
+            20 54 4f 20 
+            31 30 30 30 
+            48 29 0a 0d DB "O      BOOT THE OS FROM THE CF CARD (LBA 1.., OSCNT SECTORS, TO 1000H)",0ah,0dh
+ 1849 fd94: 50 20 20 20 
+            20 20 20 45 
+            4e 54 45 52 
+            20 41 20 50 
+            52 4f 47 52 
+            41 4d 20 4c 
+            49 4e 45 20 
+            54 4f 20 42 
+            41 53 49 43 
+            0a 0d       DB "P      ENTER A PROGRAM LINE TO BASIC",0ah,0dh
+ 1850 fdba: 52 20 20 20 
+            20 20 20 53 
+            48 4f 57 20 
+            52 45 47 49 
+            53 54 45 52 
+            53 0a 0d    DB "R      SHOW REGISTERS",0ah,0dh
+ 1851 fdd1: 56 20 20 20 
+            20 20 20 56 
+            49 44 45 4f 
+            20 43 41 52 
+            44 20 28 56 
+            3f 20 4c 49 
+            53 54 53 20 
+            49 54 53 20 
+            43 4f 4d 4d 
+            41 4e 44 53 
+            29 0a 0d    DB "V      VIDEO CARD (V? LISTS ITS COMMANDS)",0ah,0dh
+ 1852 fdfc: 59 20 20 20 
+            20 20 20 52 
+            55 4e 20 54 
+            48 45 20 42 
+            41 53 49 43 
+            20 54 45 53 
+            54 20 43 4f 
+            44 45 0a 0d DB "Y      RUN THE BASIC TEST CODE",0ah,0dh
+ 1853 fe1c: 5a 20 20 20 
+            20 20 20 52 
+            55 4e 20 54 
+            48 45 20 50 
+            52 4f 47 52 
+            41 4d 20 57 
+            49 54 48 20 
+            54 48 45 20 
+            42 41 53 49 
+            43 20 49 4e 
+            54 45 52 50 
+            52 45 54 45 
+            52 0a 0d    DB "Z      RUN THE PROGRAM WITH THE BASIC INTERPRETER",0ah,0dh
+ 1854 fe4f: 3a 20 20 20 
+            20 20 20 49 
+            4e 54 45 4c 
+            2d 48 45 58 
+            20 4c 4f 41 
+            44 20 28 2e 
+            20 50 45 52 
+            20 52 45 43 
+            4f 52 44 2c 
+            20 3f 20 42 
+            41 44 20 52 
+            45 43 4f 52 
+            44 2c 20 21 
+            20 52 45 46 
+            55 53 45 44 
+            20 41 44 44 
+            52 45 53 53 
+            29 0a 0d    DB ":      INTEL-HEX LOAD (. PER RECORD, ? BAD RECORD, ! REFUSED ADDRESS)",0ah,0dh
+ 1855 fe96: 00          DB 0
+ 1856 fe97:             ;
+ 1857 fe97:             ; the video unit's strings (2026-09-25)
+ 1858 fe97:             ;
+ 1859 fe97: 56 49 44 45 
+            4f 20 43 41 
+            52 44 20 46 
+            4f 55 4e 44 
+            0a 0d 00    MSGVIDEO: DB "VIDEO CARD FOUND",0ah,0dh,0
+ 1860 feaa: 0a 0d 56 49 
+            44 45 4f 20 
+            00 20 20 4d 
+            49 52 52 4f 
+            52 20 00 20 
+            20 43 52 54 
+            43 20 00 20 
+            20 52 4f 57 
+            20 00 20 20 
+            43 4f 4c 20 
+            00          MSGVST: DB 0ah,0dh,"VIDEO ",0,"  MIRROR ",0,"  CRTC ",0,"  ROW ",0,"  COL ",0
+ 1861 fed3: 20 20 43 4f 
+            4c 53 20 00 MSGVCOL: DB "  COLS ",0
+ 1862 fedb: 20 3f 0a 0d 
+            00          MSGVBAD: DB " ?",0ah,0dh,0
+ 1863 fee0:             VHELP:
+ 1864 fee0: 0a 0d 56 53 
+            20 53 54 41 
+            54 55 53 20 
+            20 56 50 20 
+            50 52 4f 42 
+            45 20 20 56 
+            49 20 49 4e 
+            49 54 20 43 
+            52 54 43 2b 
+            43 4c 45 41 
+            52 20 20 56 
+            43 20 43 4c 
+            45 41 52 20 
+            20 56 4d 31 
+            2f 56 4d 30 
+            20 4d 49 52 
+            52 4f 52 20 
+            4f 4e 2f 4f 
+            46 46 0a 0d DB 0ah,0dh,"VS STATUS  VP PROBE  VI INIT CRTC+CLEAR  VC CLEAR  VM1/VM0 MIRROR ON/OFF",0ah,0dh
+ 1865 ff2c: 56 57 20 52 
+            52 20 43 43 
+            20 54 45 58 
+            54 20 20 56 
+            42 20 41 41 
+            41 41 20 42 
+            42 20 42 42 
+            2e 2e 20 20 
+            56 46 20 42 
+            42 20 20 56 
+            44 20 53 43 
+            52 45 45 4e 
+            20 41 53 20 
+            54 45 58 54 
+            20 20 56 52 
+            20 52 52 20 
+            5b 56 56 5d 
+            20 43 52 54 
+            43 20 52 45 
+            47 0a 0d 00 DB "VW RR CC TEXT  VB AAAA BB BB..  VF BB  VD SCREEN AS TEXT  VR RR [VV] CRTC REG",0ah,0dh,0
+ 1866 ff7c:             ;
+ 1867 ff7c: 52 55 4e 20 
+            54 45 53 54 
+            20 43 4f 44 
+            45 0a 0d 00 TESTMSG: DB "Run test code",0ah,0dh,0
+ 1868 ff8c:             
+ 1869 ff8c:             
+ 1870 ff8c:             
+ 1871 ff8c:             ;
+ 1872 ff8c:             ; OLD
+ 1873 ff8c:             ;
+ 1874 ff8c:             ;
+ 1875 ff8c:             ;LCD
+ 1876 ff8c:             ;
+ 1877 ff8c:             ;xlcdtest:
+ 1878 ff8c:             ;        OUTI P0,(LCDENABLE)
+ 1879 ff8c:             
+ 1880 ff8c:             ;        MVIW R3,1fFFh
+ 1881 ff8c:             ;xdelay0:
+ 1882 ff8c:             ;        DECR R3
+ 1883 ff8c:             ;        MVRHA R3
+ 1884 ff8c:             ;        BRNZ xdelay0
+ 1885 ff8c:             
+ 1886 ff8c:             ;        OUTI P1,3CH
+ 1887 ff8c:             
+ 1888 ff8c:             ;        MVIW R3,1fFFh
+ 1889 ff8c:             ;xdelay1:
+ 1890 ff8c:             ;        DECR R3
+ 1891 ff8c:             ;        MVRHA R3
+ 1892 ff8c:             ;        BRNZ xdelay1
+ 1893 ff8c:             
+ 1894 ff8c:             ;        OUTI P1,01H
+ 1895 ff8c:             
+ 1896 ff8c:             ;        MVIW R3,1fFFh
+ 1897 ff8c:             ;xdelay2:
+ 1898 ff8c:             ;        DECR R3
+ 1899 ff8c:             ;        MVRHA R3
+ 1900 ff8c:             ;        BRNZ xdelay2
+ 1901 ff8c:             
+ 1902 ff8c:             ;        OUTI P1,0FH
+ 1903 ff8c:             
+ 1904 ff8c:             ;        MVIW R3,1fFFh
+ 1905 ff8c:             ;xdelay3:
+ 1906 ff8c:             ;        DECR R3
+ 1907 ff8c:             ;        MVRHA R3
+ 1908 ff8c:             ;        BRNZ xdelay3
+ 1909 ff8c:             
+ 1910 ff8c:             ;        OUTI P0,(LCDENABLE!LCDREGISTER)
+ 1911 ff8c:             
+ 1912 ff8c:             ;        MVIW R3,1fFFh
+ 1913 ff8c:             ;xdelay4:
+ 1914 ff8c:             ;        DECR R3
+ 1915 ff8c:             ;        MVRHA R3
+ 1916 ff8c:             ;        BRNZ xdelay4
+ 1917 ff8c:             
+ 1918 ff8c:             ;        OUTI P1,'A'
+ 1919 ff8c:             
+ 1920 ff8c:             ;xdelay5:
+ 1921 ff8c:             ;        DECR R3
+ 1922 ff8c:             ;        MVRHA R3
+ 1923 ff8c:             ;        BRNZ xdelay5
+ 1924 ff8c:             
+ 1925 ff8c:             ;        OUTI P1,'B'
+ 1926 ff8c:             
+ 1927 ff8c:             ;xaddtest:
+ 1928 ff8c:             ;      OUTI  P0,(SWITCHLED)
+ 1929 ff8c:             ;      INP   P1
+ 1930 ff8c:             ;      ADDI  001H
+ 1931 ff8c:             ;      OUTA  P1
+ 1932 ff8c:             
+ 1933 ff8c:             ;xandtest:
+ 1934 ff8c:             ;      OUTI  P0,(SWITCHLED)
+ 1935 ff8c:             ;      INP   P1
+ 1936 ff8c:             ;      ANDI  055H
+ 1937 ff8c:             ;      OUTA  P1
+ 1938 ff8c:             
+ 1939 ff8c:             ;xxortest:
+ 1940 ff8c:             ;     OUTI  P0,(SWITCHLED)
+ 1941 ff8c:             ;     INP   P1
+ 1942 ff8c:             ;     XORI  055H
+ 1943 ff8c:             ;     OUTA  P1
+ 1944 ff8c:             ;      JSRUR R2
+ 1945 ff8c:             
+ 1946 ff8c:             ;
+ 1947 ff8c:             ; Interupt sevice routine
+ 1948 ff8c:             ;
+ 1949 ff8c:               org 0ff90h
+ 1950 ff90:             isrcode:
+ 1951 ff90:             ;  halt
+ 1952 ff90: 09            push
+ 1953 ff91: 07 07         pushr r7
+ 1954 ff93: e4 0f 04      lda interupt_cnt
+ 1955 ff96:             isrloop:
+ 1956 ff96: 04 fa ad      jsr BLINK
+ 1957 ff99: b1 01         subi 1
+ 1958 ff9b: a2 ff 96      brnz isrloop
+ 1959 ff9e: 08 70         popr r7
+ 1960 ffa0: 0a            pop
+ 1961 ffa1:             ; halt
+ 1962 ffa1: fd            iret
+ 1963 ffa2:             
+ 1964 ffa2:             
+ 1965 ffa2:             ;
+ 1966 ffa2:             ; BIOS ENTRY Points
+ 1967 ffa2:             ;
+ 1968 ffa2:             ;
+ 1969 ffa2:             ; The video entry (2026-09-25): the 16-vector table below is full, so the video driver's one entry sits just under
+ 1970 ffa2:             ; it, at a fixed address like the vectors: ACC = 0 probe, 1 init, 2 clear (vidctl). An older ROM has $FF here.
+ 1971 ffa2:             ;
+ 1972 ffa2:                 org 0ffbch
+ 1973 ffbc:             e_vidctl:
+ 1974 ffbc: 04 f7 18        jsr vidctl
+ 1975 ffbf: 05              ret
+ 1976 ffc0:             
+ 1977 ffc0:                 org 0ffc0h
+ 1978 ffc0:             
+ 1979 ffc0:             e_stringout:
+ 1980 ffc0: 04 fa 3f        jsr stringout
+ 1981 ffc3: 05              ret
+ 1982 ffc4:             e_charout:
+ 1983 ffc4: 04 fa 4d        jsr charout
+ 1984 ffc7: 05              ret
+ 1985 ffc8:             e_uartout:
+ 1986 ffc8: 04 fa 4d        jsr uartout
+ 1987 ffcb: 05              ret
+ 1988 ffcc:             e_showaddr:
+ 1989 ffcc: 04 f9 33        jsr showaddr
+ 1990 ffcf: 05              ret
+ 1991 ffd0:             e_toupper:
+ 1992 ffd0: 04 f9 2a        jsr toupper
+ 1993 ffd3: 05              ret
+ 1994 ffd4:             e_showr7:
+ 1995 ffd4: 04 f9 5c        jsr showr7
+ 1996 ffd7: 05              ret
+ 1997 ffd8:             e_showbyte:
+ 1998 ffd8: 04 f9 f1        jsr showbyte
+ 1999 ffdb: 05              ret
+ 2000 ffdc:             e_ showregs:
+ 2001 ffdc: 04 f9 7b        jsr SHOWREGS
+ 2002 ffdf: 05              ret
+ 2003 ffe0:             e_showbytea:
+ 2004 ffe0: 04 fa 02        jsr showbytea
+ 2005 ffe3: 05              ret
+ 2006 ffe4:             e_showcarry:
+ 2007 ffe4: 04 fa 13        jsr showcarry
+ 2008 ffe7: 05              ret
+ 2009 ffe8:             e_uartin:
+ 2010 ffe8: 04 fa 77        jsr uartin
+ 2011 ffeb: 05              ret
+ 2012 ffec:             e_cfinit:
+ 2013 ffec: 04 f2 aa        jsr cfinit
+ 2014 ffef: 05              ret
+ 2015 fff0:             e_cfread:
+ 2016 fff0: 04 f2 da        jsr cfread
+ 2017 fff3: 05              ret
+ 2018 fff4:             e_cfwrite:
+ 2019 fff4: 04 f3 03        jsr cfwrite
+ 2020 fff7: 05              ret
+ 2021 fff8:             e_const:
+ 2022 fff8: 04 f3 2c        jsr const
+ 2023 fffb: 05              ret
+ 2024 fffc:             e_uartinne:                 ; $FFFC, the last slot (2026-09-23): console byte without echo
+ 2025 fffc: 04 fa 95        jsr uartinne
+ 2026 ffff: 05              ret
+ 2027 10000:             ;
+ 2028 10000:             ; The End ($10000: the table fills the ROM to its last byte)
+ 2029 10000:             ;
+
+fa32h: AF               - <  1628>   1622 
+0f40h: ARGBUF           - <    58> 
+e020h: BASIC_COLD       - <     9>    141 
+e060h: BASIC_COPY       - <    13>    354 
+e040h: BASIC_INTERPRTER - <    11>    342 
+e000h: BASIC_LIST       - <     7>    348 
+e050h: BASIC_PARSE      - <    12>    333    338 
+fb73h: BASIC_PARSEMSG   - <  1835>    319 
+e010h: BASIC_RUN        - <     8>    309 
+e030h: BASIC_TEST       - <    10>    360 
+faadh: BLINK            - <  1775>   1956 
+0003h: BLOCKMODE        - <    41>    287    365 
+f473h: BOOT             - <   808>    245 
+f4cdh: BOOTFAIL         - <   844>    812    819    834 
+f4b2h: BOOTL            - <   832>    840 
+f4d6h: BOOTNOS          - <   848>    822    825    827 
+f292h: CFDRQ            - <   536>    587    612 
+f2a6h: CFDRQD           - <   548>    542 
+f295h: CFDRQL           - <   538>    545    547 
+f300h: CFERR            - <   603>    589    614 
+f2aah: CFINIT           - <   553>    811   2013 
+0f10h: CFLBA0           - <    55>    568    814    831    835    837 
+0f11h: CFLBA1           - <    56>    571    815 
+0f12h: CFLBA2           - <    57>    574    816 
+f2f1h: CFRDL            - <   592>    598    600 
+f2dah: CFREAD           - <   582>    818    833   2016 
+0007h: CFSEL_CMD        - <   515>    521    531    539    549    559    585 
+          610 
+0000h: CFSEL_DATA       - <   508>    590    615 
+0001h: CFSEL_FEAT       - <   509>    557 
+0006h: CFSEL_HEAD       - <   514>    555    576 
+0003h: CFSEL_LBA0       - <   511>    567 
+0004h: CFSEL_LBA1       - <   512>    570 
+0005h: CFSEL_LBA2       - <   513>    573 
+0002h: CFSEL_SCNT       - <   510>    578 
+f2bfh: CFSETL           - <   566>    584    609 
+f27ah: CFWAIT           - <   518>    554    561    583    608    626 
+f28eh: CFWAITD          - <   530>    524 
+f27dh: CFWAITL          - <   520>    527    529 
+f303h: CFWRITE          - <   607>   2019 
+f31ah: CFWRL            - <   617>    623    625 
+fa4dh: CHAROUT          - <  1665>   1321   1328   1983 
+fa61h: CHNOVID          - <  1681>   1674   1677 
+f06ah: CMDLOOP          - <   198>    166    180    225    280    298    310 
+          336    339    343    349    355    361    379    399    444    476 
+          490    498    744    748    752    843    847    851   1232   1343 
+f11dh: CMD_BASIC        - <   306>    259 
+f15ah: CMD_BASICLIST    - <   345>    249 
+f129h: CMD_BASICPARSE   - <   312>    251 
+f166h: CMD_BASIC_COPY   - <   351>    235 
+f172h: CMD_BASIC_TEST   - <   357>    257 
+f119h: CMD_EXIT         - <   302>    231 
+f738h: CMD_VIDEO        - <  1180>    255 
+0050h: CNTL-PORT        - <    32> 
+f32ch: CONST            - <   631>   2022 
+f332h: CONSTHW          - <   635>    632 
+f0fch: CONTINUE         - <   282>    261    269 
+0f02h: CONTINUE_ADDR    - <    49>    371    376    378    390    395    398 
+          408    413    434    454    459    463    471 
+fb04h: CRLF             - <  1828>    152    159    221    271    307    346 
+          352    358    372    391    409    442    455    461   1230   1314 
+         1334   1357   1505   1529 
+0050h: DATAPORT         - <    33> 
+f14eh: DO_PARSE         - <   337> 
+f1a1h: DUMP             - <   383>    237 
+f17eh: DUMPBLOCK        - <   363>    233 
+f195h: DUMPBLOCKCONT    - <   375>    288 
+fb2ch: DUMPBLOCKMSG     - <  1831>    368 
+f1b8h: DUMPCONT         - <   394>    291 
+0002h: DUMPMODE         - <    40>    290    385 
+fb1fh: DUMPMSG          - <  1830>    387 
+f26fh: DUMPREG          - <   492>    253 
+f069h: EAT_NL           - <   187>    218 
+f069h: EAT_NL_DONE      - <   192> 
+fa67h: EMULATOR2        - <  1690>   1686 
+fa7ch: EMULATOR3        - <  1726>   1722 
+f003h: EPROM            - <   100>     98 
+fb07h: ERROR            - <  1829>    275 
+f218h: EXAMDONE         - <   441>    422    424 
+f1c7h: EXAMINE          - <   401>    239 
+f1deh: EXAMINECONT      - <   412>    294    439 
+0001h: EXAMINEMODE      - <    39>    293    403 
+fb60h: EXAMINEMSG       - <  1834>    405 
+f207h: EXAMNEXT         - <   432>    426    428 
+ffdch: E_ SHOWREGS      - <  2000> 
+ffech: E_CFINIT         - <  2012> 
+fff0h: E_CFREAD         - <  2015> 
+fff4h: E_CFWRITE        - <  2018> 
+ffc4h: E_CHAROUT        - <  1982> 
+fff8h: E_CONST          - <  2021> 
+ffcch: E_SHOWADDR       - <  1988> 
+ffd8h: E_SHOWBYTE       - <  1997> 
+ffe0h: E_SHOWBYTEA      - <  2003> 
+ffe4h: E_SHOWCARRY      - <  2006> 
+ffd4h: E_SHOWR7         - <  1994> 
+ffc0h: E_STRINGOUT      - <  1979> 
+ffd0h: E_TOUPPER        - <  1991> 
+ffe8h: E_UARTIN         - <  2009> 
+fffch: E_UARTINNE       - <  2024> 
+ffc8h: E_UARTOUT        - <  1985> 
+ffbch: E_VIDCTL         - <  1973> 
+f221h: FILLBLOCK        - <   446>    241 
+f238h: FILLCONT         - <   458>    297 
+0004h: FILLMODE         - <    42>    296    448 
+fb3fh: FILLMSG          - <  1832>    451 
+f8f6h: GETADDRESS       - <  1396>    370    389    407    453    482 
+f901h: GETBYTE          - <  1410>   1401   1403 
+f904h: GETBYTEC         - <  1411>    429   1298   1354   1369 
+f917h: GETNIBBLE        - <  1427>   1418 
+f91ah: GETNIBBLEC       - <  1429>   1411 
+f261h: GO               - <   479>    243 
+fb52h: GOMSG            - <  1833>    480 
+fad7h: HELLO            - <  1826>    134 
+fb81h: HELPMENU         - <  1837>    223    278 
+f338h: HEXLOAD          - <   658>    229 
+f922h: INAF             - <  1434>   1431 
+f154h: INTERPRETER      - <   341>    247 
+0f04h: INTERUPT_CNT     - <    51>    128   1954 
+ff90h: ISRCODE          - <  1950>    164 
+ff96h: ISRLOOP          - <  1955>   1958 
+fac2h: LBLINK           - <  1800>    133 
+0002h: LCDENABLE        - <    27> 
+0004h: LCDREGISTER      - <    28> 
+f3eah: LDABORT          - <   749>    733    737    803 
+f3aah: LDBADREC         - <   719>    708    710 
+f3f3h: LDBYTE           - <   756>    667    669    671    673    678    705 
+f3d2h: LDEOF            - <   739>    715    730 
+f3e1h: LDEOFBAD         - <   745>    741 
+0f01h: LDERR            - <    50>    662    727    740 
+f3b1h: LDFLAG           - <   724>    721 
+f40ah: LDHEX            - <   778>    757    764 
+f438h: LDHEXAB          - <   801>    780    782 
+f425h: LDHEXAF          - <   790>    787 
+f432h: LDHEXBAD         - <   797>    785    792    794 
+f35bh: LDLOOP           - <   675>    703 
+f370h: LDLOWOK          - <   686>    684 
+f386h: LDNEXT           - <   700>    693    695 
+f342h: LDREC            - <   663>    735 
+f382h: LDREF            - <   696>    685    688 
+f3afh: LDREFREC         - <   722>    712 
+f385h: LDSKIP           - <   698>    681 
+f38bh: LDSUM            - <   704>    677 
+f3bfh: LDWAIT           - <   731>    718    738 
+fa3bh: LEDOUT           - <  1637>   1740 
+0f80h: LINE_BUFFER      - <    60>    322    330    332 
+0005h: LOADMODE         - <    43>    659 
+fad0h: LOFFLOOP         - <  1816>   1819 
+fac7h: LONLOOP          - <  1809>   1812 
+f930h: LOWER            - <  1444>   1442 
+0f00h: MONMODE          - <    48>    126    285    366    386    404    449 
+          496    660   1182 
+f247h: MOREFILL         - <   464>    470 
+f4dfh: MSGBOOT          - <   852>    809 
+f4f0h: MSGCFERR         - <   853>    845 
+f460h: MSGLOADAB        - <   806>    750 
+f43eh: MSGLOADED        - <   804>    742 
+f449h: MSGLOADERR       - <   805>    746 
+f4fbh: MSGNOOS          - <   854>    849 
+fedbh: MSGVBAD          - <  1862>   1239 
+fed3h: MSGVCOL          - <  1861>   1226 
+fe97h: MSGVIDEO         - <  1859>    138 
+feaah: MSGVST           - <  1860>   1216 
+0000h: NOMODE           - <    38>    125    495   1181 
+f038h: NOVIDMSG         - <   140>    137 
+fabbh: OFFLOOP          - <  1791>   1794 
+fab2h: ONLOOP           - <  1784>   1787 
+1000h: OSBASE           - <    59>    817    820    823    826    829    841 
+f132h: PARSE_INPUTLOOP  - <   323>    329 
+fb02h: PROMPT           - <  1827>    199 
+f9c0h: SHOW16           - <  1537>    150    331    397   1543   1557 
+f9dah: SHOW256          - <  1553>    377 
+f9dbh: SHOW256LOOP      - <  1555>   1564 
+f933h: SHOWADDR         - <  1451>    149    158    396    414    460   1508 
+         1510   1512   1514   1516   1518   1520   1522   1556   1989 
+f9f1h: SHOWBYTE         - <  1575>    418   1537   1998 
+fa02h: SHOWBYTEA        - <  1588>   1221   1229   1319   1360   2004 
+fa13h: SHOWCARRY        - <  1603>   1527   2007 
+fa25h: SHOWNIBBLE       - <  1620>   1457   1460   1466   1469   1484   1487 
+         1493   1496   1581   1584   1594   1597 
+f95ch: SHOWNUM          - <  1477> 
+f95ch: SHOWR7           - <  1478>   1995 
+f97bh: SHOWREGS         - <  1502>    151    493   2001 
+fa1eh: SHOW_YESCARRY    - <  1610>   1605 
+fa40h: SLOOP            - <  1650>   1655 
+fa4bh: SLOOPDONE        - <  1659>   1652 
+0effh: STACK            - <    92>    104    802   1233 
+f116h: STOP             - <   300>    300    303 
+fa3fh: STRINGOUT        - <  1648>    135    139    153    160    172    200 
+          222    224    273    276    279    308    320    347    353    359 
+          369    373    388    392    406    410    443    452    456    462 
+          481    743    747    751    810    846    850   1218   1227   1231 
+         1315   1335   1358   1506   1530   1980 
+0001h: SWITCHLED        - <    26>   1638 
+f08dh: TESTEXAMINE      - <   227>    220 
+ff7ch: TESTMSG          - <  1867>    171 
+0080h: TIL311           - <    30> 
+f92ah: TOUPPER          - <  1441>    213    783   1184   1434   1992 
+f060h: TTTT             - <   170>    157 
+0000h: UARTA0           - <    17>    111 
+0008h: UARTA1           - <    18>    115 
+0010h: UARTA2           - <    19> 
+0018h: UARTA3           - <    20>    108    118 
+0020h: UARTA4           - <    21> 
+0028h: UARTA5           - <    22>    636   1700   1730   1758 
+0030h: UARTA6           - <    23> 
+0038h: UARTA7           - <    24> 
+0040h: UARTCS           - <    29>    108    111    115    118    636   1700 
+         1705   1730   1734   1758   1762 
+fa77h: UARTIN           - <  1718>    212    324    420   1234   1266   1269 
+         1364   1410   1428   1733   2010 
+fa8eh: UARTINC          - <  1739>   1737 
+fa95h: UARTINNE         - <  1753>    732    779   2025   2025 
+faach: UARTINNEC        - <  1767>   1765 
+fa9ah: UARTINNEHW       - <  1757>   1754   1761 
+fa4dh: UARTOUT          - <  1666>    416    436    438    473    475    717 
+          725   1471   1473   1525   1540   1545   1547   1565   1567   1607 
+         1612   1624   1630   1653   1746   1986 
+fa69h: UARTOUTW         - <  1696>   1703 
+f6f2h: VADDT            - <  1133>   1059   1069   1260   1265 
+f6ech: VCADDR           - <  1129>   1038   1145 
+f7bfh: VCBAD            - <  1233>   1246   1254   1292 
+f7c2h: VCBADL           - <  1234>   1238 
+f7cfh: VCBADX           - <  1239>   1236 
+f82dh: VCBYT            - <  1285>   1198 
+f835h: VCBYTL           - <  1289>   1301 
+f787h: VCCLR            - <  1211>   1192 
+f87ch: VCDCOL           - <  1324>   1332 
+f86fh: VCDROW           - <  1318>   1340 
+f85bh: VCDUMP           - <  1310>   1202 
+f852h: VCFIL            - <  1304>   1200 
+0ff5h: VCHAR            - <    83>    990    994   1249   1253   1264 
+f781h: VCINIT           - <  1209>   1190 
+f5bbh: VCLS             - <   951>   1033   1169   1211 
+f78dh: VCMIR            - <  1213>   1194 
+f7b9h: VCMSG            - <  1231>   1206   1240 
+f7b6h: VCOK             - <  1230>   1212   1271   1273   1280   1295   1297 
+         1306   1356   1361 
+0ff4h: VCOL             - <    82>    956   1019   1024   1028   1031   1041 
+         1043   1051   1129   1224 
+0ff8h: VCOLSV           - <    85>    913    927   1044   1058   1068   1110 
+         1228   1250   1259   1322 
+f77bh: VCPROB           - <  1207>   1188 
+f8deh: VCR10            - <  1380>    911 
+f8e2h: VCR13            - <  1381>    921 
+f8e6h: VCR64            - <  1382>    925 
+f8a4h: VCREG            - <  1347>   1204 
+f8c0h: VCREGR           - <  1357>   1351   1353 
+f8eah: VCRTAB           - <  1383>    940 
+d800h: VCRTCA           - <    75>    936   1147   1152   1348 
+d802h: VCRTCD           - <    76>    942   1150   1154   1355   1359 
+f795h: VCSTAT           - <  1216>   1186   1208   1210 
+f79bh: VCSTL            - <  1218>   1225 
+f731h: VCTLC            - <  1169>   1163 
+f72bh: VCTLI            - <  1167>   1161 
+f734h: VCTLX            - <  1170>   1164   1166   1168 
+f6fah: VCURSOR          - <  1142>   1002 
+f717h: VCURX            - <  1155>   1144 
+f804h: VCWRC            - <  1264>   1257 
+f7f4h: VCWRL            - <  1257>   1263 
+f812h: VCWRN            - <  1269>   1279 
+f815h: VCWRS            - <  1270>   1268 
+f7d5h: VCWRT            - <  1244>   1196 
+f5cfh: VFILL            - <   962>    952   1305 
+f5d7h: VFILLL           - <   966>    985 
+f8d8h: VGETB            - <  1368>   1244   1248   1285   1287   1304   1347 
+fee0h: VHELP            - <  1863>   1205 
+f5c0h: VHOME            - <   954>    870 
+0000h: VIDAUTO          - <    67>    872 
+f718h: VIDCTL           - <  1160>   1974 
+0ff2h: VIDCUR           - <    80>    869    949   1143 
+0ff1h: VIDMIR           - <    79>    868    878   1215   1310   1313   1342 
+         1673 
+0ff0h: VIDPRES          - <    78>    136    874    900    904    916   1170 
+         1217   1675 
+d000h: VIDRAM           - <    68>    885    888    889    893    894    902 
+          957    964   1067   1072   1149   1256   1278   1291   1316 
+f50fh: VIDRESET         - <   866>    129 
+f530h: VIDRX            - <   879>    873    875 
+0800h: VIDSIZE          - <    69>    965   1278 
+f598h: VINIT            - <   934>    876   1167   1209 
+f59dh: VINITL           - <   936>    947 
+f5a9h: VINITN           - <   941>    939 
+d801h: VLATCH           - <    73>    918    922 
+f677h: VLF              - <  1050>   1026   1046 
+0ff6h: VLINE            - <    84>    958   1057   1060   1130 
+f564h: VMODE            - <   911>    903    934 
+f597h: VMODEX           - <   930>    917    920    924 
+f64bh: VPBS             - <  1028>   1012 
+f65fh: VPCHAR           - <  1037>   1001   1018 
+f676h: VPCHX            - <  1047>   1045 
+f63dh: VPCR             - <  1023>   1008 
+f614h: VPCTL            - <  1007>    997 
+f60ch: VPDONE           - <  1002>    999   1016   1022   1025   1027   1029 
+         1032   1034 
+f659h: VPFF             - <  1033>   1014 
+f645h: VPLF             - <  1026>   1010 
+f554h: VPRNO            - <   899>    891    896 
+f531h: VPROBE           - <   884>    871   1165   1207 
+f556h: VPRSET           - <   900>    898 
+f62dh: VPTAB            - <  1017>   1021 
+f5f0h: VPUTC            - <   990>   1680 
+0ff3h: VROW             - <    81>    955   1052   1056 
+0018h: VROWS            - <    70>   1054   1245   1339   1385 
+f6d7h: VSCRB            - <  1112>   1116 
+f6aeh: VSCRL            - <  1075>   1109 
+0ff9h: VSCRLN           - <    86>    915    929   1073 
+f696h: VSCROLL          - <  1064>   1055 
+f8cfh: VSKIP            - <  1364>   1183   1213   1293   1349   1366   1368 
+f6e4h: VUPPER           - <  1123>   1000   1274 
+f6ebh: VUPPX            - <  1126>   1124 
+
+2029 Lines assembled
+0 Errors
+286 Labels
+Object Code:4066 bytes
+

@@ -1,0 +1,14 @@
+final board memory-v2.0.kicad_pcb:
+  unrouted: 0
+  vias: 43 (all through vias: yes)
+  track: 1794 segments, 11779 mm (F.Cu 6858, B.Cu 4921; placement airwire 10496 mm), widths {0.25: 1794}
+  DRC copper violations: none
+  DRC inherited: 2 (X1's two mounting holes in X1's own keepout, as on the built card)
+  DRC cosmetic: {'lib_footprint_mismatch': 1, 'silk_edge_clearance': 4, 'silk_over_copper': 199, 'text_height': 2}
+  power pads: 174 GND/VCC pads, all on their plane (in the 0 above)
+  planes: GND on In1.Cu: 1 piece(s), 16538 mm2 = 82 % of the board; VCC on In2.Cu: 1 piece(s), 16513 mm2 = 81 % of the board
+silkscreen texts: 0 touching a pad/via/other silk/the edge []; 0 upside down []
+  -> PASS
+  DRC by type, v2.0 / built v1.3 (its own rules): items_not_allowed 2/2, lib_footprint_mismatch 1/1, silk_edge_clearance 4/4, silk_over_copper 199/199, silk_overlap 0/45, text_height 2/2, text_thickness 0/1
+  DRC unconnected, v2.0 / built v1.3: 0/0
+     schematic parity: 52 items (built v1.3: 220, all inherited Eagle values/fields; + 2 = JP3 missing / IC13.27 on -WE, made before JP3 (rule 7); + 1 = R15 missing, made before R15 (rule 8)); new: none

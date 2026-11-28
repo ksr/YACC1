@@ -1,0 +1,18 @@
+cd /s
+asm hello.asm
+run hello one two
+asm -h hello.asm
+asm echox.asm
+echox echo, assembled on the machine
+asm cat.asm
+run cat /fruit.txt
+asm -h monitor.asm mon.img
+asm -h isa.asm
+asm -h quirks.asm q.img
+asm quirks
+asm cc4.asm
+asm err.asm
+asm nosuch
+asm
+dir
+exit

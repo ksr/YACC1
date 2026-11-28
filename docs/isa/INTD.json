@@ -1,0 +1,111 @@
+{
+ "signal": [
+  {
+   "name": "uCODE CLK",
+   "wave": "p....."
+  },
+  {
+   "name": "step",
+   "wave": "======",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {},
+  {
+   "name": "-VMA",
+   "wave": "l.....",
+   "phase": -0.05
+  },
+  {
+   "name": "-MEM-RD",
+   "wave": "l.h...",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "-REG-FUNC-RD",
+   "wave": "h.lh..",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-UP",
+   "wave": "h.lh..",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "INT-START",
+   "wave": "l..hl.",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "LD-INS-REG",
+   "wave": "lhl...",
+   "phase": -0.05
+  },
+  {
+   "name": "UCODE-COUNT-RESET",
+   "wave": "l....h",
+   "phase": -0.05
+  },
+  {},
+  {},
+  {
+   "name": "ADDRESS BUS",
+   "wave": "=..=..",
+   "phase": -0.16999999999999998,
+   "data": [
+    "PC",
+    "PC+1"
+   ]
+  },
+  {
+   "name": "DATA BUS",
+   "wave": "=.z...",
+   "phase": -0.47,
+   "data": [
+    "M[PC]"
+   ]
+  },
+  {
+   "name": "IR",
+   "wave": "==....",
+   "phase": -0.05,
+   "data": [
+    "IR",
+    "INTD ($FC)"
+   ]
+  },
+  {
+   "name": "ACC",
+   "wave": "=.....",
+   "phase": -0.05,
+   "data": [
+    "ACC"
+   ]
+  },
+  {
+   "name": "PC (R0)",
+   "wave": "=..=..",
+   "phase": -0.05,
+   "data": [
+    "PC",
+    "PC+1"
+   ]
+  }
+ ],
+ "head": {
+  "text": "INTD  (opcode $FC)  -  6 microcode steps",
+  "tick": 0
+ },
+ "config": {
+  "hscale": 2
+ }
+}
