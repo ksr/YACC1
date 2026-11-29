@@ -22,6 +22,9 @@ memory), ALU, two index-register cards, memory (RAM, the 8K ROM, TMP registers),
 LEDs, TIL311s), a 6845 video card (working since 2026-10-21; its VGA successor, V4, designed and not ordered), and
 a bus tester for driving the bus by hand.
 
+<p align="center"><img src="media/video%20v1.0%20top.jpeg" alt="The 6845 video card V1.0 as built" width="360"></p>
+<p align="center"><em>The 6845 video card V1.0 as built, working in the machine since 2026-10-21.</em></p>
+
 Around the hardware, all in this tree:
 
 - **Firmware in the machine:** the microcode (a C generator that writes the sequencer's EEPROM image), the monitor
