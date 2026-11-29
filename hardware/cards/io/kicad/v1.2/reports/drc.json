@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-23T23:23:51",
+    "date": "2026-11-27T18:24:57",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -129,6 +129,82 @@
             ],
             "severity": "warning",
             "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint 'LCD1602' does not match copy in library 'io-v1.2-local'",
+            "items": [
+                {
+                    "description": "Footprint DS3",
+                    "pos": {
+                        "x": 157.047,
+                        "y": 12.5
+                    },
+                    "uuid": "1f455bc4-3d3a-4356-b4e6-4515f63b56cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96R' does not match copy in library 'blank-card-v3.2-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X1",
+                    "pos": {
+                        "x": 20.287,
+                        "y": 66.845
+                    },
+                    "uuid": "4a8707a0-d8e7-4115-856b-de12f8e14275"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 20.287,
+                        "y": 22.3886
+                    },
+                    "uuid": "f614d649-9513-4c2a-954c-0a31b8f76d8d"
+                },
+                {
+                    "description": "NPTH pad of X1",
+                    "pos": {
+                        "x": 20.287,
+                        "y": 22.3886
+                    },
+                    "uuid": "d4320723-e358-431b-a515-75d93b780819"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of X1 on F.Silkscreen",
+                    "pos": {
+                        "x": 20.287,
+                        "y": 111.3014
+                    },
+                    "uuid": "86c4f894-1ac4-4dcb-8c34-a5c6aaed8907"
+                },
+                {
+                    "description": "NPTH pad of X1",
+                    "pos": {
+                        "x": 20.287,
+                        "y": 111.3014
+                    },
+                    "uuid": "29b37ac3-4714-4b68-85e9-b521e5fe5523"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
         },
         {
             "description": "Silkscreen clipped by solder mask",

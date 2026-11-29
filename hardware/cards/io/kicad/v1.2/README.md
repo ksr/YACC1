@@ -283,7 +283,21 @@ are gone, the MAX232's R1OUT drives the UART's RX directly as on V1.1, and JP6 s
 beside the IN switch. Of the board's own texts 21 changed (System-5's `tools/kicad/silkdiff.py`): the header's and
 JP2's gone, JP1's new, JP6's two with it. `build.sh: ALL CHECKS PASS`. pcb-check with `--tests` on that board, before its
 commit (23:48 to 00:08; the tree's `make && make check` passes): **no failures**, one warning (the files not committed
-yet) and the table's two notes; 127 of 127 net groups. **This is the board as it stands; nothing is ordered.**
+yet) and the table's two notes; 127 of 127 net groups. **This was the board until 2026-11-27; nothing is ordered.**
+
+**2026-11-27, no copper ring at the six unplated holes** (`RINGS=1 build.sh`, commit `0e008be7`). The libraries' pads
+of X1's two unplated holes (3.10 mm on a 2.79 mm drill) and of the LCD module DS3's four (3.05 mm on 2.80 mm) left a
+thin ring on every copper layer that joined nothing: 24 pieces, which pcb-check's INDEPENDENT check warned of. Each
+of those pads is now the drill's size, as on the video card V4.1, and no copper is plotted there; `gen_io12.py`
+does the same on every new board (`no_rings()`). Nothing else moved: the board file differs in those six pad sizes
+alone (the plane fills are kept as they were). Of the order's fourteen files, drawn old against new at 25 um a
+pixel, each copper layer has lost six pads, 44.98 mm2, all within 1.59 mm of the hole centres, and gained nothing;
+both masks differ only in those two pad sizes; the silkscreens, the outline, both drill files and the job file are
+the same apart from their date lines. `build.sh: ALL CHECKS PASS` (DRC: unconnected 0, copper none; new cosmetic
+notes, DS3 and X1 now differ from their library footprints and X1's silk circle crosses its smaller pads).
+pcb-check `38959ee` with `--tests` on the committed board (the tree's `make && make check` passes): **no failures,
+no warning**, 41 lines pass, INDEPENDENT among them; the table's two notes remain. Its four copper pictures are in
+`reports/io-v1.2-copper-*.png`. **This is the board as it stands; nothing is ordered.**
 
 The check's four pictures of the copper draw each pad as the shape it is since pcb-check `e65eabd` (2026-11-19); in
 the pictures of the runs before it a rounded-square pad (pin 1 of every DIP) is a speck, an oval pad a circle. The

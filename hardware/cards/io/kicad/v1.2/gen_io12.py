@@ -808,6 +808,7 @@ def board(netfile, out):
                 p.SetNet(net(UNCONNECTED[key]))
             else:
                 p.SetNetCode(0)
+    no_rings(b)
     import math
     for p in fps["X1"].Pads():                          # copper keepouts round the DIN connector's two screws
         if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH:
@@ -1427,6 +1428,33 @@ def socket_check(b):
     return probs, res[:6], len(socks)
 
 
+def no_rings(b):
+    """every unplated hole without copper: its pad made the drill's size (2026-11-27). The libraries' pads were wider
+    than their holes - X1's two by 0.31 mm, the LCD module's four by 0.25 mm - so each left a thin ring on every copper
+    layer that joins nothing (pcb-check's INDEPENDENT check); the video card V4.1's X1 had the same, removed
+    2026-11-25. -> the pads changed, as 'REF hole' strings"""
+    import pcbnew
+    done = []
+    for fp in b.GetFootprints():
+        for p in fp.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and (p.GetSize().x > p.GetDrillSize().x or
+                                                                p.GetSize().y > p.GetDrillSize().y):
+                p.SetSize(p.GetDrillSize())
+                done.append("%s hole" % fp.GetReference())
+    return done
+
+
+def rings_cmd(pcb, out=None):
+    """gen_io12.py rings <pcb> [out]: no_rings() on a finished board - those pads only: no other pad, part, track, via,
+    zone or text is touched (board() does the same on every new one)"""
+    import pcbnew
+    b = pcbnew.LoadBoard(pcb)
+    done = no_rings(b)
+    pcbnew.SaveBoard(out or pcb, b)
+    print("rings: %d unplated pads made their drill's size%s" % (len(done), (": " + ", ".join(sorted(done))) if done else ""))
+    return True
+
+
 def silk_cmd(pcb, out=None):
     """gen_io12.py silk <pcb> [out]: the silkscreen texts written afresh (silk_texts()) and placed (silk_place()) on a
     finished board - texts only: no footprint, pad, track, via or zone is touched (board() does the same on every new one)"""
@@ -1912,6 +1940,8 @@ if __name__ == "__main__":
         geom(*a)
     elif cmd == "silk":
         ok = silk_cmd(*a)
+    elif cmd == "rings":
+        ok = rings_cmd(*a)
     elif cmd == "planes":
         ok = planes(*a)
     elif cmd == "padnets":

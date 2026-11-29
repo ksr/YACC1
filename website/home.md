@@ -94,10 +94,10 @@ coding and documentation.
     **[I/O V1.2](hardware/cards/io/kicad/v1.2/notes.md)** — the next I/O card: V1.1's circuit with a data buffer and a
     battery-backed real-time clock (KiCad render; not ordered).
 
--   ![Video card V1.0, KiCad render](docs/cards/images/video-v1.0-render-top.png)
+-   ![Video card V1.0, photo](media/video-v1.0-top.jpg)
 
     **[Video](docs/cards/video.md)** — an MC6845 alphanumeric display: the V1.0 works, with the console mirrored on the
-    screen (KiCad render of V1.0, populated).
+    screen (photo of the V1.0 as built).
 
 -   ![Video card V4.0, KiCad render](docs/cards/images/video-v4.0-render-top.png)
 
