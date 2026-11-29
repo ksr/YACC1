@@ -120,4 +120,13 @@ for name, width in PHOTOS.items():
     im.thumbnail((width, width * 2))
     im.convert("RGB").save(os.path.join(OUT, "media", name.replace(" ", "-").replace(".jpeg", ".jpg")), quality=84)
     n += 1
+# the README's photos are HTML <img> tags (sized, for GitHub's page), which MkDocs leaves as written: point them at the
+# web copies above, from the page's address /repository/
+from urllib.parse import unquote
+rp = os.path.join(OUT, "repository.md")
+def web_photo(m):
+    name = unquote(m.group(1))
+    return 'src="../media/%s"' % name.replace(" ", "-").replace(".jpeg", ".jpg") if name in PHOTOS else m.group(0)
+readme = re.sub(r'src="media/([^"]+)"', web_photo, open(rp, encoding="utf-8").read())
+open(rp, "w", encoding="utf-8").write(readme)
 print("staged %d files" % n)
