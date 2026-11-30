@@ -170,6 +170,7 @@ equals `v40_netlist.py` net for net (254 nets), and its electrical rules check f
 | `gen_v40.py refit reports/netlist.net <pcb> REF...` | the routed board kept through a part's new footprint or place: the named parts are taken off the board and put on again as the netlist and the placement have them today. A new pad where an old one stood, on the same net, keeps the copper routed to it. Refused if a track or via would be left without its pad, or if any pad then differs from the netlist: that needs a route |
 | `gen_v40.py silk <pcb> [out] REF...` | the silkscreen for those parts alone: their labels and the legends that changed in `gen_v40.py`'s list are written and placed; every other text stays where it stands |
 | `REFIT="OSC1" RELABEL="OSC1 JP1 J4" build.sh` | that change, whole: the schematic written anew and checked, `refit` for REFIT's parts, the labels of RELABEL's parts (REFIT's, if it is not given), the planes filled again, then the reports, the checks and the order's files. No other part, no track and no via is touched (2026-11-20: the oscillator's place, twice). `SILK=1 RELABEL="..." build.sh` does the labels alone |
+| `gen_v40.py rings <pcb>` / `RINGS=1 build.sh` | the routed board kept: every unplated hole's pad made its drill's size, so no copper ring is plotted round it (2026-11-30: X1's two, 3.10 mm pads on 2.79 mm drills, a ring on each of the four layers that joined nothing: pcb-check's INDEPENDENT warning; as on the V4.1 and the I/O card V1.2). The planes are not filled again (a refill moves their outlines by hundredths of a millimetre all over the board); then the reports, the checks and the order's files. `board()` does the same on every new board |
 
 ## The board (2026-11-12): 250 mm, placed and routed
 
@@ -307,7 +308,9 @@ nine vias; CK's, D3's and STG's farthest inputs are 3 to 12 mm farther than the 
 **The checks, all passing** (`build.sh: ALL CHECKS PASS`): KiCad's netlist of the schematic equal to
 `v40_netlist.py`; ERC nothing; DRC no unconnected item, no copper violation, schematic parity 0 (four warnings
 where the bus connector's own silk crosses the edge, as on every card; KiCad 10.0.6 adds a fifth, 2026-11-20: J1's
-DSUB-15-HD footprint differs from the library's copy); the board's nets equal to the schematic's
+DSUB-15-HD footprint differs from the library's copy; 2026-11-30 three more: X1's footprint differs from the
+library's, its unplated pads now the drill's size, and its silk circle crosses each of those two smaller pads, the
+silk gerber unchanged); the board's nets equal to the schematic's
 (`reports/netlist-compare.txt`: MATCH); the placement clear (134 footprints, 47 sockets); 433 key connections
 right in the schematic and on the pads; the clocks as they were laid, every input reached and every track locked.
 

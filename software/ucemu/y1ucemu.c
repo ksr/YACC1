@@ -319,16 +319,18 @@ static inline __attribute__((always_inline)) uint8_t io_read(int p) {
     if (p == CF_PORT_SEL || p == CF_PORT_DATA) return cf_io_read(p);
     if (rtc.present && (p == RTC_PORT_REG || p == RTC_PORT_DATA)) { rtc_clk = nclocks; return rtc_io_read(p); }
     if (p == 2) return (uint8_t)input_byte();
+    if (__builtin_expect(p == 0xD || p == 0xE, 0)) { vid_clk = nclocks; int v = vid_io_read(p); return v < 0 ? 0xFF : (uint8_t)v; }   /* 2026-11-30: the V1.4's keyboard */
     if (p != 1) return 0xFF;
     uint8_t ctl = port[0];
     if (ctl & 0x40) {                             /* UART (16550) register (ctl & 0x38) >> 3 */
         switch ((ctl >> 3) & 7) {
-            case 0: return (uart_lcr & 0x80) ? uart_dll : (uint8_t)input_byte();      /* RBR */
+            case 0: return (uart_lcr & 0x80) ? uart_dll : vkb.kbd_stdin ? 0 : (uint8_t)input_byte();   /* RBR */
             case 1: return (uart_lcr & 0x80) ? uart_dlm : uart_ier;
             case 2: return 0x01;                                                       /* IIR: no interrupt */
             case 3: return uart_lcr;
             case 4: return uart_mcr;
-            case 5: return 0x60 | (input_ready() ? 1 : 0);                             /* LSR: THRE+TEMT, DR */
+            case 5: return 0x60 | (!vkb.kbd_stdin && input_ready() ? 1 : 0);          /* LSR: THRE+TEMT, DR (2026-11-30: */
+                                                                                       /* Y1VID_KBD=stdin: the V1.4's keyboard has it) */
             case 6: return 0x00;                                                       /* MSR */
             default: return uart_scr;
         }
@@ -342,6 +344,7 @@ static inline __attribute__((always_inline)) void io_write(int p, uint8_t v) {
     if (p == CF_PORT_SEL || p == CF_PORT_DATA) { cf_io_write(p, v); return; }
     if (rtc.present && (p == RTC_PORT_REG || p == RTC_PORT_DATA)) { rtc_clk = nclocks; rtc_io_write(p, v); return; }
     if (p == 2) { console_out(v); return; }
+    if (__builtin_expect(p == 0xD, 0)) { vid_clk = nclocks; vid_io_write(p, v); return; }   /* 2026-11-30: the V1.4's PS/2 command */
     if (p != 1) return;
     uint8_t ctl = port[0];
     if (ctl & 0x40) {
@@ -736,6 +739,8 @@ static int load_hex(const char *fn) {
  *   set NAME VALUE             r0..r7 (pc = r0, sp = r1), acc, tmp0, tmp1, carry, sreg; replies as regs
  *   key TEXT                   queue TEXT for the UART's receiver (\n \r \t \e \\ \xHH escapes; CR becomes LF,
  *                              as on the stdin path); "queued"
+ *   ps2 key TEXT               (2026-11-30, Y1VID_CARD=v1.4) TEXT typed on the video card V1.4's PS/2 keyboard, the
+ *                              same escapes (Enter = CR, as the keyboard sends it); "queued", "pending"
  *   console                    "text": the UART's output since the last fetch, "lost": bytes dropped (over 1 MB)
  *   video                      the card: "absent", "model" ("behavioural", or the -G revision), "events" (-G: the
  *                              card's bus events so far), "sel", "regs" (R0..R17), "written" (0/1 each), "ram" (hex,
@@ -954,6 +959,29 @@ static COLD void dbg_command(char *line) {
         idle_polls = 0;
         sb_add(&s, "\"queued\":%d,\"pending\":%u,", q, (uint16_t)(dbg_khead - dbg_ktail));
     }
+    else if (!strcmp(cmd, "ps2")) {              /* 2026-11-30: the video card V1.4's PS/2 keyboard, live (the V4 model's) */
+        NEED(vkb.card == 14 && !vid.absent, "ps2: this card has no PS/2 section (Y1VID_CARD=v1.4 has)");
+        NEED(argc >= 1 && !strcmp(argv[0], "key"), "ps2 key TEXT");
+        int q = 0;
+        const char *p = rest; while (*p == ' ') p++;   /* the text after "key" and one blank, with key's escapes; Enter is CR */
+        p += 3; if (*p == ' ') p++;
+        for (; *p; p++) {
+            int c = (unsigned char)*p;
+            if (c == '\\' && p[1]) {
+                p++;
+                switch (*p) {
+                    case 'n': c = 0x0A; break; case 'r': c = 0x0D; break; case 't': c = 0x09; break;
+                    case 'e': c = 0x1B; break;
+                    case 'x': { char h[3] = { p[1], p[1] ? p[2] : 0, 0 }; char *e; c = (int)strtol(h, &e, 16); if (e != h + 2) c = 'x'; else p += 2; break; }
+                    default: c = (unsigned char)*p; break;
+                }
+            }
+            if (!vkb_live_key(c)) break;          /* the controller's queue is full: the rest is lost, as on the card */
+            q++;
+        }
+        idle_polls = 0;
+        sb_add(&s, "\"queued\":%d,\"pending\":%u,", q, vkb_pending());
+    }
     else if (!strcmp(cmd, "console")) {
         sb_add(&s, "\"text\":"); sb_jstr(&s, dbg_con ? dbg_con : "", dbg_con_len);
         sb_add(&s, ",\"lost\":%lu,", dbg_con_lost);
@@ -1105,6 +1133,9 @@ int main(int argc, char **argv) {
         else { fprintf(stderr, "usage: y1ucemu [-u test.hex] [-m] [-f image.hex ...] [-c disk.img] [-x] [-t] [-T] [-w] [-F and|src] [-s NN] [-i 0|1] [-I N] [-R 1|2] [-L] [-E ADDR] [-l N] [-V] [-W] [-N] [-G REV|list] [-H] [-O] [-D PORT] [-J RFD,WFD]\n"); return 1; }
     }
     if (vgate && vid.absent) { fprintf(stderr, "y1ucemu: -G and -N: one video card or none\n"); return 1; }
+    vid_init();                              /* 2026-11-30: Y1VID_CARD (v1.0 / v1.3 / v1.4), the V1.4's keyboard */
+    vid_key_ready = input_ready; vid_key_get = input_byte;   /* Y1VID_KBD=stdin: the console feeds the PS/2 keyboard */
+    if (vgate && vkb.card != 10) { fprintf(stderr, "y1ucemu: -G models the video card V1.0; Y1VID_CARD=%s has no gate model\n", getenv("Y1VID_CARD")); return 1; }
     resolve_signals();
     load_opnames(exe_dir);
     if (!ucode_path) { exe_relative(path, sizeof path, "../../firmware/microcode/ucode-generator2/test.hex", argv[0]); ucode_path = path; }

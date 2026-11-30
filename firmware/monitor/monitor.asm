@@ -71,7 +71,8 @@ VROWS:          EQU 24       ; screen geometry: VCOLSV x 24, one byte per charac
                              ;   variable, 80 or 64, set from the card's latch by vmode; cols*(VROWS-1) must be a
                              ;   multiple of 8 and at most 2,040: the scroll's loop - 80: 230 passes, 64: 184)
 VLATCH:         EQU 0d801h   ; the JP1 read-back latch (IC2), read only (a write fights it): bit 2 = 0 a V1.3 card,
-                             ;   bit 0 its DOTS jumper (1 = 6 dots, 0 = 8 dots); the V1.0-V1.2 card reads bit 2 = 1
+                             ;   bit 0 its DOTS jumper (1 = 6 dots, 0 = 8 dots); the V1.0-V1.2 card reads bit 2 = 1;
+                             ;   bit 3 = 0 (with bit 2 = 0) a V1.4 card: a PS/2 keyboard on ports PD / PE (kbst)
 VCRTCA:         EQU 0d800h   ; 6845 address register: A11 = 1, A1 = 0, A0 = 0 (the netlist reading of the card; the
 VCRTCD:         EQU 0d802h   ;   card README says $D400/$D402 - one edit here). Data register: A1 = 1, after the
                              ;   RS-to-A1 bench fix (hardware/cards/video/docs/fix-6845-register-select.md)
@@ -627,16 +628,19 @@ cfwrl:
         ANDI 001H
         RET
 ;
-; const: ACC = 1 when a console byte is waiting. The emulator's port-2 console has no status: always ready.
+; const: ACC = 1 when a console byte is waiting (2026-11-30: a key on the video card V1.4's keyboard counts too).
+; The emulator's port-2 console has no status: always ready.
 const:
         BRDEV consthw
         LDAI 1
         RET
 consthw:
+        JSR kbst
+        BRNZ constx
         OUTI P0,(UARTCS!UARTA5)
         INP P1
         ANDI 001H
-        RET
+constx: RET
 ;
 ; O command: boot. Read the boot block (LBA 0) to OSBASE, check 'P8' and OSCNT, read OSCNT sectors from LBA 1
 ; to OSBASE and call it; the OS returns with RET.
@@ -1725,18 +1729,10 @@ uartin:
 ;
 emulator3:
 ;
-; wait for a charater available at input
+; wait for a charater available at input (2026-11-30: the UART or the video card V1.4's keyboard, whichever has one,
+; CR made LF: uartinne's machine path, shared to make room for the keyboard)
 ;
-        OUTI  P0,(UARTCS!UARTA5)
-        INP   p1
-        ANDI  01h
-        BRZ   uartin
-        OUTI  P0,(UARTCS)
-        INP   P1
-        ldti 0dh          ; cobvert 0x0d to 0x0a
-        brneq uartinc
-        ldai 0ah
-uartinc:
+        JSR   uartinnehw
         JSR   LEDOUT
 ;
 ; emulator
@@ -1755,12 +1751,18 @@ uartinne:
         inp p2
         ret
 uartinnehw:
+        JSR   kbst              ; 2026-11-30: the video card V1.4's keyboard, else the UART
+        BRZ   uartinnew
+        INP   PE
+        BR    uartinnecv
+uartinnew:
         OUTI  P0,(UARTCS!UARTA5)
         INP   p1
         ANDI  01h
         BRZ   uartinnehw
         OUTI  P0,(UARTCS)
         INP   P1
+uartinnecv:
         ldti 0dh
         brneq uartinnec
         ldai 0ah
@@ -1823,7 +1825,7 @@ loffloop:
 ;
 ; MONITOR STRINGS
 ;
-hello:  DB 0ah,0dh,"YACC 2020: hello world  ROM 2026-10-22",0ah,0dh,0    ; the build date tells ROMs apart at a glance
+hello:  DB 0ah,0dh,"YACC 2020: hello world  ROM 2026-11-30",0ah,0dh,0    ; the build date tells ROMs apart at a glance
 PROMPT: DB ">",0
 CRLF: DB 0ah,0dh,0
 ERROR: DB "UNRECOGINIZED COMMAND",0ah,0dh,0
@@ -1961,6 +1963,28 @@ isrloop:
 ; halt
   iret
 
+;
+; kbst (2026-11-30, the video card V1.4): ACC = 1 when the card's PS/2 keyboard has a byte (IN PD bit 0, FULL), else
+; 0; the byte is then IN PE (the card's rule: read PE only after PD showed FULL). PD is read only on a V1.4 card: a
+; card found at reset (VIDPRES = 1) whose JP1 latch reads bit 2 = 0 and bit 3 = 0. A V1.0-V1.3 card (bit 3 = 1, or
+; bit 2 = 1) or none: 0, and PD / PE, which nothing drives then, are never read. The status's bits 7..3 are 0 on the
+; card (its '244's inputs tied low): a status with any of them set is a bus nobody drives (a latch misread, $FF),
+; and no key. ACC, TMP and the flags change; R2 (LDA). TMP = 1 serves both compares (LDA, ANDI and INP leave it).
+; It sits in the free bytes between the interrupt routine and the video entry, and fills them (the body of the
+; monitor had 4 bytes left).
+;
+kbst:   LDA VIDPRES
+        LDTI 1
+        BRNEQ kbst0
+        LDA VLATCH
+        ANDI 0ch
+        BRNZ kbst0
+        INP PD
+        ANDI 0f9h               ; FULL and bits 7..3: 01 a key, 00 none, anything else not a status
+        BRNEQ kbst0
+        RET
+kbst0:  LDAI 0
+        RET
 
 ;
 ; BIOS ENTRY Points

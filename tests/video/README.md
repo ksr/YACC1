@@ -4,6 +4,12 @@
 card) and Y1/OS's `video` command on both emulators, whose card model (`software/videomodel.h`) prints the screen with `-V`;
 the screen is compared with a Python model of the driver. The bench scripts below drive the real card.
 
+`kbd.py` (2026-11-30, in `make check`, about half a minute): the video card V1.4's PS/2 keyboard (ports PD / PE, JP1
+latch bit 3 = 0; `hardware/cards/video/kicad/v1.4/README.md`) on both emulators' model (`Y1VID_CARD=v1.4`): keys typed
+or queued reach the monitor ahead of the UART, a program polling CONST and reading UARTINNE gets them, and with a V1.0
+or V1.3 card (latch FF, FB, FA, F7) or none the ROM never reads PD or PE (the model counts any such read; a latch of F3
+on a card without the keyboard is the control that shows the count works).
+
 **Video bring-up (2026-10-10)**: `docs/procedures/VIDEO-BRINGUP.md` is the plan. `crtc_regs.py` (the 6845's register
 path through the tester), `crtc_picture.py` (a picture with the CPU out), `asm/` (the CPU programs `vram`, `crtcreg`,
 `testcard`, `vstress`, `estrobe` as `.asm` and ready-built `.img`; `asm/run.py` checks them on the microcode emulator, in
@@ -32,6 +38,21 @@ least hold margin of each kind beside the set-up margins. `--limits` searches th
 window works at, in both modes and for the three kinds of address (about ten minutes); `--faults` breaks the netlist
 in memory, one wiring fault at a time, to see that the runs notice. `docs/cards/video-v4.md` sections 5 and 7 have
 the results.
+
+`v14_netsim.py` (2026-11-30, in `make check`, a few seconds): the video card V1.4's bus side
+(`hardware/cards/video/kicad/v1.4/v14_netlist.py`) run as a circuit on `netsim.py`'s engine, at four corners of the
+parts' data-sheet delays: the port decode (74LS138, 74LS32), the PS/2 section's latches, status buffer and flags, the
+7416's -INT and the ATmega's reset, and the V1.3 window's select logic with the latch at $D801. The ATmega's pins are
+the bench, driven as `embedded/video-ps2` drives them. Checked: OUT PD latches the command and sets BUSY, -RDCMD puts
+it on MD and clears BUSY; LDDATA loads the data latch and sets FULL; IN PD reads FULL, SRC, BUSY and bits 7..3 = 0; IN
+PE reads the byte and clears FULL; -RESET clears FULL and holds the ATmega in reset; every port P0-PF with both strobes
+at the addresses a PC holds, only PD and PE answering and the card driving DATA only in IN PD and IN PE; -INT only with
+INT-EN fitted, INTREQ high and FULL set, released by IN PE; the window's selects for memory cycles and none moved by an
+I/O cycle; the latch reading bit 3 = 0, bit 2 = 0 and bit 0 = DOTS, and driving DATA only inside a read of its
+addresses: its -OC is the decode OR -MEM-RD (IC30/D, since 2026-11-30; on the V1.3 the decode alone, through an open
+collector, let it drive DATA in a write to its addresses and for a few hundred ns as the address bus moved). 30 wiring
+faults put into the netlist in memory (decode bits crossed, a strobe on the wrong OR gate, FULL's clear without
+-RESET, the latch's bit 3 not grounded, the latch's gate on GND, VCC or -MEM-WR, ...) must each make a run fail.
 
 `video_ram_test.py [port] [--quick]` drives the Bus Test Card (`tools/busdrv.py`, FTDI 19200) and exercises the video
 card's 1K display RAM at $D000–$D3FF: address-derived and inverted patterns over every cell, one-cell neighbour isolation

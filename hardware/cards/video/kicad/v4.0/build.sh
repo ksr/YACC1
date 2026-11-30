@@ -12,6 +12,8 @@
 #   REFIT="OSC1" hardware/cards/video/kicad/v4.0/build.sh  the routed board kept through a part's new footprint or
 #                                                   place: the schematic anew, the named parts put on the board
 #                                                   again, the silkscreen and the planes anew, then verify
+#   RINGS=1 hardware/cards/video/kicad/v4.0/build.sh the routed board kept: the unplated holes' copper rings removed
+#                                                   (their pads the drill's size), the planes as they are, then verify
 #
 # Steps: gen_v40.py sch (local libraries + the schematic: a root and eight wired sheets, node + elkjs) and its netlist
 # checked against v40_netlist.py; the project rules; the unrouted board (gen_v40.py board: the blank card's X1, a
@@ -61,6 +63,9 @@ REFIT=${REFIT:-}             # REFIT="REF ...": no new board and no routing, for
                              # netlist (that needs a route: the whole build); the silkscreen is placed again and
                              # the planes filled again; then the reports, the checks and the order's files. No
                              # other part, no track and no via is touched
+RINGS=${RINGS:-}             # RINGS=1: no new board and no routing - the unplated holes' pads made their drill's size
+                             # (gen_v40.py rings, 2026-11-30: the library's pads left a ring that joins nothing); no
+                             # part, track, via, plane fill or text is touched. Then as after any build
 WATCHDOG=${WATCHDOG:-14400}  # seconds of running time (a sleeping Mac's hours do not count): the four runs of the
                              # committed board took 9580 s, those of 2026-11-13 7950 s (8 hours by the clock: the
                              # Mac slept three times). A run stopped while it optimises leaves no result
@@ -83,6 +88,12 @@ if [ -n "$SILK" ]; then
   [ -f "$P.kicad_pcb" ] || { echo "no board"; exit 1; }
   # shellcheck disable=SC2086
   run "$PYK" gen_v40.py silk "$P.kicad_pcb" $RELABEL || exit 1
+elif [ -n "$RINGS" ]; then
+  echo "== the routed board kept: no copper ring round an unplated hole =="
+  [ -f "$P.kicad_pcb" ] || { echo "no board"; exit 1; }
+  run "$PYK" gen_v40.py rings "$P.kicad_pcb" || exit 1
+  # the planes are not filled again: a refill moves their outlines by a few hundredths of a millimetre all over the
+  # board; as they are, they keep their clearance to the old, wider pads (2026-11-30)
 elif [ -n "$PADS" ]; then
   echo "== the routed board kept: the schematic anew, open pads the netlist now has on a plane joined to it =="
   [ -f "$P.kicad_pcb" ] || { echo "no board"; exit 1; }

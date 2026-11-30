@@ -190,6 +190,7 @@ and the status: `state` (`stopped`, `running`, `halted`), `reason` (why it last 
 | `poke ADDR BB...` | `bytes` | straight into memory, ROM included |
 | `set NAME VALUE` | as `regs` | `r0`..`r7`, `pc`, `sp`, `acc`, `tmp0`, `tmp1`, `carry`, `sreg` |
 | `key TEXT` | `queued`, `pending` | escapes `\n \r \t \e \\ \xHH`; CR becomes LF |
+| `ps2 key TEXT` | `queued`, `pending` | the video card V1.4's PS/2 keyboard (`Y1VID_CARD=v1.4`, 2026-11-30): the same escapes, Enter = CR |
 | `console` | `text`, `lost` | the output since the last fetch (1 MB kept) |
 | `video` | `absent`, `model` (`behavioural` or the `-G` revision), `events` (with `-G`: the card's bus events so far), `sel`, `regs` (R0-R17), `written`, `ram` (hex, $D000-$D7FF) | |
 | `trace [N]` | `trace`: [pc, opcode, acc, carry, r0..r7] each, oldest first | the last N of 4,096 |

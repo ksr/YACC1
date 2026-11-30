@@ -905,6 +905,7 @@ def board(netfile, out):
         if p.GetNumber() != "SH":                       # the fifteen signal holes, for the Kycon part's pins
             p.SetDrillSize(VECTOR2I(FM(DE15_DRILL), FM(DE15_DRILL)))
     import math
+    no_rings(b)
     for p in fps["X1"].Pads():                          # copper keepouts round the DIN connector's two screws
         if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH:
             continue
@@ -1527,6 +1528,33 @@ def socket_check(b):
     probs = ["socket %s meets %s %s (%.2f mm)" % (a, "socket" if k == "socket" else "the body of", c, g)
              for g, a, c, k in res if g < 0]
     return probs, res[:6], len(socks)
+
+
+def no_rings(b):
+    """every unplated hole without copper: its pad made the drill's size (2026-11-30). The library's pads for X1's two
+    unplated holes were 0.31 mm wider than the drill (3.10 mm on 2.79 mm), so each left a thin ring on every copper
+    layer that joins nothing (pcb-check's INDEPENDENT check); the same as on the video card V4.1 (2026-11-25) and the
+    I/O card V1.2 (2026-11-27). -> the pads changed, as 'REF hole' strings"""
+    import pcbnew
+    done = []
+    for fp in b.GetFootprints():
+        for p in fp.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and (p.GetSize().x > p.GetDrillSize().x or
+                                                                p.GetSize().y > p.GetDrillSize().y):
+                p.SetSize(p.GetDrillSize())
+                done.append("%s hole" % fp.GetReference())
+    return done
+
+
+def rings_cmd(pcb, out=None):
+    """gen_v40.py rings <pcb> [out]: no_rings() on a finished board - those pads only: no other pad, part, track, via,
+    zone or text is touched (board() does the same on every new one)"""
+    import pcbnew
+    b = pcbnew.LoadBoard(pcb)
+    done = no_rings(b)
+    pcbnew.SaveBoard(out or pcb, b)
+    print("rings: %d unplated pads made their drill's size%s" % (len(done), (": " + ", ".join(sorted(done))) if done else ""))
+    return True
 
 
 def silk_cmd(pcb, *rest):
@@ -2318,6 +2346,8 @@ if __name__ == "__main__":
         ok = drawing(*a)
     elif cmd == "silk":
         ok = silk_cmd(*a)
+    elif cmd == "rings":
+        ok = rings_cmd(*a)
     elif cmd == "planes":
         ok = planes(*a)
     elif cmd == "padnets":

@@ -225,6 +225,10 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   sync polarities and an intensity output, with the review items 6.1-6.5 and the RS/7416 fixes folded in. Keyboard:
   PS/2 clock/data into a shift register or a small MCU, read on an I/O port behind the console vectors (OS-PLAN
   phase 4). `tools/vidsim.py timing` checks a register table against both monitors.
+- **Video V1.4: the V1.3 with a PS/2 keyboard (design note 2026-11-30, `hardware/cards/video/kicad/v1.4/README.md`;
+  nothing drawn).** The V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on ports PD / PE, the card's JP1 latch
+  bit 3 = 0 saying so, the ROM's `kbst` from the V4 line. Decided 2026-11-30: on the next order;
+  keyboard only; ports PD / PE; polled (INT-EN off); about 220 mm, drawn with the V4.0's tooling.
 - **Video v1.3: 6 or 8 dots a character, chosen by one jumper (planned 2026-10-22; design `hardware/cards/video/kicad/v1.3`,
   model `tools/vidsim.py --card v1.3`; not ordered; the board: 4 layers, In1 GND / In2 VCC planes, routed from scratch by
   `build.sh` - proof 116/116, DRC 0 unconnected).** One 12 MHz crystal (Q2, SV4 1-2) gives both modes:

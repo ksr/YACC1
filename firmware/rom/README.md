@@ -40,6 +40,23 @@
   `minipro -p AT28C64B -u -P -w firmware/rom/shipped/rom.bin`, then
   `minipro -p AT28C64B -r /tmp/rb.bin && cmp /tmp/rb.bin firmware/rom/shipped/rom.bin`. Until it is burned the bus
   tester's ROM checks report the chip as differing: pass `--rom` with the burned image (`git show cb5463f:firmware/rom/shipped/rom.bin`).
+- **2026-11-30: `shipped/rom` and `rom.bin` are `ROM 2026-11-30` — NOT BURNED** (built on the branch
+  `design/video-v1.4-sw`; the chip holds `ROM 2026-10-21`, MD5 68b584fc04885ac6abbfc26a96548696). The console input
+  takes the video card V1.4's PS/2 keyboard (`hardware/cards/video/kicad/v1.4/README.md`: the V1.3 with the V4.0's
+  keyboard on the I/O ports PD / PE): `kbst` returns 1 when a card was found at reset (`VIDPRES` = 1), its JP1 latch
+  ($D801) reads bit 2 = 0 and bit 3 = 0 (a V1.4) and IN PD reads FULL with bits 7..3 = 0; `const`, `uartin` and
+  `uartinne` take that key (IN PE, CR made LF) before the UART (`docs/programming/MONITOR.md` section 11, "The V1.4
+  keyboard"). A V1.0-V1.3 card or none: PD and PE are never read, and the console is the UART as before. Room: `kbst`
+  (26 bytes) fills the gap $FFA2-$FFBB between the interrupt routine and the video entry; in the body `uartin`'s
+  machine path became a `JSR` into `uartinne`'s (the same wait, read and CR-to-LF), which paid for the keyboard in
+  `const` and `uartinne` but for 1 byte. Monitor half 4,093 of 4,096 bytes (3 free: $FF8D-$FF8F); the code after
+  `consthw` ($F332) moved up 6 bytes as far as `uartin` ($FA7D), `uartinne` down 9 ($FA8C), and from `blink` ($FAAE)
+  on it is 1 byte higher than before; the vectors at $FFBC-$FFFF are where they were (the
+  targets of UARTIN, UARTOUT/CHAROUT and UARTINNE changed, CONST's did not); BASIC unchanged. **MD5 (rom.bin)
+  a213faebcfd5a4015b974dbe2c4abbbe**; `tools/verify_firmware.py`: FIRMWARE VERIFIED. On the V1.0 card in the machine
+  the jumper on JP1 pins 3-4 (bit 2 held at 1) also keeps the keyboard off, whatever its open bit 3 reads. Burn and
+  compare: `minipro -p AT28C64B -u -P -w firmware/rom/shipped/rom.bin`, then
+  `minipro -p AT28C64B -r /tmp/rb.bin && cmp /tmp/rb.bin firmware/rom/shipped/rom.bin`.
 - **2026-10-21: `shipped/rom` and `rom.bin` were `ROM 2026-10-21` — burned 2026-10-21 on the T48 (`minipro -p AT28C64B -u -P -w`, verify OK, read back and `cmp` identical).** The monitor's video unit at the
   timing proven on the card that day with the CPU out: `vcrtab` R0..R9 = 116, 80, 94, 9, 31, 6, 24, 27, 0, 7 for the
   11.0592 MHz crystal and IC28's ÷ 6 (was 126, 80, 98, 10, 31, 6, 24, 28 for an assumed 10 MHz ÷ 5) - 15.75 kHz /

@@ -13,6 +13,8 @@
 #                   C compiled, assembled and run under Y1/OS by the native compiler and assembler (tests/native/run.py),
 #                   the toolchain rebuilding itself natively, twice, byte-identical (tests/native/selfhost.py)
 #                   the ROM's video unit and Y1/OS's video command on both emulators' card model (tests/video/emu.py),
+#                   the video card V1.4's PS/2 keyboard as the ROM's console input, and no read of its ports on the
+#                   cards without it, on both emulators (tests/video/kbd.py),
 #                   the video card at gate level (y1ucemu -G) against that model and without each bench rework (tests/video/gate.py),
 #                   the proposed graphics overlay's model in vidsim (tests/video/overlay_check.py),
 #                   the microcode's memory and I/O strobes as the video card's timing check assumes them (tests/video/bus_records.py),
@@ -21,6 +23,8 @@
 #                   the same for the V4.1, the V4 with the second card's headers, and a model of a second card at them
 #                   (hardware/cards/video/kicad/v4.1/v41_netlist.py, tests/video/v41_netsim.py),
 #                   both again from every power-up state, with the PS/2 section's flags (tests/video/v4_powerup.py),
+#                   the video card V1.4's bus side as a circuit at four corners: the ports PD / PE, FULL, BUSY, -INT,
+#                   the ATmega's reset and the V1.3 window's selects, with 30 wiring faults (tests/video/v14_netsim.py),
 #                   the I/O card V1.2's circuit: its own checks, and every connection it keeps from the built V1.1 card's
 #                   board file (hardware/cards/io/kicad/v1.2/io12_netlist.py),
 #                   that card's clock chip in both emulators: the model on its own, and from a YACC1 program
@@ -87,6 +91,7 @@ check:
 	python3 tests/cfcard/run.py
 	python3 tests/io/rtc/run.py
 	python3 tests/video/emu.py
+	python3 tests/video/kbd.py
 	python3 tests/video/asm/run.py
 	python3 tests/video/gate.py
 	python3 tests/video/overlay_check.py
@@ -95,6 +100,7 @@ check:
 	python3 tests/video/v40_netsim.py
 	python3 hardware/cards/video/kicad/v4.1/v41_netlist.py
 	python3 tests/video/v41_netsim.py
+	python3 tests/video/v14_netsim.py
 	python3 tests/video/v4_powerup.py v4.0
 	python3 tests/video/v4_powerup.py v4.1
 	python3 hardware/cards/io/kicad/v1.2/io12_netlist.py

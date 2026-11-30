@@ -461,9 +461,9 @@ static int uart_byte(void) {
 }
 static uint8_t uart_read(uint8_t sel) {          /* INP P1 while P0 selects the UART */
     switch ((sel >> 3) & 7) {
-        case 0: return (uint8_t)uart_byte();     /* RBR */
-        case 2: return 0x01;                     /* IIR: no interrupt pending */
-        case 5: return 0x60 | (uart_ready() ? 1 : 0);   /* LSR */
+        case 0: return vkb.kbd_stdin ? 0 : (uint8_t)uart_byte();     /* RBR (2026-11-30: Y1VID_KBD=stdin on the video */
+        case 2: return 0x01;                     /* IIR: no interrupt pending */     /* card V1.4: the keyboard has */
+        case 5: return 0x60 | (!vkb.kbd_stdin && uart_ready() ? 1 : 0);   /* LSR */  /* the input) */
         default: return 0x00;
     }
 }
@@ -536,6 +536,8 @@ void print_usage(const char *progname) {
     printf("  -V           Video card: print the screen (and the CRTC registers) on stderr at exit\n");
     printf("  -W           Video card: log CRTC register writes on stderr\n");
     printf("  -N           No video card: $D000-$DFFF reads $FF, writes ignored\n");
+    printf("  (environment) Y1VID_CARD=v1.3 / v1.4: the video card V1.3, or the V1.4 with its PS/2 keyboard on PD / PE; Y1VID_KEYS,\n"
+           "               Y1VID_KBD=stdin (the ROM's machine path; on the V1.4 the console is its keyboard), Y1_CLOCK\n");
 }
 
 int main(int argc, char** argv) {
@@ -601,6 +603,8 @@ int main(int argc, char** argv) {
      */
 
     rtc_init();                 /* YACC1-D 2026-11-20: Y1IO_CARD=v1.2, the clock on P6 / P7 (software/rtcmodel.h) */
+    vid_init();                 /* YACC1-D 2026-11-30: Y1VID_CARD (v1.0 / v1.3 / v1.4) and the V1.4's keyboard */
+    vid_key_ready = uart_ready; vid_key_get = uart_byte;     /* Y1VID_KBD=stdin: the console feeds the PS/2 keyboard */
     in = 0;
     registers[PC].word = 0xf000;
     pushpopdepth = 0;
@@ -621,6 +625,7 @@ int main(int argc, char** argv) {
 
         ins = memory_read(register_read_word(PC));
         rtc_clk += opclocks[ins & 255];     /* YACC1-D 2026-11-20: the machine's clocks, the clock chip's time with Y1RTC_TIME */
+        vid_clk += opclocks[ins & 255];     /* YACC1-D 2026-11-30: and the V1.4 keyboard's delays */
         icount++;
         if (pcfile) {
             unsigned pa = register_read_word(PC);
@@ -962,6 +967,7 @@ int main(int argc, char** argv) {
                 if (portaddr == 1 && port[0] == 0x40) myputchar(port[1]);   /* 2026-09-26: THR */
                 if (rtc.present && (portaddr == RTC_PORT_REG || portaddr == RTC_PORT_DATA)) rtc_io_write(portaddr, acc);   /* 2026-11-20 */
                 if (portaddr == CF_PORT_SEL || portaddr == CF_PORT_DATA) cf_io_write(portaddr, acc);
+                vid_io_write(portaddr, acc);                    /* 2026-11-30: the video card V1.4's PD */
                 break;
 
             case OUTI + PORT0:
@@ -989,6 +995,7 @@ int main(int argc, char** argv) {
                     myputchar(port[portaddr]);
                 if (rtc.present && (portaddr == RTC_PORT_REG || portaddr == RTC_PORT_DATA)) rtc_io_write(portaddr, port[portaddr]);   /* 2026-11-20 */
                 if (portaddr == CF_PORT_SEL || portaddr == CF_PORT_DATA) cf_io_write(portaddr, port[portaddr]);
+                vid_io_write(portaddr, port[portaddr]);         /* 2026-11-30: the video card V1.4's PD */
                 break;
 
             case LDZ + REG0:    /* YACC1-D 2026-09-24: LDZ Rn,d = Rn <- the word at (R6.hi : d), as the microcode */
@@ -1056,6 +1063,7 @@ int main(int argc, char** argv) {
                 }
                 if (rtc.present && (portaddr == RTC_PORT_REG || portaddr == RTC_PORT_DATA)) acc = rtc_io_read(portaddr);   /* 2026-11-20: the I/O card V1.2's clock */
                 if (portaddr == CF_PORT_DATA || portaddr == CF_PORT_SEL) acc = cf_io_read(portaddr);
+                if (portaddr == 0xD || portaddr == 0xE) { int v = vid_io_read(portaddr); if (v >= 0) acc = v; }   /* 2026-11-30: the V1.4 */
                 break;
                 
             case OPCODE_A5:
@@ -1183,6 +1191,10 @@ int main(int argc, char** argv) {
                         break;
 
                     case BRDEV: // emulator does not branch, hardware does branch
+                        if (vkb.machine) {      /* YACC1-D 2026-11-30: Y1VID_KBD=stdin: the ROM takes the machine's */
+                            register_write_hi(PC, hi);   /* path (the UART, and the video card V1.4's keyboard) */
+                            register_write_lo(PC, lo);
+                        }
                         break;
                 }
                 break;

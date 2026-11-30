@@ -72,7 +72,7 @@ from its code:
 
 | Key | Command | What it does (`monitor.asm` label) |
 |---|---|---|
-| `H` | help | prints `helpmenu` ($FB12; reworded shorter 2026-09-25) |
+| `H` | help | prints `helpmenu` ($FB82; reworded shorter 2026-09-25) |
 | `0` | exit | `cmd_exit`: `BRDEV stop` — on the machine it loops forever at `stop:` (`BRDEV` branches); on the interpreter it falls into a `DB 0` = opcode $00 = `START`, which the interpreter reports as a bad opcode and exits. "Exit (emulator only)" |
 | `B AAAA` | dump block | `dumpblock`: mode ← BLOCKMODE, reads 4 hex digits into R7 (`getaddress`), prints 256 bytes from the 16-byte-aligned address (`show256`), saves the next address in `continue_addr`; CR shows the next 256 |
 | `C` | copy | `cmd_basic_copy`: `JSR basic_copy` ($E060) — copies BASIC's built-in test program into the interpreter buffer |
@@ -85,8 +85,8 @@ from its code:
 | `P` | parse | `cmd_basicparse`: prints `Enter Line:`, reads a line into `line_buffer` ($0F80) until LF, shows it, `JSR BASIC_PARSE` ($E050) — enters one program line into BASIC's token buffer |
 | `R` | registers | `dumpreg`: `showregs` — R0..R7 as four hex digits each, then `C`/`X` for the carry flip-flop |
 | `:` | Intel-hex load | `hexload` (2026-09-23): the rest of the record is read without echo and stored; `.` good, `?` bad digit or checksum, `!` address outside $1000-$DFFF or read back wrong; records up to the end record (`LOADED` / `LOADED WITH ERRORS`); ESC or NUL abandons anywhere; CR/LF at the prompt afterwards do nothing (`LOADMODE`); error flag `lderr` at $0F01. Host side `tools/monload.py`; about 39 instructions per received character |
-| `O` | boot | `boot` ($F473): boot Y1/OS from the CompactFlash card (section 6) |
-| `V` | video | `cmd_video` ($F6E9, 2026-09-25): the video unit, a second letter picks the subcommand (section 11); `V?` lists them |
+| `O` | boot | `boot` ($F479): boot Y1/OS from the CompactFlash card (section 6) |
+| `V` | video | `cmd_video` ($F73E, 2026-09-25): the video unit, a second letter picks the subcommand (section 11); `V?` lists them |
 | `Y` | BASIC test | `cmd_basic_test`: `JSR basic_test` ($E030) |
 | `Z` | run | `cmd_basic`: `JSR basic_run` ($E010) — run the BASIC program in the buffer |
 | CR / LF | continue | `continue`: according to `monmode` (BLOCKMODE 3, DUMPMODE 2, EXAMINEMODE 1, FILLMODE 4) repeats the last B/D/E/F from `continue_addr`; NOMODE just re-prompts. The loop accepts both $0D and $0A because the hardware sends CR and the emulator's terminal sends LF |
@@ -104,22 +104,22 @@ lists all sixteen).
 
 | Vector | Name | In | Out / effect | Body |
 |---|---|---|---|---|
-| $FFC0 | STRINGOUT | R7 → NUL-terminated string | prints it; R7 left at the NUL | `stringout` $FA3F: `LDAVR R7 / BRZ / JSR uartout / INCR R7` |
-| $FFC4 | CHAROUT | ACC = byte | to the console; with `VIDMIR` set (and `VIDPRES`) also to the screen (2026-09-25) | `charout` = `uartout` $FA4D |
+| $FFC0 | STRINGOUT | R7 → NUL-terminated string | prints it; R7 left at the NUL | `stringout` $FA45: `LDAVR R7 / BRZ / JSR uartout / INCR R7` |
+| $FFC4 | CHAROUT | ACC = byte | to the console; with `VIDMIR` set (and `VIDPRES`) also to the screen (2026-09-25) | `charout` = `uartout` $FA53 |
 | $FFC8 | UARTOUT | ACC | same routine (BASIC prints through it, so it mirrors too) | |
 | $FFCC | SHOWADDR | R7 = word | prints `HHHH: ` | `showaddr` |
 | $FFD0 | TOUPPER | ACC | ACC upper-cased (`LDTI 'Z' / BRGT lower / SUBI 20h`) | `toupper` |
 | $FFD4 | SHOWR7 | R7 | prints four hex digits, no suffix | `showr7` (= `shownum`) |
 | $FFD8 | SHOWBYTE | R7 → byte | prints two hex digits of [R7] | `showbyte` |
-| $FFDC | SHOWREGS | | prints R0..R7 and the carry | `showregs` $F97B |
+| $FFDC | SHOWREGS | | prints R0..R7 and the carry | `showregs` $F981 |
 | $FFE0 | SHOWBYTEA | ACC | prints ACC as two hex digits (ACC preserved) | `showbytea` |
-| $FFE4 | SHOWCARRY | | prints `C` or `X` | `showcarry` $FA13 |
-| $FFE8 | UARTIN | | ACC = next console byte; **waits, echoes it, CR becomes LF**, also shows it on the LEDs (`JSR LEDOUT`) | `uartin` $FA77 |
+| $FFE4 | SHOWCARRY | | prints `C` or `X` | `showcarry` $FA19 |
+| $FFE8 | UARTIN | | ACC = next console byte; **waits, echoes it, CR becomes LF**, also shows it on the LEDs (`JSR LEDOUT`); a key on the video card V1.4's keyboard first (2026-11-30) | `uartin` $FA7D |
 | $FFEC | CFINIT | | ACC = 0 ok, 1 error (an absent card reads $FF and the bounded wait times out) | `cfinit` $F2AA |
 | $FFF0 | CFREAD | CFLBA0..2 = sector, R7 → 512-byte buffer | the sector in the buffer, R7 += 512, ACC = 0 ok / 1 error | `cfread` $F2DA |
 | $FFF4 | CFWRITE | CFLBA0..2, R7 → buffer | the buffer written, R7 += 512, ACC = 0 ok / 1 (the ERR bit) | `cfwrite` $F303 |
-| $FFF8 | CONST | | ACC = 1 when a console byte is waiting (on the interpreter always 1) | `const` $F32C |
-| $FFFC | UARTINNE | | ACC = next console byte **without echo** (waits; CR becomes LF; no LED); port 2 on the interpreter | `uartinne` (2026-09-23) |
+| $FFF8 | CONST | | ACC = 1 when a console byte is waiting (on the interpreter always 1); a key on the V1.4's keyboard counts (2026-11-30) | `const` $F32C |
+| $FFFC | UARTINNE | | ACC = next console byte **without echo** (waits; CR becomes LF; no LED); port 2 on the interpreter; the V1.4's keyboard first (2026-11-30) | `uartinne` (2026-09-23) $FA8C |
 
 Below the table, not a vector but at a fixed address like one (2026-09-25; the table is full): **$FFBC VIDCTL**,
 `JSR vidctl / RET` — ACC = 0 probe, 1 init, 2 clear; ACC comes back = `VIDPRES` (section 11). An older ROM has $FF
@@ -128,17 +128,20 @@ there, so a caller checks for the $04 (`JSR`) first.
 The CF routines clobber R6 and TMP. `uartout` and `uartin` are the two `BRDEV` switches: `BRDEV emulator2 / outa
 p2 / ret` — on the interpreter (where `BRDEV` never branches) the console is port 2; on the machine and on ucemu the
 code after the label polls the 16550: `OUTI P0,(UARTCS!UARTA5) / INP P1 / ANDI 40h` (LSR bit 6, transmitter empty)
-before `OUTI P0,UARTCS / OUTA P1`; `uartin` polls LSR bit 0 (data ready) then reads `INP P1`. `const` polls the same
-bit without waiting; `uartinne` is `uartin` without the `LEDOUT`/`uartout` echo. With sixteen vectors the table
+before `OUTI P0,UARTCS / OUTA P1`; `uartinne` polls LSR bit 0 (data ready) then reads `INP P1`. `const` polls the same
+bit without waiting; `uartin` is `uartinne` plus the `LEDOUT`/`uartout` echo (since 2026-11-30 its machine path is a
+`JSR` into `uartinne`'s, which made room for the keyboard). On the machine all three first ask `kbst` whether the
+video card V1.4's PS/2 keyboard has a byte (section 11, "The V1.4 keyboard"): if so the byte is `INP PE`, CR made LF
+as on the UART. With sixteen vectors the table
 ends at `$FFFF`; the `ZZZZ: DB 0` end byte that sat at `$FFFC` in the 2026-09-22 build is gone (`firmware/rom/README.md`).
 
-The monitor's own helpers, not vectored but at known addresses in this build (`monitor.lst`): `getaddress` $F8F6
-(four hex digits into R7), `getbyte` $F901 (two, into ACC), `getnibble` $F917, `show16`, `show256` $F9DA,
-`shownibble`, `ledout` $FA3B (LEDs ← ACC), `uartin` $FA77, `blink` $FAAD, `lblink` $FAC2, the strings from `hello`
-$FAD7, `helpmenu` $FB81; the video driver from `vidreset` $F50F to `vcrtab` $F8EA (section 11). `switchin`,
+The monitor's own helpers, not vectored but at known addresses in this build (`monitor.lst`): `getaddress` $F8FC
+(four hex digits into R7), `getbyte` $F907 (two, into ACC), `getnibble` $F91D, `show16`, `show256` $F9E0,
+`shownibble`, `ledout` $FA41 (LEDs ← ACC), `uartin` $FA7D, `blink` $FAAE, `lblink` $FAC3, the strings from `hello`
+$FAD8, `helpmenu` $FB82; the video driver from `vidreset` $F515 to `vcrtab` $F8F0 (section 11). `switchin`,
 `TIL311out`, `LONGDELAY`, `SHORTDELAY`, `switchtoggle` and `nblink` (never called) and the T-menu's help strings were
 removed 2026-09-25 for room (git history has them). Addresses in this document are from the current `monitor.lst`
-(the `ROM 2026-10-22` build; in `ROM 2026-10-21` on the chip, as in `ROM 2026-10-07`, everything from `cmd_video`
+(the `ROM 2026-11-30` build; in `ROM 2026-10-22`, the build before it, the routines from `consthw` to `uartin` sit 6 bytes lower, `uartinne` 9 higher and the rest from `blink` on 1 lower; in `ROM 2026-10-21` on the chip, as in `ROM 2026-10-07`, everything from `cmd_video`
 on sits lower, e.g. `uartout` $F9E0, `helpmenu` $FB12); they move whenever the monitor is rebuilt, so programs use the
 vectors.
 
@@ -188,9 +191,9 @@ and in use: `O` boots Y1/OS from it on the machine since 2026-11-03.
 - `cfread` — `cfwait`, `cfsetl`, command $20 (READ SECTORS), `cfdrq`; if DRQ is not set → `cferr` (ACC = 1); else
   select the data register once and loop 512 times `INP P9 / STAVR R7 / INCR R7` (R6 counts down). ACC = 0.
 - `cfwrite` — the same with command $30 and `LDAVR R7 / OUTA P9`, then `cfwait` and ACC ← ERR.
-- `const` — `BRDEV consthw / LDAI 1 / RET`; on hardware LSR bit 0.
+- `const` — `BRDEV consthw / LDAI 1 / RET`; on hardware `kbst` (1: a key waits on the V1.4's keyboard), else LSR bit 0.
 
-The **`O` command** (`boot:` $F473) prints `BOOT FROM CF`, `cfinit` (error → `CF ERROR`), reads LBA 0 to
+The **`O` command** (`boot:` $F479) prints `BOOT FROM CF`, `cfinit` (error → `CF ERROR`), reads LBA 0 to
 `OSBASE` = $1000, checks bytes 0–1 = `P8` and byte 3 = OSCNT ≠ 0 (else `NO OS ON THE CARD`), then reads LBA 1..OSCNT
 to $1000 onward (R7 advancing 512 per sector, `CFLBA0` incremented — so OSCNT ≤ 255 and the OS ≤ 32 sectors by the
 P8XFS rule), `MVIW R7,OSBASE`, **`JSRUR R7`**, `BR cmdloop`. The OS returns with `RET`. Both emulators model the card
@@ -229,6 +232,10 @@ built-in program.
 raises an interrupt (no source on the bus in the emulators' models, `software/ucemu/README.md`; `-INTA` never
 asserted, `docs/isa/MICROCODE-REVIEW-NOTES.md` L-8), so the ISR path has not been exercised from this tree.
 
+After it, at $FFA2-$FFBB (2026-11-30), sits `kbst`, the V1.4 keyboard's status (section 11): the body of the monitor
+had 4 bytes left, and this gap between the ISR and the video entry at $FFBC had 26, which `kbst` fills. 3 bytes stay
+free, at the end of the body ($FF8D-$FF8F): the monitor half holds 4,093 of 4,096 bytes.
+
 ## 9. The ROM build and its proofs
 
 - **Assemble**: in `software/assembler` `make check` assembles `firmware/monitor/monitor.asm` and
@@ -241,7 +248,8 @@ asserted, `docs/isa/MICROCODE-REVIEW-NOTES.md` L-8), so the ISR path has not bee
 - **`shipped/rom.bin`** = the same as a flat 8,192-byte file for the programmer: `python3 tools/img2bin.py
   firmware/rom/shipped/rom firmware/rom/shipped/rom.bin --base 0xE000 --end 0x10000 --fill 0xFF --size 8192`. Offset
   0 = $E000; bytes the sources never write are $FF like a blank part; MD5 in `firmware/rom/README.md`. Device: 28C64, Visual Minipro / `minipro`.
-- **Telling builds apart**: the banner ends `ROM 2026-10-22` on the tree's build (not burned) and `ROM 2026-10-21`
+- **Telling builds apart**: the banner ends `ROM 2026-11-30` on the tree's build (not burned; `ROM 2026-10-22`, the
+  build before it, was not burned either) and `ROM 2026-10-21`
   on the chip (burned 2026-10-21; MD5s in `firmware/rom/README.md`; both, like `ROM 2026-10-07`, hold $04 at $FFBC,
   the video entry); `ROM 2026-09-23` (MD5 d2d7b027e7c6951d7dd93412a8fd9cd8, CF on P8/P9) has $FF at $FFBC; the 2021 chip
   prints the banner alone and has `00` at $FFEC; the 2026-09-22 build has `04` at $FFEC and `00` at $FFFC. Vector targets
@@ -294,6 +302,30 @@ R0..R3 for `V I` (R4..R15 are common, `vcrtab`). Bit 2 is the card ID, bit 0 a V
 `V P` and `V I` read the latch again; `V S` ends with `COLS` and the width in hex (50 or 40). Every use of the width
 in the driver (wrap, line feed, scroll, `V W`'s column check, `V D`'s rows) reads `VCOLSV`. The emulators' latch is
 `Y1VID_LATCH` (default FF; `tests/video/emu.py` case `dots` runs FF, FB and FA).
+
+**The V1.4 keyboard** (`kbst`, `ROM 2026-11-30`, not burned). The video card V1.4
+([`hardware/cards/video/kicad/v1.4/README.md`](../../hardware/cards/video/kicad/v1.4/README.md)) is the V1.3 with the
+V4.0's PS/2 keyboard on the I/O ports **PD** (IN: bit 0 FULL, 1 SRC, 2 BUSY; OUT: a command) and **PE** (IN: the
+byte, already ASCII, Enter = CR; read only after IN PD showed FULL = 1), and it ties bit 3 of the JP1 latch low to
+say so. A V1.0-V1.3 card reads bit 3 = 1, and nothing drives PD or PE then, so the ROM must not read them:
+
+| $D801 bit 2 | bit 3 | Card | `kbst` |
+|---|---|---|---|
+| 1 | either | V1.0-V1.2 | 0, PD never read |
+| 0 | 1 | V1.3 | 0, PD never read |
+| 0 | 0 | V1.4 | IN PD bit 0 (FULL) |
+
+`kbst` ($FFA2, section 8): ACC = 0 unless `VIDPRES` is exactly 1 and the latch reads bits 2 and 3 = 0; then ACC = 1
+when IN PD reads FULL = 1 with bits 7..3 = 0 (the card's '244 drives them low), else 0: a status with any of those bits
+set is a bus that nothing drives (the latch misread, the I/O bus floating to $FF) and no key. ACC, TMP and the flags
+change, and R2 (its `LDA`s). On the machine's path (after `BRDEV`) `const` returns 1
+when `kbst` does, before it looks at the UART; `uartinne` and `uartin` (which calls `uartinne`'s path) take `INP PE`
+when `kbst` says a key waits, else the UART's byte, and either way make CR into LF, so a program sees the keyboard and
+the terminal alike, whichever has a byte first; the keyboard is asked first. It is polled: the card's interrupt
+circuit stays off (its INT-EN jumper open). The output side is unchanged: the screen is the V1.3's, and the console
+output goes to the screen only while mirroring is on (`V M1`, `video on`), as before. A latch read at every poll is a
+read of $D801, which the V1.0 card in the machine answers (its bit 2 held at 1 by the jumper on JP1 3-4, so its
+floating bit 3 does not matter).
 
 **Detection** (`vprobe`, at reset and by `V P`): the byte at $D000 is saved, $55 written and read back, then $AA,
 and the old byte put back; `VIDPRES` = 1 only when both came back. An undecoded block reads whatever was last on the
@@ -353,7 +385,13 @@ console output is CHAROUT.
 **Emulators** (`software/videomodel.h`, both): the display RAM is RAM at $D000-$D7FF as before, the 6845 is modelled at
 $D800/$D802 (R14-R17 read back, R12/R13 too with `Y1VID_R12READ=1`), odd addresses read the latch as $FF; `-V` prints the screen and the CRTC registers on
 stderr at the end, `-W` logs CRTC writes, `-N` removes the card ($D000-$DFFF reads $FF, writes are lost).
-`tests/video/emu.py` runs the monitor and Y1/OS on both ([EMULATORS.md](EMULATORS.md)).
+`tests/video/emu.py` runs the monitor and Y1/OS on both ([EMULATORS.md](EMULATORS.md)). `Y1VID_CARD=v1.4` (2026-11-30)
+is the V1.4: the latch reads $F3 (bits 2 and 3 low) unless `Y1VID_LATCH` says otherwise, and PD / PE are its PS/2
+controller, a queue of keys (`Y1VID_KEYS=TEXT`; `Y1VID_KBD=stdin` makes the console input the keyboard and the UART
+receive nothing, and on the instruction-level emulator makes `BRDEV` branch so the ROM takes the machine's path);
+`y1ucemu -D`'s `ps2 key TEXT` types live. `-V` counts any IN PD or IN PE on a card without the keyboard.
+`tests/video/kbd.py` checks the keyboard through the monitor, `const` and `uartinne`, and that a V1.0 or V1.3 card
+(or none) is never read at PD or PE.
 
 **Bring-up on the real card** (as done 2026-09-25 to 2026-10-21): without the 6845, `VS` (the banner already said whether $D000 answered); `VF55` then `VD`
 (every character `U`), `VFAA` / `VD` (`*`); `VC`, `VW0000 HELLO`, `VD`; `B D000` for the bytes; `VM1`, type, `VD`
