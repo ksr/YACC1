@@ -1,5 +1,9 @@
 # Video card V4.0 (6845, VGA, 16 dots a count) - the circuit, the schematic, the routed board
 
+**Back on the next order (2026-11-29), in place of the V4.1**; the V4.1 and video card 2 are stopped. For the order:
+the 6845 an HD68B45SP, Hitachi only; the review's V4-8 accepted, to scope at the bench; R3-R7's labels left as they
+are. Not ordered, not built.
+
 The circuit as data, checked and simulated; its schematic; and the board, 250 mm long, every part placed and
 **every connection routed** (2026-11-12; reviewed, changed and routed again 2026-11-13; routed once more
 2026-11-14, its four clocks laid first). Not ordered, not built. The pre-order check (`pcb-check`, 2026-11-14)

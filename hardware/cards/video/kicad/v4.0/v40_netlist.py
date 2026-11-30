@@ -476,7 +476,8 @@ OUTPUTS = {"IC1": (5, 6, 7), "IC2": (15, 14, 13, 12, 11, 10, 9, 7), "IC3": _GATE
 
 # ---- what to buy: the parts whose exact type matters (for the bill of materials) --------------------------------------
 BUY = {
-    "IC10": "HD68B45SP (Hitachi) or MC68B45P (Motorola), the 2 MHz (B) bus grade for a CPU clock above 1 MHz (a 6 MHz "
+    "IC10": "HD68B45SP, Hitachi only (2026-11-29, as the V4.1's of 2026-11-25: Motorola's MC68B45P sheet limits E's "
+            "high time to 25 us, Hitachi's gives no limit; the value on the board still names both), the 2 MHz (B) bus grade for a CPU clock above 1 MHz (a 6 MHz "
             "CPU's OUT gives E 333 ns high); the card's 1.573 MHz character clock is inside every grade. At the "
             "machine's 1 MHz the V1.0 card's 6845 fits",
     "IC14": "IDT7134 SA or LA, 55 ns (the commercial grade; the sheet's slowest is 70 ns, there is no 90), DIP-48; or the V1.0 card's chip",

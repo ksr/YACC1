@@ -700,6 +700,10 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   54 s of the microcode load, and READY floats in the first second after power (`docs/cards/sequencer-memory.md` V2.2
   item 2): no pull is fitted.
 
+- **2026-11-29: the Video V4.0 is back on the next order in place of the V4.1; work on the V4.1 and on video card 2 is
+  stopped.** For the V4.0: the 6845 an HD68B45SP, Hitachi only; V4-8 accepted, scope E against R/-W at the first `OUT PB`;
+  R3-R7's labels left as they are; its order files as checked (pcb-check run again before the order). Card 2's branch
+  `card2-schematic` keeps three local commits (the stack's parts, main merged in, the netlist path), not pushed.
 - **Video V4.1 (2026-11-24): the V4.0 with two headers for a second card.** `hardware/cards/video/kicad/v4.1/`,
   `docs/cards/video-v4.md` section 14. The CPU uses 0.3% of the graphics
   RAM's slots, so for faster graphics a drawing engine on a second card (on J5 / J6, no bus connector, as the sequencer's memory card) is the
