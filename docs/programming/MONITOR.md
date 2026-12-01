@@ -306,8 +306,8 @@ in the driver (wrap, line feed, scroll, `V W`'s column check, `V D`'s rows) read
 **The V1.4 keyboard** (`kbst`, `ROM 2026-11-30`, not burned). The video card V1.4
 ([`hardware/cards/video/kicad/v1.4/README.md`](../../hardware/cards/video/kicad/v1.4/README.md)) is the V1.3 with the
 V4.0's PS/2 keyboard on the I/O ports **PD** (IN: bit 0 FULL, 1 SRC, 2 BUSY; OUT: a command) and **PE** (IN: the
-byte, already ASCII, Enter = CR; read only after IN PD showed FULL = 1), and it ties bit 3 of the JP1 latch low to
-say so. A V1.0-V1.3 card reads bit 3 = 1 with JP1 5-6 open, and nothing drives PD or PE then, so the ROM must not
+byte, already ASCII, Enter = CR; read only after IN PD showed FULL = 1), and it ties bit 3 of the $D801 latch low to
+say so (the V1.4 has no JP1: the latch's other free inputs are on VCC and read 1). A V1.0-V1.3 card reads bit 3 = 1 with JP1 5-6 open, and nothing drives PD or PE then, so the ROM must not
 read them (a V1.3 with a jumper on JP1 5-6 reads as a V1.4; the guard below keeps the floating $FF from being a key):
 
 | $D801 bit 2 | bit 3 | Card | `kbst` |

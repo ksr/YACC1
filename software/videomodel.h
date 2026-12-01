@@ -27,7 +27,8 @@
  * software/gatemodel from the netlist) and keeps the display RAM and vid_crtc_read/vid_crtc_write's register file.
  *
  * 2026-11-30: the video card V1.4 (hardware/cards/video/kicad/v1.4/README.md): the V1.3 card with the V4.0's PS/2
- * keyboard on the I/O ports PD / PE, and bit 3 of the JP1 latch tied low to say so. Chosen by the environment; without
+ * keyboard on the I/O ports PD / PE, and bit 3 of the $D801 latch tied low to say so (no JP1 on the V1.4: the latch's
+ * free inputs on VCC, so its default $F3 is the card's own). Chosen by the environment; without
  * Y1VID_CARD the card is the one above, exactly as before:
  *   Y1VID_CARD=v1.0      the card above (the default): the latch reads Y1VID_LATCH, default FF
  *   Y1VID_CARD=v1.3      the same card, the latch's default FB (bit 2 = 0, DOTS open)

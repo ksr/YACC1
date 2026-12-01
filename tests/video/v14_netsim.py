@@ -101,7 +101,7 @@ SELECTS = (("N$52", "the RAM's -CER", 1), ("N$91", "the 6845's -CS", 1), ("N$16"
 
 # ---- the added models -------------------------------------------------------------------------------------------------
 def floats_high(part, pin):
-    """a TTL input that nothing drives reads 1 (the built V1.0 card's open JP1 pin 6 reads bit 3 = 1)"""
+    """a TTL input that nothing drives reads 1 (the built V1.0 card's open JP1 pin 6 reads bit 3 = 1; the V1.4 has no JP1)"""
     s = part.s; net = s.net(part.ref, pin); x = s.v(part.ref, pin)
     if x is None and (net is None or net not in s.pull and not any(v is not None for v in s.drv.get(net, {}).values())): return 1
     return x
@@ -534,7 +534,7 @@ def faults():
         ("-INT without the INT-EN jumper", lambda: move("IC37.8", "-INT")),
         ("-INT without FULL", lambda: move("IC36.5", "VCC")),
         ("the ATmega's reset not from the bus -RESET", lambda: move("IC36.9", "VCC")),
-        ("the latch's bit 3 not grounded (V1.3's JP1 pin 6, open)", lambda: move("IC2.8", "N$12")),
+        ("the latch's bit 3 not grounded (open, as V1.3's JP1 pin 6)", lambda: move("IC2.8", "OPEN")),
         ("the latch's bit 2 not grounded", lambda: move("IC2.7", "OPEN")),
         ("the 6845's E from -IO-RD, not -MEM-RD", lambda: move("IC26.9", "-IO-RD")),
         ("the latch's select without ADDR0 (it answers the even addresses too)", lambda: move("IC1.10", "VCC")),

@@ -43,8 +43,8 @@
 - **2026-11-30: `shipped/rom` and `rom.bin` are `ROM 2026-11-30` — NOT BURNED** (built on the branch
   `design/video-v1.4-sw`; the chip holds `ROM 2026-10-21`, MD5 68b584fc04885ac6abbfc26a96548696). The console input
   takes the video card V1.4's PS/2 keyboard (`hardware/cards/video/kicad/v1.4/README.md`: the V1.3 with the V4.0's
-  keyboard on the I/O ports PD / PE): `kbst` returns 1 when a card was found at reset (`VIDPRES` = 1), its JP1 latch
-  ($D801) reads bit 2 = 0 and bit 3 = 0 (a V1.4) and IN PD reads FULL with bits 7..3 = 0; `const`, `uartin` and
+  keyboard on the I/O ports PD / PE): `kbst` returns 1 when a card was found at reset (`VIDPRES` = 1), its latch at
+  $D801 reads bit 2 = 0 and bit 3 = 0 (a V1.4) and IN PD reads FULL with bits 7..3 = 0; `const`, `uartin` and
   `uartinne` take that key (IN PE, CR made LF) before the UART (`docs/programming/MONITOR.md` section 11, "The V1.4
   keyboard"). A V1.0-V1.3 card with JP1 5-6 open (latch bit 3 = 1), or no card: PD and PE are never read, and the console is the
   UART as before. A V1.3 with a jumper on JP1 5-6 reads bits 3..2 = 00 as a V1.4, so the ROM reads PD; the guard (IN

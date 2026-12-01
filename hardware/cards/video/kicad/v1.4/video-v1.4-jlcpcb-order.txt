@@ -1,8 +1,9 @@
 YACC1 video card V1.4 - PCB order parameters (JLCPCB)            *** NOT ORDERED ***
 Gerbers exported 2026-11-30 by gen_v14.py fab from video-v1.4.kicad_pcb (kicad-cli, the export options of the
 memory card v2.0's order): the placement of 2026-11-30 (commit 0ff850cd), routed by build.sh the same day (Freerouting
-1.9, component order 3 of four: 0 unrouted, 86 vias, 12.05 m of 0.25 mm track), J2's label placed again afterwards (no
-track moved). build.sh writes these files anew after every build whose checks pass.
+1.9, component order 3 of four: 0 unrouted, 86 vias, 12.05 m of 0.25 mm track), J2's label placed again afterwards, and the silk of
+J3 (`COMPOSITE`), X2 (`TTL 5151`), J4 (pin 1 `GND BLK`) and JP2 (`DOTS: ON=8` over `OFF=6`) changed (2026-11-30; no track moved), and JP1 removed (2026-11-30: its 13 track
+segments gone, IC2's five free inputs on VCC through the In2 plane, both planes filled again). build.sh writes these files anew after every build whose checks pass.
 
 The same stack-up and options as the memory card v2.0's order (JLCPCB 2000765A-Y52, 2026-10-09,
 ../../memory/kicad/v2.0/memory-v2.0-jlcpcb-order.txt) and the video card V4.0's:
@@ -26,7 +27,7 @@ Layer stack (top to bottom), the gerbers in the zip:
   L3  video-v1.4-In2_Cu.gbr   VCC plane (solid, thermal reliefs on the VCC pads)
   L4  video-v1.4-B_Cu.gbr     signals (bottom)
   plus F_Mask, B_Mask, F_Silkscreen, B_Silkscreen (empty), Edge_Cuts, the Excellon drill files and the drill maps:
-  video-v1.4-PTH.drl plated: 804 holes (86 vias of 0.4 mm, the component holes 0.71-3.30 mm: the DB9's two shell
+  video-v1.4-PTH.drl plated: 790 holes (86 vias of 0.4 mm, the component holes 0.71-3.30 mm: the DB9's two shell
   tags 3.30 mm) and the Mini-DIN jack's three plated slots (one 0.8 mm, two 1.2 mm wide);
   video-v1.4-NPTH.drl non-plated: the bus connector X1's two 2.79 mm mounting holes.
 

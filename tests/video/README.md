@@ -4,7 +4,7 @@
 card) and Y1/OS's `video` command on both emulators, whose card model (`software/videomodel.h`) prints the screen with `-V`;
 the screen is compared with a Python model of the driver. The bench scripts below drive the real card.
 
-`kbd.py` (2026-11-30, in `make check`, about half a minute): the video card V1.4's PS/2 keyboard (ports PD / PE, JP1
+`kbd.py` (2026-11-30, in `make check`, about half a minute): the video card V1.4's PS/2 keyboard (ports PD / PE, $D801
 latch bit 3 = 0; `hardware/cards/video/kicad/v1.4/README.md`) on both emulators' model (`Y1VID_CARD=v1.4`): keys typed
 or queued reach the monitor ahead of the UART, a program polling CONST and reading UARTINNE gets them, and with a V1.0
 or V1.3 card (latch FF, FB, FA, F7) or none the ROM never reads PD or PE (the model counts any such read; a latch of F3

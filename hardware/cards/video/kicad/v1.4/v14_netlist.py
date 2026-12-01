@@ -3,7 +3,7 @@
 """v14_netlist.py - the YACC1 video card V1.4: THE single source of its circuit (2026-11-30).
 
 The card: the V1.3 card (../v1.3: the 6845 and the IDT7134 in the $D000 block, the DOTS jumper, 80 x 24 or 64 x 24 on a
-TV-rate monitor, the JP1 latch at $D801) with the V4.0 card's PS/2 section for one keyboard, on the I/O ports PD / PE.
+TV-rate monitor, the latch at $D801) with the V4.0 card's PS/2 section for one keyboard, on the I/O ports PD / PE.
 The design note is README.md beside this file (section 6: what was decided). Plain Python data, no KiCad import;
 gen_v14.py reads it for the schematic and the board.
 
@@ -13,8 +13,11 @@ pin numbers. The two-pin parts whose pins are names there are numbered here as t
 = 1, - = 2; the LED K = 1, A = 2. V1.3's reference designators are kept but two: the RCA jack U$3 is J3 and the
 power LED PWR0 is LED1 (2026-11-30; read_v13() maps them); the new parts have numbers V1.3 does not use.
 Changed in the V1.3 part (CHANGES, and v13_compare() proves that nothing else differs):
-  * the JP1 latch's bit 3 says "a keyboard on PD / PE": IC2 4D (pin 8, net N$12, JP1 pin 6 on V1.3) to GND; JP1 pin 6
-    left open. V1.3 tied bit 2 low the same way (its card ID); bit 0 reads the DOTS jumper;
+  * the $D801 latch's bit 3 says "a keyboard on PD / PE": IC2 4D (pin 8, net N$12, JP1 pin 6 on V1.3) to GND. V1.3
+    tied bit 2 low the same way (its card ID); bit 0 reads the DOTS jumper;
+  * JP1 removed (2026-11-30): the latch's free inputs, bit 1 (IC2 pin 4) and bits 4-7 (pins 13, 14, 17, 18), went to
+    the 2x7 header for nothing to read; they are tied to VCC (a 74LS input straight to VCC, as the latch's LE, pin 11,
+    already is), so they read 1 as they did with JP1 bare. JP1 is V13_REMOVED: v13_compare() allows its pins to be gone;
   * the DB9's two shell tags X2 G1 / G2 on GND (V1.3's Eagle symbol had no pins for them; as on the V2.0 design);
   * a bypass capacitor for IC2 (C30): V1.3 has fourteen 100 nF for its fifteen ICs;
   * the latch IC2 drives the bus only in a read (2026-11-30; the V1 card's review, finding 6.4): its -OC (pin 1) is
@@ -65,7 +68,7 @@ PARTS = {
     "X1":   ("DIN41612 96", BUSLIB + ":FABC96R", BUSLIB + ":FABC96R", "bus connector (blank V3.2 card)"),
     # --- the V1.3 card (its references, its circuit)
     "IC1":  ("74ALS08", "74xx:74LS08", DIP[14], "E = the strobes' XOR AND VCC; BOARDSEL AND ADDR11; the latch's and the 6845's selects"),
-    "IC2":  ("74LS373", "74xx:74LS373", DIP[20], "the latch at $D801: bit 0 DOTS, 2 = 0 (V1.3), 3 = 0 (the keyboard); JP1 the rest"),
+    "IC2":  ("74LS373", "74xx:74LS373", DIP[20], "the latch at $D801: bit 0 DOTS, 2 = 0 (V1.3), 3 = 0 (the keyboard); 1 and 4-7 = 1 (VCC)"),
     "IC15": ("IDT7134", LOCAL + ":IDT7134", DIPW[48], "text RAM, dual port: CPU $D000-$D7FF / the 6845"),
     "IC17": ("HD68B45SP", "GPU:MC6845", DIPW[40], "CRTC at $D800 / $D802 (RS = ADDR1)"),
     "IC18": ("74S85", "74xx:74LS85", DIP[16], "board select: ADDR15..12 = SV3 (the $D000 block)"),
@@ -94,11 +97,9 @@ PARTS = {
     "SV3":  ("BLOCK", "Connector_Generic:Conn_02x04_Odd_Even", "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
              "fitted = 0: 5-6 only = the $D000 block"),
     "SV4":  ("DOTCLK", "Connector_Generic:Conn_01x03", FP_H % 3, "1-2: the crystal, 2-3: half of it"),
-    "JP1":  ("LATCH", "Connector_Generic:Conn_02x07_Odd_Even", "Connector_PinHeader_2.54mm:PinHeader_2x07_P2.54mm_Vertical",
-             "the latch's free inputs: pin 2 bit 1, 8-14 bits 4-7; 3 VCC, 5 GND"),
     "JP2":  ("DOTS", "Connector_Generic:Conn_01x02", FP_H % 2, "fitted: 8 dots (64 x 24), open: 6 (80 x 24)"),
-    "X2":   ("DB9 F", LOCAL + ":DE9_SHIELD", LOCAL + ":F09HP", "TTL video: 7 video, 8 HSYNC, 9 VSYNC, 1 GND"),
-    "J3":  ("RCA", LOCAL + ":RCA", LOCAL + ":RCA", "composite: video and sync"),
+    "X2":   ("TTL 5151", LOCAL + ":DE9_SHIELD", LOCAL + ":F09HP", "TTL video: 7 video, 8 HSYNC, 9 VSYNC, 1 GND"),
+    "J3":  ("COMPOSITE", LOCAL + ":RCA", LOCAL + ":RCA", "composite: video and sync"),
     "C16":  ("47u 16V", "Device:C_Polarized", "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", "bulk"),
     # --- the port decode (as the V4.0's, PD and PE only)
     "IC29": ("74LS138", "74xx:74LS138", DIP[16], "port decode: Y5 = PD, Y6 = PE (IO-ADDR3 = 1)"),
@@ -142,13 +143,14 @@ for _cap, _ic in DECOUPLE.items():
 NIC = 24
 V13_PARTS = {"X1", "IC1", "IC2", "IC15", "IC17", "IC18", "IC19", "IC20", "IC21", "IC22", "IC23", "IC24", "IC25", "IC26",
              "IC27", "IC28", "Q2", "R2", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "LED1", "RN2", "SV3",
-             "SV4", "JP1", "JP2", "X2", "J3", "C16", "C3"} | {"C%d" % n for n in range(17, 30)}
+             "SV4", "JP2", "X2", "J3", "C16", "C3"} | {"C%d" % n for n in range(17, 30)}
+V13_REMOVED = {"JP1"}            # V1.3's parts not on V1.4 (2026-11-30: JP1, the latch's free inputs; IC2's pins on VCC)
 
 # every pin a part has, for check(): DIP pins by number, the others by name
 PINS = {"X1": ["%s%d" % (r, n) for r in "ABC" for n in range(1, 33)],
         "X2": [str(n) for n in range(1, 10)] + ["G1", "G2"], "J3": ["C1", "S1", "S2", "S3"],
         "J2": ["1", "2", "3", "4", "5", "6", "S"], "RN2": [str(n) for n in range(1, 6)],
-        "SV3": [str(n) for n in range(1, 9)], "JP1": [str(n) for n in range(1, 15)]}
+        "SV3": [str(n) for n in range(1, 9)]}
 for _ref, (_val, _sym, _fp, _note) in PARTS.items():
     if _ref in PINS: continue
     if _ref.startswith("IC"): PINS[_ref] = [str(n) for n in range(1, int(_fp.split("DIP-")[1].split("_")[0]) + 1)]
@@ -296,13 +298,17 @@ V13_NETS = [
 ]
 # V1.3's pins left open (its "unconnected-" nets); its bus pins of one pin each are open too (_X1_USED, below)
 V13_OPEN = {"IC15": [22], "IC17": [16, 17, 34, 35], "IC18": [5, 7], "IC21": [8, 9, 11], "IC22": [3, 6, 11, 14],
-            "IC26": [11], "IC27": [12], "IC28": [11, 13, 14], "JP1": [1, 4, 7, 9, 11, 13], "X2": [2, 3, 4, 5, 6]}
+            "IC26": [11], "IC27": [12], "IC28": [11, 13, 14], "X2": [2, 3, 4, 5, 6]}
 
 # ---- the changes to the V1.3 part (the only differences v13_compare() allows) -----------------------------------------
 # (ref, pin): (V1.3's net, V1.4's net; None = open)
 CHANGES = {
     ("IC2", "8"): ("N$12", "GND"),            # the latch's bit 3 = 0: a keyboard on PD / PE
-    ("JP1", "6"): ("N$12", None),             # its jumper pin, now open (as JP1 pins 1, 4 and 13 since V1.3)
+    ("IC2", "4"): ("N$14", "VCC"),            # 2026-11-30, JP1 removed: the latch's free inputs, bit 1 and bits 4-7,
+    ("IC2", "13"): ("N$10", "VCC"),           # read 1 as they did with JP1 bare
+    ("IC2", "14"): ("N$9", "VCC"),
+    ("IC2", "17"): ("N$8", "VCC"),
+    ("IC2", "18"): ("N$7", "VCC"),
     ("X2", "G1"): (None, "GND"),              # the DB9's shell tags (no pins on V1.3's Eagle symbol)
     ("X2", "G2"): (None, "GND"),
     ("IC2", "1"): ("N$16", "LATCHOE#"),       # the latch's -OC: N$16 OR -MEM-RD (IC30/D), on in a read only
@@ -311,8 +317,8 @@ CHANGES = {
 V13_UNDRAWN = {("IC21", "4"), ("IC21", "13")}
 
 for _net, *_pins in V13_NETS:
-    _pins = [p for p in _pins if tuple(p.rsplit(".", 1)) not in CHANGES]
-    if len(_pins) > 1 or _net not in ("N$12",):
+    _pins = [p for p in _pins if tuple(p.rsplit(".", 1)) not in CHANGES and p.rsplit(".", 1)[0] not in V13_REMOVED]
+    if _pins and (len(_pins) > 1 or _net not in ("N$12",)):
         c(_net, *_pins)
 for (_ref, _pin), (_old, _new) in CHANGES.items():
     if _new: c(_new, "%s.%s" % (_ref, _pin))
@@ -379,7 +385,6 @@ c("GND", "IC37.1", "IC37.3", "IC37.5")                                     # thr
 
 # ---- pins left open ----------------------------------------------------------------------------------------------------
 NO_CONNECT = {r: list(ps) for r, ps in V13_OPEN.items()}
-NO_CONNECT["JP1"] = NO_CONNECT["JP1"] + [6]
 NO_CONNECT["IC21"] = NO_CONNECT["IC21"] + [4, 13]
 NO_CONNECT.update({"IC29": [15, 14, 13, 12, 11, 7], "IC31": [21], "IC35": [6, 8], "IC36": [3],
                    "IC37": [2, 4, 6], "J4": [3], "J2": [2, 6]})
@@ -470,7 +475,6 @@ BUY = {
     "JP2": "1x2 pin header and one 2.54 mm shunt: fitted = 8 dots (64 x 24), open = 6 dots (80 x 24)",
     "SV3": "2x4 pin header and one 2.54 mm shunt (on 5-6: the $D000 block)",
     "SV4": "1x3 pin header and one 2.54 mm shunt (1-2: the 12 MHz crystal)",
-    "JP1": "2x7 pin header (the latch's free inputs; no shunt needed)",
     "Y1": "16 MHz, HC-49/U, parallel resonant, 18-20 pF load (for C41 / C42 22 pF, as on an Arduino Uno)",
     "Q2": "12 MHz, HC-49/U",
     "RN2": "10k x4 BUSSED, pin 1 common, 5-pin SIP; not an isolated network",
@@ -548,8 +552,8 @@ def v13_compare():
     here = {(r, p): n for n, pins in NETS.items() for r, p in pins}
     nc = {(r, p) for r, ps in NO_CONNECT.items() for p in ps}
     v13refs = {r for r, p in list(on) + list(open_)}
-    if v13refs != V13_PARTS - {"C30"}:
-        faults.append("V1.3's parts %s, here %s" % (sorted(v13refs - V13_PARTS), sorted(V13_PARTS - v13refs)))
+    if v13refs != (V13_PARTS | V13_REMOVED) - {"C30"}:
+        faults.append("V1.3's parts %s, here %s" % (sorted(v13refs - V13_PARTS - V13_REMOVED), sorted(V13_PARTS - v13refs)))
     multi = {}
     for k, n in on.items():
         multi.setdefault(n, set()).add(k)
@@ -585,7 +589,7 @@ def v13_compare():
         if v13 and new and net not in shared_ok:
             faults.append("net %s: new parts %s on a V1.3 net" % (net, sorted(new)))
         if net in multi and len(multi[net]) > 1:
-            gone = multi[net] - v13 - set(CHANGES)
+            gone = {k for k in multi[net] - v13 - set(CHANGES) if k[0] not in V13_REMOVED}
             if gone: faults.append("net %s: V1.3's pins %s missing" % (net, sorted(gone)))
     return faults, n
 

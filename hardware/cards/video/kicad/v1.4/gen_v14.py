@@ -14,7 +14,8 @@ THE BOARD IS PLACED, NOT ROUTED (2026-11-30). The 24 ICs stand in eight columns,
 capacitor beside every chip's VCC pin; left to right: the text RAM and the block select by the bus connector; the code
 latch, the bus gates and the $D801 latch; the 6845; the character generator, the shifter and the dot counter; the
 oscillator and its divider; the port decode and the PS/2 gates; the PS/2 latches; the 7416 and the ATmega. The front
-edge (the right-hand edge, X1 on the left) has the DB9 and the RCA socket at the top, the keyboard jack below them,
+edge (the right-hand edge, X1 on the left) has the DB9 (X2, TTL 5151 on the silk) and the RCA socket (J3, COMPOSITE)
+at the top, the keyboard jack below them,
 the power LED at the bottom corner. build.sh PLACE=1 stops there; build.sh without it routes with Freerouting.
 
 The schematic is a root sheet and one sheet per functional block (SHEETS), each drawn by tools/kicad/sch_wire.py: ELK
@@ -311,13 +312,14 @@ def _units(S, items):
 SHEETS = [
     ("bus", "Bus", "BUS INTERFACE: THE BLOCK SELECT, THE WINDOW'S DECODE, THE $D801 LATCH",
      _whole("IC18", "SV3", "RN2", "IC1") + _g("IC19", 3, 6) + _g("IC20", 10, 12) + _g("IC26", 8) +
-     _g("IC27", 8, 10, 12) + _whole("IC2", "JP1", "R13", "R14"),
+     _g("IC27", 8, 10, 12) + _whole("IC2", "R13", "R14"),
      (_u("X1", 1, 2, 3), "left"),
      "X1: the YACC1 V3.2 bus (DIN 41612). IC18 compares ADDR15-12 with SV3 (5-6 fitted: the $D000 block). The block's\n"
      "lower half is the text RAM (-CER, IC19/B), its upper half the 6845 at even addresses (-CS, IC19/A; RS = ADDR1)\n"
      "and the latch IC2 at odd ones (IC27/E, R13: N$16; the latch's -OC = N$16 OR -MEM-RD, IC30/D on sheet PS2: it\n"
      "drives DATA in a read only). E = -MEM-RD XOR -MEM-WR (IC26/C). The latch's inputs:\n"
-     "bit 0 DOTS, bit 2 = 0 (a V1.3 or later), bit 3 = 0 (a keyboard on PD / PE), the rest on JP1. The V1.3 circuit."),
+     "bit 0 DOTS, bit 2 = 0 (a V1.3 or later), bit 3 = 0 (a keyboard on PD / PE), the rest = 1 (VCC; V1.3's JP1 is gone).\n"
+     "The V1.3 circuit."),
     ("crtc", "CRTC and RAM", "THE 6845 AND THE TEXT RAM",
      _whole("IC17", "IC15"), None,
      "IC15, the IDT7134: the CPU's port on the right (ADDR10-0, DATA, -CER), the 6845's on the left (MA11-0 as\n"
@@ -686,7 +688,7 @@ def stack(x, y, *refs):
 
 TOP = 15.0
 COLUMNS = [("W0", TOP, ("~IC15", "IC18")),                      # the text RAM, the block select (over SV3)
-           ("N1", TOP, ("IC23", "IC1", "IC19", "IC2")),         # the code latch, the bus gates, the $D801 latch (over JP1)
+           ("N1", TOP, ("IC23", "IC1", "IC19", "IC2")),         # the code latch, the bus gates, the $D801 latch
            ("W2", TOP, ("IC17", "IC26", "IC22")),               # the 6845, the XORs, the cursor and DE delays
            ("W3", TOP, ("IC25", "IC24", "IC28")),               # the character generator, the shifter, the dot counter
            ("N4", 62.0, ("IC20", "IC21")),                      # the oscillator (its crystal above it), the divider
@@ -731,15 +733,16 @@ _fa, _fb = X1F - 22.0, X1F - 18.5                         # two lines of standin
 PLACE.update({
     # the bus side: the block jumper under the block select, its pull-ups under it, the bulk capacitor
     "SV3": (35.0, 104.5, 0), "RN2": (33.5, 120.6, 0), "C16": (47.0, 106.5, 0),
-    # the $D801 latch's jumper block under the latch, along the bottom edge (pins 1-13 the lower row); the pull-ups of
-    # the latch's -OE (R13) and of IC27 pin 8 (R14) in the gaps beside IC2 and IC1
-    "JP1": (COLX["N1"] - 2.4, 120.2, 90), "R13": (GAPX("N1") + 3.8, 83.0, 270), "R14": (GAPX("N1") + 3.8, 38.0, 270),
+    # the pull-ups of the latch's -OE (R13) and of IC27 pin 8 (R14) in the gaps beside IC2 and IC1 (the latch's jumper
+    # block JP1 stood under the latch at the bottom edge until 2026-11-30, when it was removed)
+    "R13": (GAPX("N1") + 3.8, 83.0, 270), "R14": (GAPX("N1") + 3.8, 38.0, 270),
     # the counters' enable pull-up beside the counter; the DOTS jumper and its pull-up under the counter, at the edge
     "R10": (GAPX("W3") + 3.8, 75.0, 270), "JP2": (COLX["W3"] + 1.5, 120.2, 90), "R15": (COLX["W3"] + 9.0, 112.0, 0),
     # the oscillator: the crystal and its two resistors above IC20; the dot clock jumper under IC21, at the edge
     "Q2": (_n4 + 1.4, 52.0, 0), "R8": (_n4, 40.0, 0), "R9": (_n4, 44.5, 0),
     "SV4": (_n4 + 1.2, 120.2, 90),
-    # the front edge's top: the DB9 and the RCA as on V1.3 (the same distance from the edge), R11 and R12 left of them
+    # the front edge's top: the DB9 (X2 TTL 5151) and the RCA (J3 COMPOSITE) as on V1.3 (the same distance from the
+    # edge), R11 and R12 left of them
     "X2": (X1F - 12.705, 28.745, -90), "J3": (X1F - 8.895, 49.065, -90),
     "R11": (X1F - 20.0, 31.0, 90), "R12": (X1F - 20.0, 42.0, 90),
     # the keyboard jack below them (the MD-60SM's mating face on the edge), its pull-ups and the fuse left of it
@@ -872,11 +875,12 @@ UP = 270
 # its place here, whenever that part's labels are (silk_texts(b, only): the other legends stay where they stand)
 SILK = [("YACC1 Video Card V1.4  cottageworker.com", NAME_X, NAME_Y, NAME_H),
         ("KEYBOARD (PURPLE)", X1R - 14.6, 72.0, 1.0, UP)]
-# J4's six pins run along the bottom edge: each pin's name above it (2.54 mm apart across the standing card), the
-# cable's black wire and the unused VCC in two lines beside the header
+# J4's six pins run along the bottom edge: each pin's name above it (2.54 mm apart across the standing card); pin 1's
+# says the cable's black wire goes there, "GND BLK" (2026-11-30: the two lines "PIN 1 GND: BLACK" and "PIN 3 VCC: NC"
+# beside the header removed), its centre moved up so that its end stays as far from the pin as the others'
 _j4x, _j4y = PLACE["J4"][:2]
-SILK += [(t, _j4x + 2.54 * k, _j4y - 4.2, 1.0, UP) for k, t in enumerate(("GND", "CTS", "VCC", "TXD", "RXD", "DTR"))]
-SILK += [("PIN 1 GND: BLACK", _j4x + 16.0, _j4y - 7.0, 1.0, UP), ("PIN 3 VCC: NC", _j4x + 17.6, _j4y - 7.0, 1.0, UP)]
+SILK += [(t, _j4x + 2.54 * k, _j4y - (6.2 if k == 0 else 4.2), 1.0, UP)
+         for k, t in enumerate(("GND BLK", "CTS", "VCC", "TXD", "RXD", "DTR"))]
 # the jumpers' positions (the board-layout rules: every position labelled with what it selects; the function itself
 # stands beside the reference, COMPANION). SV3's four rows, top to bottom A15, A14, A13, A12: each row's address line
 # by its number at its right, the key in a line beside them
@@ -886,9 +890,11 @@ SILK += [("A15-A12, ON=0", _sv3x + 6.6, _sv3y + 3.81, 1.0, UP)]
 # SV4: 1-2 the crystal, 2-3 half of it (its pins along the bottom edge, pin 1 at the left)
 _sv4x, _sv4y = PLACE["SV4"][:2]
 SILK += [("1-2: 12MHz", _sv4x - 3.6, _sv4y - 5.5, 1.0, UP), ("2-3: 6MHz", _sv4x - 2.0, _sv4y - 5.5, 1.0, UP)]
-# JP1: which latch bit each pin of the upper row gives (pins 2-14; the lower row: 3 VCC, 5 GND, the rest open)
-_jp1x, _jp1y = PLACE["JP1"][:2]
-SILK += [("2=BIT 1, 8-14=BITS 4-7", _jp1x - 3.6, _jp1y - 12.0, 1.0, UP), ("3=VCC, 5=GND", _jp1x - 2.0, _jp1y - 12.0, 1.0, UP)]
+# JP2: "DOTS: ON=8" (its companion) over "OFF=6", as they read with the card standing (2026-11-30): the reference and
+# the companion stand where the placer had them (LABEL_AT, "stack"), OFF=6 a line below the companion (1.5 mm), its
+# start under ON=8's (ON=8 starts 0.23 mm after the companion's centre at 1 mm; OFF=6 is 5.2 mm long)
+_jp2x, _jp2y = PLACE["JP2"][:2]
+SILK += [("OFF=6", _jp2x - 3.0, _jp2y - 9.0 + 0.23 + 5.2 / 2, 1.0, UP, "JP2")]
 # JP3: fitted, the card may pull -INT (polled: left off)
 _jp3x, _jp3y = PLACE["JP3"][:2]
 SILK += [("ON: -INT", _jp3x + 1.27, _jp3y - 5.0, 1.0, UP)]
@@ -898,17 +904,21 @@ TYPE_SHORT = {}
 VALUE_SHORT = {"C16": "47u", "F1": "0.5A"}
 COMPANION = dict({r: TYPE_SHORT.get(r, v[0]) for r, v in N.PARTS.items() if r.startswith("IC")},
                  **{r: VALUE_SHORT.get(r, v[0]) for r, v in N.PARTS.items() if re.match(r"(RN?|C|Q|Y|F)\d", r)},
-                 LED1="PWR", JP1="LATCH $D801", JP2="DOTS: ON=8", JP3="INT-EN", SV3="BLOCK", SV4="DOTCLK",
-                 X1="DIN41612 96", X2="DB9 F", J3="RCA", J4="FTDI")
+                 LED1="PWR", JP2="DOTS: ON=8", JP3="INT-EN", SV3="BLOCK", SV4="DOTCLK",
+                 X1="DIN41612 96", X2="TTL 5151", J3="COMPOSITE", J4="FTDI")
 # the parts whose companion is the footprint's own value field, shown on the silk: their library footprints have no
 # courtyard, so a free text cannot be told to belong to them (pcb-check's LABELS), but their own field can
 VALUE_FIELD = {"X1", "X2", "J3"}
+# the BOM names these parts, where their value is the label on the silk (2026-11-30: X2 reads TTL 5151, the part is a DB9 F)
+BOM_VALUE = {"X2": "DB9 F"}
 # the labels given their place: {reference: (x, y, "line" | "stack")} - where the reference's text stands (its centre)
 # and how its companion stands to it. silk_place() puts these before it places the rest
 LABEL_AT = {
     # the keyboard jack's reference above its legend, clear of the jack: beside the jack's top (the placer's place) the
     # jack's body covered it in the render with the parts fitted (2026-11-30)
     "J2": (X1R - 14.6, 62.8, "line"),
+    # JP2's reference where the placer put it, so that OFF=6 (a legend) stands under its companion's ON=8
+    "JP2": (_jp2x, _jp2y - 9.0, "stack"),
 }
 UNCONNECTED = {}                                         # filled from the schematic's netlist by board()
 
@@ -1466,6 +1476,34 @@ def rings_cmd(pcb, out=None):
     return True
 
 
+def jp1_cmd(pcb, out=None):
+    """gen_v14.py jp1 <pcb> [out] (2026-11-30): JP1 taken off a routed board. JP1 (2x7) carried the $D801 latch's free
+    inputs, bit 1 and bits 4-7, which nothing reads; v14_netlist.py ties them to VCC (IC2 pins 4, 13, 14, 17, 18).
+    The footprint goes, and with it the tracks and vias of the five nets that joined those pins to it (N$7-N$10,
+    N$14: each ran from IC2 to JP1 and nowhere else); the five pads go on VCC, which they reach through the In2 plane
+    as every VCC pin does (planes() fills it again). No other part, track or via is touched"""
+    import pcbnew
+    b = pcbnew.LoadBoard(pcb)
+    gone = {"N$7", "N$8", "N$9", "N$10", "N$14"}
+    fp = b.FindFootprintByReference("JP1")
+    if fp is not None:
+        b.Remove(fp)
+    tracks = [t for t in b.GetTracks() if t.GetNetname().lstrip("/") in gone]   # (the board names them /N$7 ...)
+    for t in tracks:
+        b.Remove(t)
+    vcc = b.FindNet("VCC")
+    ic2 = b.FindFootprintByReference("IC2")
+    for p in ic2.Pads():
+        if p.GetNumber() in ("4", "13", "14", "17", "18"):
+            p.SetNet(vcc)
+    pcbnew.SaveBoard(out or pcb, b)
+    left = sorted({p.GetNetname() for f in b.GetFootprints() for p in f.Pads() if p.GetNetname().lstrip("/") in gone})
+    print("jp1: JP1 %s; %d tracks and vias of %s removed; IC2 pins 4, 13, 14, 17, 18 on VCC%s"
+          % ("removed" if fp is not None else "already gone", len(tracks), " ".join(sorted(gone)),
+             ("; still on a pad: " + " ".join(left)) if left else ""))
+    return not left
+
+
 def silk_cmd(pcb, *rest):
     """gen_v14.py silk <pcb> [out] [REF...]: the silkscreen texts written afresh (silk_texts()) and placed
     (silk_place()) on a finished board - texts only: no footprint, pad, track, via or zone is touched (board() does
@@ -1633,7 +1671,8 @@ def placement_check(pcb):
 # the key connections, checked pin by pin in the schematic netlist and on the board's pads: the PS/2 section's and the
 # decode's (v14_netlist.KEY, written from the design note) and the V1.3 card's that V1.4 relies on or changes
 KEY = N.KEY + [
-    ("IC2", "1", "LATCHOE#"), ("IC30", "12", "N$16"), ("IC27", "10", "N$16"), ("R13", "1", "N$16"), ("JP1", "3", "VCC"), ("JP1", "5", "GND"),
+    ("IC2", "1", "LATCHOE#"), ("IC30", "12", "N$16"), ("IC27", "10", "N$16"), ("R13", "1", "N$16"),
+    ("IC2", "4", "VCC"), ("IC2", "13", "VCC"), ("IC2", "14", "VCC"), ("IC2", "17", "VCC"), ("IC2", "18", "VCC"),
     ("IC18", "6", "BOARDSEL"), ("IC17", "24", "ADDR1"), ("IC17", "21", "CRTCCLOCK"), ("IC28", "12", "CRTCCLOCK"),
     ("IC28", "4", "DOTS"), ("IC25", "19", "DOTS"), ("JP2", "1", "DOTS"), ("JP2", "2", "GND"), ("R15", "2", "DOTS"),
     ("IC28", "9", "CHARCLOCK"), ("IC19", "8", "CHARCLOCK"), ("IC28", "15", "RCO"), ("SV4", "2", "DOTCLOCK"),
@@ -1677,6 +1716,7 @@ def bom():
     order = lambda r: (re.match(r"[A-Z$]+", r).group(0), int(re.search(r"\d+", r).group(0)))
     for ref in sorted(N.PARTS, key=order):
         value, symid, fpid, note = N.PARTS[ref]
+        value = BOM_VALUE.get(ref, value)
         if ref in N.DECOUPLE:
             note = "decoupling, 0.1 inch leads"
         key = (value, fpid.split(":")[1], N.BUY.get(ref, ""))
@@ -1742,6 +1782,8 @@ if __name__ == "__main__":
         ok = silk_cmd(*a)
     elif cmd == "rings":
         ok = rings_cmd(*a)
+    elif cmd == "jp1":
+        ok = jp1_cmd(*a)
     elif cmd == "planes":
         ok = planes(*a)
     elif cmd == "verify":

@@ -1,8 +1,8 @@
 # video-v1.4 — design note: V1.3 with a PS/2 keyboard (2026-11-30)
 
-**Design under way (decided 2026-11-30, section 6): on the next order; routed 2026-11-30, pcb-check without failures, not ordered (section 7).** V1.4 is the V1.3 card (`../v1.3/`: the DOTS jumper,
-80 x 24 or 64 x 24 on a TV-rate monitor, 4 layers, the 2K window at $D000, the 6845 at $D800 / $D802 and the JP1
-latch at $D801) with a **PS/2 keyboard**, so that the machine has a console of its own: the screen it already has,
+**Design under way (decided 2026-11-30, section 6): on the next order; routed 2026-11-30, pcb-check without failures (again after the silk changes and JP1's removal, 5e829a66), not ordered (section 7).** V1.4 is the V1.3 card (`../v1.3/`: the DOTS jumper,
+80 x 24 or 64 x 24 on a TV-rate monitor, 4 layers, the 2K window at $D000, the 6845 at $D800 / $D802 and the
+read-back latch at $D801, JP1 on V1.3) with a **PS/2 keyboard**, so that the machine has a console of its own: the screen it already has,
 and a keyboard in place of the serial terminal. The choices are settled (section 6).
 
 ## 1. The circuit: the V4.0's PS/2 section
@@ -24,7 +24,7 @@ firmware, so that one design and one sketch serve both cards and any fault found
 | 7416 | IC46 | open collector: the ATmega's reset from the bus -RESET, and -INT |
 | Mini-DIN-6 (Same Sky MD-60SM), 0.5 A PTC | J2, F1 | the keyboard and its +5 V |
 | 6-pin header | J4 | FTDI: the bootloader and a debug console at 38400 |
-| 2-pin header | JP1 there (JP3 on V1.4: JP1 and JP2 are the V1.3's) | INT-EN: fitted, the card may drive -INT |
+| 2-pin header | JP1 there (JP3 on V1.4: JP2 is the V1.3's, and V1.3's JP1 was the latch's header, removed on V1.4) | INT-EN: fitted, the card may drive -INT |
 | 10k x 4, 4.7k x 5, 100 nF | R11-R19, C52 | reset, LDDATA / RDCMD pull-ups, INTREQ pull-down, the PS/2 lines' pull-ups, DTR auto-reset |
 
 **Keyboard only, or the mouse jack too.** The firmware serves two ports. With the mouse jack left off, its two lines
@@ -61,14 +61,14 @@ The decode is the V4.0's, cut down to the two ports: a **74LS138** with IO-ADDR0
 '244's enable), -WR_PD (the command latch's clock and BUSY's set) and -RD_PE (the data latch's enable and FULL's
 clear). The fourth OR gate gates the $D801 latch (below). The P8 / P9 outputs (the memory card's CompactFlash) and the rest are left open.
 
-**Why not the window.** Every odd address of the upper half ($D801, $D803, ... $DFFF) is the JP1 latch and every
+**Why not the window.** Every odd address of the upper half ($D801, $D803, ... $DFFF) is the $D801 latch and every
 even one the 6845 (RS on ADDR1): there is no free address there without narrowing both decodes with more address
 bits, which changes the V1.3's select logic (IC1, IC19, IC27) and the ROM's probe, and puts the keyboard where no
 other card has it. On the ports, the keyboard is where the V4.0 has it, the same `INP PD` / `INP PE` code reads it,
 and nothing of the V1.3's window changes.
 
 **The card says it has a keyboard.** A V1.0-V1.3 card has nothing on PD / PE, and a port that no card drives reads
-the bus as it floats, so the ROM must not read PD unless the card is a V1.4. The JP1 latch has room: V1.3 ties
+the bus as it floats, so the ROM must not read PD unless the card is a V1.4. The $D801 latch has room: V1.3 ties
 **bit 2** to GND (a V1.3 or later) and reads DOTS on **bit 0**; V1.4 ties **bit 3** (latch 4D, IC2 pin 8, JP1 pin 6
 on V1.3) to GND as well: **bit 3 = 0, a keyboard on PD / PE**. The built V1.0 card reads bit 3 = 1 (JP1 pin 6 open,
 the input floats high), as an unbuilt V1.3 would.
@@ -110,15 +110,15 @@ mm (the height stays 114 mm, the card cage's; the V4.0 is 250 mm long), the V1.3
 PS/2 section in the new length, routed again from scratch on the same four layers (In1 GND, In2 VCC). The final
 length comes from the placement.
 
-**The front edge** (the right-hand edge, the bus connector X1 on the left) has the DB9 and the RCA socket at the
-top; the keyboard jack (and the mouse's) go below them, right-angle, the opening facing off the board; the power LED
+**The front edge** (the right-hand edge, the bus connector X1 on the left) has the DB9 (X2, `TTL 5151` on the silk) and the
+RCA socket (J3, `COMPOSITE`) at the top; the keyboard jack (and the mouse's) go below them, right-angle, the opening facing off the board; the power LED
 stays at the bottom corner. The FTDI header goes at the bottom edge beside the ATmega, the INT-EN jumper beside it.
 
 **The layout rules apply in full**: V1.4 is a new board. The V1.3's silkscreen is the Eagle conversion's, drawn to be
 read lying flat and with labels under the parts (its DRC lists 199 silk-over-copper items). V1.4's silk is written
 afresh: every text at KiCad angle 270 (upright with the card standing in the backplane), every reference and value
 beside its part, never under it, IC types (`IC30 74LS138`), resistor and capacitor values, the crystals' frequencies,
-the jumpers' and LEDs' functions (DOTS, INT-EN, PWR), the jacks' (KEYBOARD), and `YACC1 Video Card V1.4` with
+the jumpers' and LEDs' functions (DOTS, INT-EN, PWR), the jacks' (KEYBOARD, COMPOSITE), and `YACC1 Video Card V1.4` with
 `cottageworker.com` along an edge. Bypass capacitors on 0.1-inch (2.54 mm) lead spacing.
 
 **How it is built.** V1.3's board comes from the converted Eagle schematic with `gen_v13.py`'s changes on top; the
@@ -175,7 +175,7 @@ The circuit, the schematic and the routed board are drawn the V4.0's way:
 | `BOM.md` | the bill of materials, from `v14_netlist.py` |
 | `../../../../../firmware/video/chargen-v13.bin` | the character EPROM's image (IC25, a 2732): the v1.3's, unchanged, both fonts with DOTS on A10 (`firmware/video/README.md`); written by `tools/vidsim.py chargen --card v1.3`, not burned |
 
-**The circuit.** 86 parts, **24 ICs**: the V1.3's fifteen with their references, and nine new ones - IC29
+**The circuit.** 85 parts (86 until JP1 was removed, 2026-11-30), **24 ICs**: the V1.3's fifteen with their references, and nine new ones - IC29
 74LS138 and IC30 74LS32 (the decode of PD and PE), IC31 ATmega328P, IC32 74LS374 (data, IN PE), IC33 74HCT374
 (command, OUT PD), IC34 74LS244 (status, IN PD), IC35 74HCT74 (FULL, BUSY), IC36 74HCT08, IC37 7416. The keyboard
 jack J2 (MD-60SM) with F1, the FTDI header J4, the INT-EN jumper JP3, Y1 16 MHz, R16-R24, C41-C43; one 100 nF per
@@ -184,12 +184,13 @@ other parts are now KiCad's own symbols and footprints (DIP sockets, axial resis
 headers); the DB9 (F09HP) and the RCA keep the V1.x card's footprints, X1 is the blank V3.2 card's. Two V1.3 parts
 are renamed: the RCA jack U$3 is **J3**, the power LED PWR0 is **LED1** (the pin-for-pin check maps the names).
 
-The changes to the V1.3 circuit, and the only differences the pin-for-pin check allows (491 pins of 49 parts):
+The changes to the V1.3 circuit, and the only differences the pin-for-pin check allows (477 pins of 48 parts; JP1, the V1.3's 49th, is removed):
 
 | Pin | V1.3 | V1.4 |
 |---|---|---|
 | IC2 pin 8 (latch 4D, bit 3) | N$12 = JP1 pin 6 | GND: bit 3 = 0, a keyboard on PD / PE |
-| JP1 pin 6 | N$12 | open |
+| IC2 pins 4, 13, 14, 17, 18 (latch 1D, 5D-8D: bits 1, 4-7) | N$14, N$10, N$9, N$8, N$7 = JP1 pins 2, 8, 10, 12, 14 | VCC: they read 1, as with JP1 bare (2026-11-30) |
+| JP1 (2x7: the latch's free inputs, VCC on 3, GND on 5) | fitted | removed (2026-11-30) |
 | X2 G1, G2 (the DB9's shell tags) | no pins on the Eagle symbol | GND (as on the V2.0 design) |
 | IC2 pin 1 (the latch's -OC) | N$16 (IC27/E, R13) | LATCHOE# = N$16 OR -MEM-RD (IC30/D): the latch drives DATA in a read only |
 
@@ -200,11 +201,11 @@ The new parts join the V1.3's nets only on VCC, GND, DATA0-7, -RESET, the bus pi
 **The board.** 220.0 x 114.0 mm (V1.3: 177.8 x 114.0), the blank V3.2 card's X1 in V1.3's place, 4 layers (In1.Cu
 GND, In2.Cu VCC, as V1.3). Eight columns of sockets, 18.5 mm apart (11 mm between two 300-mil sockets' pin rows), a
 capacitor beside every VCC pin; from the bus connector: the text RAM (turned: its CPU port towards X1) and the block
-select, SV3 and RN2 under them; the code latch, the bus gates and the $D801 latch, JP1 under it; the 6845, the XORs,
+select, SV3 and RN2 under them; the code latch, the bus gates and the $D801 latch (JP1 under it until 2026-11-30); the 6845, the XORs,
 the delays; the 2732, the shifter and the dot counter, JP2 (DOTS) under it; the crystal, the oscillator and the
 divider, SV4 under them; the port decode and the PS/2 gates, JP3 (INT-EN) under them; the PS/2 latches; the 7416 by
 the DB9, the ATmega (turned: its PS/2, crystal and serial pins towards the front), J4 (FTDI) under it. The front edge:
-the DB9 and the RCA at the top, where V1.3 has them, the keyboard jack below them with its opening on the edge, the
+the DB9 (X2 TTL 5151) and the RCA (J3 COMPOSITE) at the top, where V1.3 has them, the keyboard jack below them with its opening on the edge, the
 power LED at the bottom corner. Jumpers and headers stand at the bottom edge.
 
 Every silkscreen text is at angle 270 (upright with the card standing in the backplane) but the board's name and
@@ -213,10 +214,10 @@ Every silkscreen text is at angle 270 (upright with the card standing in the bac
 edge and clear of the sockets' end walls below it. The placement drawing is made from a copy of the board moved 12 mm
 on the sheet, so that the sheet's frame no longer lies over the board's top edge and this line; every reference
 has its type or value beside it, outside the part's socket or body; the jumpers' positions are labelled (SV3's
-address lines, SV4 1-2: 12MHz / 2-3: 6MHz, JP1's bits, DOTS: ON=8, JP3 ON: -INT), J4's pins by name, the LED PWR,
-the jack KEYBOARD (PURPLE).
+address lines, SV4 1-2: 12MHz / 2-3: 6MHz, JP2 `DOTS: ON=8` over `OFF=6`, JP3 ON: -INT), J4's pins by name (pin 1 `GND BLK`: the FTDI cable's black wire), the LED PWR,
+the jacks KEYBOARD (PURPLE) and COMPOSITE (the RCA jack J3, its value field on the silk).
 
-**Checks (PLACE=1):** `v14_netlist.py` (every pin accounted for, the V1.3 part as above, 135 key connections);
+**Checks (PLACE=1, before JP1's removal; since then 152 nets, 152 of 152 and 167 key connections, below):** `v14_netlist.py` (every pin accounted for, the V1.3 part as above, 135 key connections);
 the schematic's netlist = `v14_netlist.py` (157 nets); ERC no findings; the placement check (no courtyards overlap,
 every DIP socket's outline clear: closest 0.40 mm, the ATmega's and Y1); `gen_v14.py verify` 164 key connections on
 the schematic and the board's pads; the board's netlist = the schematic's (157 of 157). `tests/video/v14_netsim.py`
@@ -234,23 +235,57 @@ order, 4 minutes), the planes not routed (GND and VCC reach their pads through I
 | 2 | 2 | 114 | 11.86 m | none |
 | **3 (kept)** | **0** | **86** | **12.05 m** (F.Cu 5.12, B.Cu 6.93) | **none** |
 
-Each plane is one piece (X1's supply pins, SV3's and JP1's GND and VCC pins connected solid). After the route J2's
+Each plane is one piece (X1's supply pins, SV3's and JP1's GND and VCC pins connected solid; JP1 is gone since 2026-11-30). After the route J2's
 label was placed again, above its legend (`J2 KEYBOARD (PURPLE)`): beside the jack's top the jack's body covered it in
 the render with the parts fitted. No track moved.
+
+**The connectors' and J4's silk (2026-11-30).** The RCA jack reads `J3 COMPOSITE` (it read `J3 RCA`) and the DB9
+`X2 TTL 5151` (it read `X2 DB9 F`: the TTL monochrome output, wired as IBM's 5151 monitor wants it, pin 7 video, 8
+HSYNC, 9 VSYNC, 1 GND), as the System-5 VIDEO-G cards mark theirs. Both are the values in `v14_netlist.py`, shown on
+the silk through the footprints' own value fields (as X1's); the schematic and the board follow them, and the BOM
+keeps naming the parts (`BOM_VALUE`: X2 stays `DB9 F`, J3's line reads COMPOSITE beside its RCA footprint). J4, the
+FTDI header: the two lines `PIN 1 GND: BLACK` and `PIN 3 VCC: NC` beside it are gone, and pin 1's name reads
+`GND BLK`. JP2 reads `DOTS: ON=8` with `OFF=6` on the line below, under ON=8 (it read `DOTS: ON=8`: the jumper off gives 6 dots
+a character). `SILK=1 RELABEL="..." ./build.sh` placed those labels again, at 270; the other texts and every copper,
+mask, outline and drill file are as they were (only F_Silkscreen differs in the gerbers).
+
+**JP1 removed (2026-11-30).** JP1, the 2x7 header the V1 cards carry under the $D801 latch, brought the latch's free
+inputs out: bit 1 (IC2 pin 4) and bits 4-7 (pins 13, 14, 17, 18), with VCC on pin 3 and GND on pin 5. Nothing reads
+those bits: the ROM reads bit 0 (DOTS), bit 2 (`vmode`) and bit 3 (`kbst`). The header is gone and the five inputs are
+tied to VCC, so they read 1 as they did with JP1 bare; the latch reads $F3 with DOTS open, $F2 with it fitted, as the
+emulators' V1.4 model already has it (`software/videomodel.h`). They go straight to VCC, with no resistor: a 74LS
+input is a Schottky diode input, which may be tied to VCC (the series resistor of the old rule is for standard TTL's
+multi-emitter inputs), and the same latch's LE (pin 11) is tied straight to VCC on V1.3 and V1.4 already.
+
+On the routed board (`gen_v14.py jp1`, then `gen_v14.py planes` and `SILK=1 RELABEL="JP2" ./build.sh`): JP1's footprint
+(14 plated holes) and the 13 track segments of its five nets (IC2 to JP1, no vias) removed; the five pads on VCC,
+which they reach through the In2 plane as every VCC pin does; both planes filled again (each one piece; a refill
+redraws a plane's outline by hundredths of a millimetre all over, so In1 and In2 differ throughout in the gerbers).
+No other track or via moved, and no other part or label (JP1's reference, its `LATCH $D801` and the two lines
+`2=BIT 1, 8-14=BITS 4-7` / `3=VCC, 5=GND` went with it). build.sh: ALL CHECKS PASS - 85 parts, 152 nets, the board's
+netlist = the schematic's (152 of 152), DRC 0 unconnected, no copper finding, schematic parity 0, the cosmetic counts
+as before, ERC no findings, `gen_v14.py verify` PASS (167 key connections), 790 plated holes.
 
 **The routed board's checks:** DRC 0 unconnected, no copper finding, schematic parity 0; the rest is cosmetic, the
 library outlines of the connectors (silk_edge_clearance 8: X1, X2 and J3 over the edge; silk_over_copper 10: X1's
 and X2's mounting-hole circles, J3's outline over its pads; lib_footprint_mismatch 1: X1, the blank card's copy).
-ERC no findings; the board's netlist = the schematic's (157 of 157); placement and sockets clear; `gen_v14.py verify`
-PASS (164 key connections, no track on GND or VCC). The top render shows every reference and value readable with the
+ERC no findings; the board's netlist = the schematic's (152 of 152 since JP1's removal; 157 before); placement and sockets clear; `gen_v14.py verify`
+PASS (167 key connections; 164 before, no track on GND or VCC). The top render shows every reference and value readable with the
 parts fitted (the DB9 and X1 have no 3D model and show as their outlines).
 
-**pcb-check** (`pcb-check video-v1.4.kicad_pcb video-v1.4-gerbers.zip --layers 4 --tests`, 2026-11-30): **no
-failures, 4 warnings**; the system's tests (`make && make check`) PASS. The warnings:
+**pcb-check** (`pcb-check video-v1.4.kicad_pcb video-v1.4-gerbers.zip --layers 4 --tests`, 2026-11-30 22:03, at
+5e829a66: after the silk changes and JP1's removal above; report `pcb-check/orders/reports/yacc1-video-v1.4.txt`):
+**no failures, 1 warning**; the system's tests (`make && make check`, with `tests/video/v14_netsim.py` and
+`tests/video/kbd.py`) PASS; NETLIST 152 of 152; COPPER and INDEPENDENT (790 plated holes, 704 pads, 152 nets) no
+shorts or opens; DAMAGE 16 of 16 noticed. The run before it, at db053720, failed only in the tests: the native
+assembler's transcripts list `monitor.asm`'s size, which JP1's comment edits had changed (50470 to 50467 bytes);
+5e829a66 brought them up to date. The warning:
 - BODIES: J3 (the V1.x card's RCA footprint) has no body on the fab layer; its courtyard stands in.
-- COMMITTED (two): the files written by the build, not yet committed when it ran.
-- LAYOUT: X2 counted as away from the front edge: the DB9's pins stand 12.7 mm in from the edge, its shell over it,
-  as on V1.3 (the footprint is the V1.0 card's). **Accepted 2026-11-30 ("Accept the DB9"):** X2 stays where the V1
-  cards have it; pcb-check has no exemption for LAYOUT, so the warning stays and `pcb-check.ini` says why.
+- LAYOUT passes now, where the first run (at 7beb801e) warned that X2, the DB9, stands away from the front edge. X2
+  has not moved: pcb-check knows a D-sub by its name (`DB9`, `DE-9` in the value or the footprint's name), and X2's
+  value is now `TTL 5151` on Eagle's F09HP footprint, so the check no longer sees it as one. The acceptance stands
+  (2026-11-30, "Accept the DB9": X2 stays where the V1 cards have it; `pcb-check.ini`).
+The first run (7beb801e, before these changes): no failures, 4 warnings - BODIES (J3), COMMITTED (two: files not yet
+committed) and LAYOUT (X2, accepted).
 Notes: INTOC pulled up on another board (the bus -INT); sourcing: the 6845, the 2732 and the 74S85 (the IDT7134 in
 hand, `sourcing_ok`).

@@ -70,7 +70,7 @@ VIDSIZE:        EQU 2048     ; the RAM the CPU reaches (IC15 A11R grounded): VID
 VROWS:          EQU 24       ; screen geometry: VCOLSV x 24, one byte per character (2026-10-22: the columns are a
                              ;   variable, 80 or 64, set from the card's latch by vmode; cols*(VROWS-1) must be a
                              ;   multiple of 8 and at most 2,040: the scroll's loop - 80: 230 passes, 64: 184)
-VLATCH:         EQU 0d801h   ; the JP1 read-back latch (IC2), read only (a write fights it): bit 2 = 0 a V1.3 card,
+VLATCH:         EQU 0d801h   ; the $D801 read-back latch (IC2; JP1 on V1.0-V1.3), read only: bit 2 = 0 a V1.3 card,
                              ;   bit 0 its DOTS jumper (1 = 6 dots, 0 = 8 dots); the V1.0-V1.2 card reads bit 2 = 1;
                              ;   bit 3 = 0 (with bit 2 = 0) a V1.4 card: a PS/2 keyboard on ports PD / PE (kbst)
 VCRTCA:         EQU 0d800h   ; 6845 address register: A11 = 1, A1 = 0, A0 = 0 (the netlist reading of the card; the
@@ -908,7 +908,7 @@ vprset: STA VIDPRES
         LDA VIDPRES
         RET
 ;
-; vmode (2026-10-22): the card's geometry from the JP1 latch at VLATCH ($D801, read only when the probe found a card).
+; vmode (2026-10-22): the card's geometry from the $D801 latch, VLATCH (read only when the probe found a card).
 ; Bit 2 = 1: the V1.0-V1.2 card (11.0592 MHz, 6 dots, 80 x 24; on the card in the machine a jumper on JP1 3-4 holds
 ; the bit high). Bit 2 = 0: a V1.3 card at 12 MHz, its DOTS jumper on bit 0: 1 (open) = 6 dots, 80 x 24; 0 (fitted)
 ; = 8 dots, 64 x 24. Sets VCOLSV and VSCRLN; R6 = the CRTC's R0..R3 for vinit (the rest are common: vcrtab)
@@ -1284,7 +1284,7 @@ vcwrs:  LDTI 0dh
         BR vcok
 ;
 ; VB aaaa bb bb ..: bytes stored from aaaa on, to CR/LF; aaaa must be in VIDRAM's 4K block and the bytes stop at its
-; end (never the ROM). Mind the card: an odd address in the CRTC half is the JP1 latch, which drives the bus even
+; end (never the ROM). Mind the card: an odd address in the CRTC half is the $D801 latch, which drives the bus even
 ; while the CPU writes (docs/cards/video.md finding 6.4)
 vcbyt:  JSR vgetb
         MVARH R7
@@ -1966,7 +1966,7 @@ isrloop:
 ;
 ; kbst (2026-11-30, the video card V1.4): ACC = 1 when the card's PS/2 keyboard has a byte (IN PD bit 0, FULL), else
 ; 0; the byte is then IN PE (the card's rule: read PE only after PD showed FULL). PD is read only on a V1.4 card: a
-; card found at reset (VIDPRES = 1) whose JP1 latch reads bit 2 = 0 and bit 3 = 0. A V1.0-V1.3 card (bit 3 = 1, or
+; card found at reset (VIDPRES = 1) whose $D801 latch reads bit 2 = 0 and bit 3 = 0. A V1.0-V1.3 card (bit 3 = 1, or
 ; bit 2 = 1) or none: 0, and PD / PE, which nothing drives then, are never read. The status's bits 7..3 are 0 on the
 ; card (its '244's inputs tied low): a status with any of them set is a bus nobody drives (a latch misread, $FF),
 ; and no key. ACC, TMP and the flags change; R2 (LDA). TMP = 1 serves both compares (LDA, ANDI and INP leave it).

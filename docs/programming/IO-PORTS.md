@@ -50,7 +50,7 @@ IN PD showed FULL = 1). It is polled: the ROM's console routines read it (`ROM 2
 `MONITOR.md` section 11, "The V1.4 keyboard"), and its interrupt circuit is fitted with the INT-EN jumper (JP3)
 off, so the card never drives -INT. PA-PC and PF stay unused on the V1.4. The V1.4 and the V4 are never in the
 machine together: both answer at $D000 and both decode PD / PE, so only one of the two is in the machine at a time. The ROM reads PD only on a
-card whose JP1 latch ($D801) reads bits 2 and 3 = 0 (a V1.4); with a V1.0-V1.3 card with JP1 5-6 open (bit 3 = 1),
+card whose $D801 latch reads bits 2 and 3 = 0 (a V1.4); with a V1.0-V1.3 card with JP1 5-6 open (bit 3 = 1),
 or no card, it never reads PD or PE. A V1.3 with a jumper on JP1 5-6 reads bits 3..2 = 00 as a V1.4 does, and the ROM
 then reads PD; nothing drives it, and the guard in `kbst` (a key only when IN PD AND $F9 is 1: bits 7..3 = 0 and FULL)
 does not take the floating $FF for a key.

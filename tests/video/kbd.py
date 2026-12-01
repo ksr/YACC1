@@ -6,7 +6,7 @@
   kbd.py [name ...] [-v]      run the cases (all by default); -v prints each run's console output and stderr
 
 The V1.4 is the V1.3 card with the V4.0's PS/2 keyboard on the I/O ports PD (status: bit 0 FULL) and PE (the byte),
-and bit 3 of its JP1 latch ($D801) tied low to say so (hardware/cards/video/kicad/v1.4/README.md). The ROM's kbst
+and bit 3 of its latch at $D801 tied low to say so (hardware/cards/video/kicad/v1.4/README.md). The ROM's kbst
 reads PD only when a card was found at reset and its latch reads bits 2 and 3 = 0; const, uartin and uartinne take a
 waiting key before the UART. The emulators model the card with Y1VID_CARD=v1.4 (software/videomodel.h): Y1VID_KEYS
 queues keys, Y1VID_KBD=stdin makes the console input the keyboard (the UART then receives nothing) and, on the
