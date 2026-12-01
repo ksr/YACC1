@@ -224,8 +224,17 @@ of the gerbers only the front silkscreen differs.
 pin name (`INT-EN GND`), `ON: PS/2 -INT` into the second (`-INTCTS`), and J4's note, one line of 25 mm, from under
 JP1 to the power LED's resistor (`VCC NC R1`). Now each header has its own block under it, centred on it, the two
 3 mm and more apart: under JP1 `JP1`, `INT-EN`, `ON: PS/2`, `-INT`; under J4 its pins' names in their two lines,
-then `J4 FTDI`, `PIN 1 GND: BLACK` and `PIN 3 VCC: NC`. `LED1 PWR` and `R1 330` are where they were, and stand
-alone. Silkscreen only: the two headers did not move.
+then `J4 FTDI`, `PIN 1 GND: BLACK` and `PIN 3 VCC: NC` (until 2026-12-01, below). `LED1 PWR` and `R1 330` are where
+they were, and stand alone. Silkscreen only: the two headers did not move.
+
+**The FTDI header's silk tidied (2026-12-01).** As the V1.4's (2026-11-30): the two lines under J4's name, `PIN 1
+GND: BLACK` and `PIN 3 VCC: NC`, are gone, and `BLK` (the cable's black wire) stands under pin 1's `GND`, in the
+second line of the pins' names, where it is free (that line starts at pin 2's `CTS`), 0.9 mm left of the pin to clear
+`CTS`. Under J4 now: `GND VCC RXD` / `BLK CTS TXD DTR` / `J4 FTDI`. (`GND BLK` as pin 1's name, as on the V1.4, ran
+into JP1's label and pin 3's `VCC` on this header's line.) Pin 3 keeps the cable's name, `VCC`; it is not connected
+on the board. `SILK=1 RELABEL="J4" build.sh`: those three texts and no other (the other 295 as they stood, every text
+clear); no part, track, via or zone moved, and of the gerbers only the front silkscreen differs; ALL CHECKS PASS
+(DRC 0 unconnected, no copper finding, parity 0; ERC none; netlist MATCH; verify 437 key connections; clocks PASS).
 
 **Labels given their place, and labels left alone (2026-11-20).** The placer keeps texts 0.15 mm apart and knows
 nothing of what they say. `gen_v40.py`'s `LABEL_AT` gives a part's label its place (OSC1, JP1, J4), as on the I/O
@@ -336,9 +345,15 @@ the design review changed" above, and the review's status table for each finding
 and V4-2 have their resistors, and since 2026-11-14 the clocks are laid first: each one's farthest input is nearer
 than on either route before.
 
-## The pre-order check (2026-11-14, again 2026-11-18, last 2026-11-30): no failures, one warning
+## The pre-order check (2026-11-14, again 2026-11-18, 2026-11-30, last 2026-12-01): no failures, one warning
 
-The last run, 2026-11-30, at YACC1-D `20be33d0` (the merge of `fix/v40-x1-rings`, X1's two unplated holes without a
+The last run, 2026-12-01 (15:25-16:00), after the FTDI silk above, at YACC1-D `9c4fda07` with pcb-check `3ca703a`
+and `--tests`: no failures, the one warning below (IC28 pin 1, accepted); NETLIST 254 of 254; COPPER and INDEPENDENT
+(1632 plated and 2 unplated holes, 1177 pads, 254 nets) no shorts or opens; LABELS every reference and value on the
+silk and every text clear of the parts; BODIES every part with its body; COMMITTED as `9c4fda07`; TESTS PASS; DAMAGE
+16 of 16 noticed.
+
+The run before it, 2026-11-30, at YACC1-D `20be33d0` (the merge of `fix/v40-x1-rings`, X1's two unplated holes without a
 copper ring), with `--tests`: no failures, the one warning below (IC28 pin 1, accepted); NETLIST 254 of 254, TESTS
 PASS, DAMAGE 16 of 16 noticed. pcb-check's record of it: `orders/reports/yacc1-video-v4.0.txt` in the pcb-check
 repository.

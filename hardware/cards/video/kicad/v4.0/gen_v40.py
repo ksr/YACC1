@@ -965,9 +965,13 @@ SILK = [("YACC1 Video Card V4.0", _lx + 4.0, 99.55, 1.5), ("cottageworker.com", 
 # -INTCTS"): now JP1's four short lines stand under JP1 and J4's five under J4, 3 mm and more apart
 _j4x, _j4y = PLACE["J4"][:2]
 _LINE = lambda k: -2.6 - 1.6 * k                           # the k-th line under the two headers, from their pins' centres
+# 2026-12-01, the FTDI silk tidied (as the V1.4's, 2026-11-30): "BLK" (the cable's black wire) under pin 1's GND, in
+# the second line where it is free (that line starts at pin 2), 0.9 mm left of the pin so that it clears CTS; and the
+# two lines under the header's name ("PIN 1 GND: BLACK", "PIN 3 VCC: NC") are gone: the pins' names and "J4 FTDI"
+# are all that stand under J4
 SILK += [(t, _j4x + _LINE(k % 2), _j4y + 2.54 * k, 1.0, UP)
          for k, t in enumerate(("GND", "CTS", "VCC", "TXD", "RXD", "DTR"))]
-SILK += [("PIN 1 GND: BLACK", _j4x + _LINE(3), _j4y + 6.35, 1.0, UP), ("PIN 3 VCC: NC", _j4x + _LINE(4), _j4y + 6.35, 1.0, UP)]
+SILK += [("BLK", _j4x + _LINE(1), _j4y - 0.9, 1.0, UP)]
 # the jumpers' positions (the board-layout rules: every position labelled with what it selects; the function itself
 # stands beside the reference, COMPANION). SV1's four rows, top to bottom A15, A14, A13, A12: each row's address line
 # by its number at its right (2.54 mm apart across the standing card: "A15" would not fit), the key in a line above
