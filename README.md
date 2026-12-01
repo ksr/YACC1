@@ -129,7 +129,7 @@ YACC1-D/
 | register (index registers) | 1.1, two cards (R0-R3, R4-R7) | |
 | io | V1.1 | |
 | memory | v1.3 | **v2.0**: v1.3 + the CompactFlash interface on P8/P9, finished for fabrication |
-| video | V1.0, no 6845 fitted yet | **v1.1** (KiCad master), changes still to make before ordering |
+| video | V1.0 (6845 fitted 2026-10-21) | **V4.0** (VGA, `docs/cards/video-v4.md`) and **V1.4** (the v1.3 with a PS/2 keyboard), on the next order; v1.1-v1.3 and V4.1 designs before them |
 | cf | | v1.0, a separate CF card, superseded by memory v2.0 |
 | bus-tester | V1.1 (2016; a bench tool) | V3.1 (2020, never ordered) |
 | mem-switch, mem-register | bring-up cards (switch ROM at $0000, 16-byte RAM at $0010), fitted when needed | |

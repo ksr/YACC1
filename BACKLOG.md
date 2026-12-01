@@ -226,7 +226,7 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   PS/2 clock/data into a shift register or a small MCU, read on an I/O port behind the console vectors (OS-PLAN
   phase 4). `tools/vidsim.py timing` checks a register table against both monitors.
 - **Video V1.4: the V1.3 with a PS/2 keyboard (design note 2026-11-30, `hardware/cards/video/kicad/v1.4/README.md`;
-  nothing drawn).** The V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on ports PD / PE, the card's JP1 latch
+  drawn and routed 2026-11-30, the pre-order check without a failure, on main; not ordered).** The V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on ports PD / PE, the card's JP1 latch
   bit 3 = 0 saying so, the ROM's `kbst` from the V4 line. Decided 2026-11-30: on the next order;
   keyboard only; ports PD / PE; polled (INT-EN off); about 220 mm, drawn with the V4.0's tooling.
 - **Video v1.3: 6 or 8 dots a character, chosen by one jumper (planned 2026-10-22; design `hardware/cards/video/kicad/v1.3`,
@@ -331,8 +331,9 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   YACC1-D and the branch deleted; all of it is kept in `../private-resources/YACC1-D/video-v3/` as the starting point
   for another machine's video card (its README; the design note's section 13 is the handover). The part simulator
   the V4 check uses stays, as `tests/video/netsim.py`. The git history before 2026-11-18 has the rest.
-- **Video card V4 (the card to build: `docs/cards/video-v4.md`, `hardware/cards/video/kicad/v4.1` since 2026-11-24,
-  the V4.0 with two headers for a second card; `kicad/v4.0` stays a design), grown out of the
+- **Video card V4 (the card to build: `docs/cards/video-v4.md`, `hardware/cards/video/kicad/v4.0`, back on the next
+  order since 2026-11-29; `kicad/v4.1`, the V4.0 with two headers for a second card, took its place 2026-11-24 and is
+  stopped since 2026-11-29), grown out of the
   V2.0 design (designed 2026-10-22, never ordered; WILL NOT BE BUILT 2026-11-17; REMOVED 2026-11-18).** On 2026-11-18
   V2.0 left the tree: its board (`hardware/cards/video/kicad/v2.0`), `docs/cards/video-v2.md`, its reviews, renders and
   character ROM image, `tests/video/v20_timing.py` (its microcode checks kept as `tests/video/bus_records.py`) and its
@@ -711,7 +712,7 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
 - **Video V4.1 (2026-11-24): the V4.0 with two headers for a second card.** `hardware/cards/video/kicad/v4.1/`,
   `docs/cards/video-v4.md` section 14. The CPU uses 0.3% of the graphics
   RAM's slots, so for faster graphics a drawing engine on a second card (on J5 / J6, no bus connector, as the sequencer's memory card) is the
-  way; V4.1 is the card made ready for it. The V4.0 is unchanged, a design not ordered: the V4.1 takes its place on the next order (row 6), decided 2026-11-24. **Done:** the
+  way; V4.1 is the card made ready for it. The V4.0 is unchanged, a design not ordered: the V4.1 took its place on the next order (row 6), decided 2026-11-24; reversed 2026-11-29: the V4.0 is back on the next order in its place since 2026-11-29, and work on the V4.1 is stopped. **Done:** the
   netlist (48 ICs, 268 nets), its simulation with a model of a second card (`tests/video/v41_netsim.py`: no fault), the
   schematic (equals the netlist), the placement (260 mm); **the 6845 write-only** (2026-11-24, V4-8: R/W on ground, E = NOT -IO-WR); the routing and its
   checks (2026-11-26, below). **Six layers since 2026-11-26** (F.Cu, In1 GND, In2, In3, In4 VCC, B.Cu; `gen_v41.py` STACKUP, pcb-check
@@ -736,7 +737,7 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   tCLZ 10 and the rest of the RAM's figures in `tests/video/netsim.py`, not confirmed: the route does not wait for it, **the
   order does**); the V4 line's side of write-only (done 2026-11-24: `VR rr`
   answers `?`, `ROM 2026-11-24 V4`, not burned; the programs of `tests/video/v40` read nothing back; open: the emulators'
-  model still answers `IN PB`, and the V4.0's cosim has not been run with the changed programs) and `tests/video/v40/cosim.py` on the V4.1's netlist, damaged netlists with it; (`pcb-check --layers 6`, no `--tests`, done 2026-11-26, above; the V4.1 takes the V4.0's place on the order, decided 2026-11-24); the second card itself (video card 2: below);
+  model still answers `IN PB`, and the V4.0's cosim has not been run with the changed programs) and `tests/video/v40/cosim.py` on the V4.1's netlist, damaged netlists with it; (`pcb-check --layers 6`, no `--tests`, done 2026-11-26, above; the V4.1 took the V4.0's place on the order, decided 2026-11-24, until 2026-11-29: the V4.0 is back on the next order in its place since 2026-11-29, and work on the V4.1 is stopped); the second card itself (video card 2: below);
   **260 mm and the sockets mid-board, confirmed
   2026-11-25 for the route** (the length to be checked against the cage; J5 / J6 a stacking pair, two places in the cage);
   **its headers: decided 2026-11-25, no circuit change**, a written rule for a card 2 (`docs/cards/video-v4.md`

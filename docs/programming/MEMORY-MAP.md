@@ -113,7 +113,8 @@ Other hazards found the same day:
 - **$D000–$DFFF**: the video card's. $D000–$D7FF is its display RAM (whatever is stored there is on the screen);
   $D800–$DFFF is the 6845 and the JP1 latch, not RAM (never write the odd addresses). Without the video card the
   memory card leaves the block undecoded (reads echo the bus). The emulators model the same split
-  (`software/videomodel.h`).
+  (`software/videomodel.h`). The video card V1.4 (designed 2026-11-30) keeps this window as it is; its PS/2 keyboard
+  is on the I/O ports PD / PE, not in memory (`IO-PORTS.md`).
 
 ## 4. What the OS plan assigns (`docs/system/OS-PLAN.md` decision 4)
 

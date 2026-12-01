@@ -307,12 +307,13 @@ in the driver (wrap, line feed, scroll, `V W`'s column check, `V D`'s rows) read
 ([`hardware/cards/video/kicad/v1.4/README.md`](../../hardware/cards/video/kicad/v1.4/README.md)) is the V1.3 with the
 V4.0's PS/2 keyboard on the I/O ports **PD** (IN: bit 0 FULL, 1 SRC, 2 BUSY; OUT: a command) and **PE** (IN: the
 byte, already ASCII, Enter = CR; read only after IN PD showed FULL = 1), and it ties bit 3 of the JP1 latch low to
-say so. A V1.0-V1.3 card reads bit 3 = 1, and nothing drives PD or PE then, so the ROM must not read them:
+say so. A V1.0-V1.3 card reads bit 3 = 1 with JP1 5-6 open, and nothing drives PD or PE then, so the ROM must not
+read them (a V1.3 with a jumper on JP1 5-6 reads as a V1.4; the guard below keeps the floating $FF from being a key):
 
 | $D801 bit 2 | bit 3 | Card | `kbst` |
 |---|---|---|---|
 | 1 | either | V1.0-V1.2 | 0, PD never read |
-| 0 | 1 | V1.3 | 0, PD never read |
+| 0 | 1 | V1.3 (JP1 5-6 open) | 0, PD never read |
 | 0 | 0 | V1.4 | IN PD bit 0 (FULL) |
 
 `kbst` ($FFA2, section 8): ACC = 0 unless `VIDPRES` is exactly 1 and the latch reads bits 2 and 3 = 0; then ACC = 1

@@ -102,7 +102,8 @@ coding and documentation.
 -   ![Video card V4.0, KiCad render](docs/cards/images/video-v4.0-render-top.png)
 
     **[Video V4](docs/cards/video-v4.md)** — the next video card: VGA, 80 x 25 characters, 640 x 400 graphics and two
-    PS/2 ports (KiCad render; not built yet).
+    PS/2 ports (KiCad render; not built yet). Beside it on the next order: the V1.4, the V1 card with the same PS/2
+    keyboard, for the TV-rate monitor.
 
 -   ![Bus tester](media/test-board-v1.1-top.jpg)
 

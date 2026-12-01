@@ -46,7 +46,9 @@
   keyboard on the I/O ports PD / PE): `kbst` returns 1 when a card was found at reset (`VIDPRES` = 1), its JP1 latch
   ($D801) reads bit 2 = 0 and bit 3 = 0 (a V1.4) and IN PD reads FULL with bits 7..3 = 0; `const`, `uartin` and
   `uartinne` take that key (IN PE, CR made LF) before the UART (`docs/programming/MONITOR.md` section 11, "The V1.4
-  keyboard"). A V1.0-V1.3 card or none: PD and PE are never read, and the console is the UART as before. Room: `kbst`
+  keyboard"). A V1.0-V1.3 card with JP1 5-6 open (latch bit 3 = 1), or no card: PD and PE are never read, and the console is the
+  UART as before. A V1.3 with a jumper on JP1 5-6 reads bits 3..2 = 00 as a V1.4, so the ROM reads PD; the guard (IN
+  PD AND $F9 must be 1) does not take the floating $FF for a key. Room: `kbst`
   (26 bytes) fills the gap $FFA2-$FFBB between the interrupt routine and the video entry; in the body `uartin`'s
   machine path became a `JSR` into `uartinne`'s (the same wait, read and CR-to-LF), which paid for the keyboard in
   `const` and `uartinne` but for 1 byte. Monitor half 4,093 of 4,096 bytes (3 free: $FF8D-$FF8F); the code after

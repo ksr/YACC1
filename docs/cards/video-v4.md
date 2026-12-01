@@ -6,9 +6,10 @@ parts' data-sheet delays, with no fault left (sections 5 and 11). Its schematic 
 is placed and routed, all checks passing (section 11). A design review (2026-11-13:
 `hardware/cards/video/reviews/v4.0.md`) found nothing that stops the card working and four things to settle before
 an order; they are settled and the board is routed again (2026-11-13; and once more 2026-11-14, its four clocks
-laid first). The pre-order check finds no failure (2026-11-14, one warning: section 11). The card on the next order
-is the V4.1 (decided 2026-11-24; section 14): this circuit with two headers for a second card and a write-only 6845,
-260 mm long, six layers, routed 2026-11-26. The card in the machine is the [V1.0](video.md). Two earlier designs
+laid first). The pre-order check finds no failure (2026-11-14, one warning: section 11). The V4.1 (2026-11-24;
+section 14), this circuit with two headers for a second card and a write-only 6845, 260 mm long, six layers, routed
+2026-11-26, took its place on the order until 2026-11-29: since then **the V4.0 is on the next order** again and work
+on the V4.1 is stopped. The card in the machine is the [V1.0](video.md). Two earlier designs
 were never built: the V2.0 (the 6845 at TV rate with a 512 x 192
 graphics layer and the PS/2 section this card keeps) and the V3 (round the HD63484 ACRTC, on VGA). This card replaced
 both (decided 2026-11-14 and 2026-11-17), and both designs left the tree on 2026-11-18; they are in the git history,
@@ -441,6 +442,10 @@ The six port numbers are all in use, but not both halves of each. Free: **OUT PE
 (PF is only written). IN PA is not: PA selects the 6845 for a read as for a write. One more register that is only
 written has its strobe in OUT PE and the spare OR gate.
 
+The video card V1.4 (2026-11-30, `hardware/cards/video/kicad/v1.4/README.md`) carries this PS/2 section, keyboard
+only, on the V1.3 card at the same ports PD / PE with the same bits. The two cards are never in the machine together:
+both answer at $D000 and both decode PD / PE, so only one of the two is in the machine at a time.
+
 ## 10. Which 6845
 
 Any grade runs at 1.57 MHz. Two things still differ between the makers' parts:
@@ -730,7 +735,8 @@ questions; all four are answered (2026-11-14).
 
 ## 14. V4.1: ready for a second card (2026-11-24)
 
-**A design, not ordered; the V4.0 is as it was** (`hardware/cards/video/kicad/v4.0/`, untouched). V4.1
+**A design, not ordered; the V4.0 is as it was** (`hardware/cards/video/kicad/v4.0/`, untouched). **Stopped
+2026-11-29: the V4.0 is back on the next order in the V4.1's place.** V4.1
 (`hardware/cards/video/kicad/v4.1/`) is the V4.0 with what a second card needs to draw in its graphics RAM: a drawing
 engine, say, which has no bus connector and stands on this card as the sequencer's memory card stands on its logic
 card. The second card is video card 2 (`hardware/cards/video-card2/`; on the branch `card2-schematic`, its schematic and a four-layer board routed 2026-11-27, not ordered); this section is the interface it has to keep to.
@@ -872,7 +878,8 @@ card stands over this one's component side on 8.5 mm sockets (11 mm between the 
 H1 under J6 and H2 at the front are for M3 standoffs. It must end short of the front edge: the VGA socket, the two
 PS/2 jacks, the crystal and the bulk capacitor are taller. The pair takes two places in the card cage.
 
-**Decided**: the length, 260 mm (confirmed 2026-11-25), and the V4.1 in the V4.0's place on the order (2026-11-24).
+**Decided**: the length, 260 mm (confirmed 2026-11-25), and the V4.1 in the V4.0's place on the order (2026-11-24; reversed 2026-11-29: the V4.0 is on the next order and
+the V4.1 is stopped).
 **To see before an order**: the headers' height against the sockets actually used.
 
 **The 6845 is an HD68B45SP, Hitachi only (2026-11-25)**: the name on the silk and in the parts list; the V4.0 keeps

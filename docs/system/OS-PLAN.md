@@ -45,6 +45,13 @@ was never built and was removed on 2026-11-18.
    | PD | free | PS/2 keyboard status/control |
    | PE, PF | free | free (second CF select+data, sound; the RTC went to P6/P7 on the I/O card V1.2) |
 
+   **Note 2026-11-30:** PA-PF are the video card V4's (`docs/cards/video-v4.md` section 9: the 6845 on PA / PB, the
+   status and control on PC / PF, the PS/2 section on PD / PE). The video card V1.4 (designed 2026-11-30, not
+   ordered, `hardware/cards/video/kicad/v1.4/README.md`) is the V1.3 with the V4.0's PS/2 section, keyboard only, on
+   **PD / PE** with the same bits; polled, its INT-EN jumper off by default. The two cards are never in the machine
+   together: both answer at $D000 and both decode PD / PE, so only one of the two is in the machine at a time
+   (`docs/programming/IO-PORTS.md` section 2).
+
    The I/O card's IO-ADDR3 strap puts it in P0-P7 or P8-P15; it stays in the low half. Every new device follows
    the select+data pattern when it has more than one register, so the port space lasts.
 4. **Memory map** — two variants, both jumper-only on the hardware (memory card block jumpers, video 7485 SV3):
@@ -104,7 +111,9 @@ on the branch `video-v4-software`.
    re-assembled at a TPA address with its RAM equates moved, as `/bin/basic`.
 4. **Video console + PS/2 keyboard**: video card v2 (6845 on PA/PB, 2K RAM), a keyboard controller on a free
    port, both behind the console vectors. (The v2 was removed on 2026-11-18; the V4, `docs/cards/video-v4.md`,
-   with PS/2 keyboard and mouse on its own ports, takes its place.)
+   with PS/2 keyboard and mouse on its own ports, takes its place. The video card V1.4, designed 2026-11-30, gives the
+   V1 card the V4.0's PS/2 keyboard on PD / PE, polled by the ROM's console routines (`ROM 2026-11-30`, not burned),
+   so the machine as built gets a keyboard without the V4; one of the two cards is in the machine, never both.)
 
 ## Still open
 

@@ -29,7 +29,7 @@ firmware, so that one design and one sketch serve both cards and any fault found
 
 **Keyboard only, or the mouse jack too.** The firmware serves two ports. With the mouse jack left off, its two lines
 keep their 4.7k pull-ups (INT1 must not float) and the firmware's mouse reset at start simply gets no answer: the
-keyboard works, and the sketch needs no change. Fitting J3 as well costs one more Mini-DIN, two resistors and 14 mm
+keyboard works, and the sketch needs no change. Fitting the mouse jack as well (the V4.0's J3) costs one more Mini-DIN, two resistors and 14 mm
 of front edge, and gives the mouse that `/bin/paint` and the desktop use on the V4 line. Since nothing on the V1
 line draws, keyboard only is the plain choice, and the one taken (section 6).
 
@@ -37,7 +37,7 @@ line draws, keyboard only is the plain choice, and the one taken (section 6).
 keyboard's clock, a bit counter, a flag and a read buffer (five or six chips), and the scan codes translated by the
 ROM. It was considered and is not proposed:
 - the CPU gets raw set-2 scan codes: the ROM needs the translation table, the shift, Ctrl and Caps Lock state and the
-  break codes, a few hundred bytes, and the ROM has 30 bytes free in the monitor half and 90 in BASIC's;
+  break codes, a few hundred bytes, and the ROM had 30 bytes free in the monitor half and 90 in BASIC's;
 - it can only receive: no Caps Lock LED, no keyboard reset, no parity check and no recovery from a broken frame;
 - it is a third design, where the ATmega section is already drawn, reviewed and modelled in the emulators.
 
@@ -54,7 +54,7 @@ V1.3 has no I/O ports: everything is in its window. The keyboard could go in the
 
 The bus already carries what this needs to the card's connector, unused on V1.3: IO-ADDR0..3 (C7..C10), -IO-RD
 (B25), -IO-WR (B26), -INT (C13). PA..PC and PF stay unused on V1.4 (the V4.0 has its 6845 and control registers
-there, but the two cards both answer at $D000, so they are never in the machine together).
+there, but the two cards both answer at $D000 and both decode PD / PE, so they are never in the machine together).
 
 The decode is the V4.0's, cut down to the two ports: a **74LS138** with IO-ADDR0..2 on A..C, IO-ADDR3 on G1 and
 -G2A / -G2B on GND gives -PSEL_D (Y5) and -PSEL_E (Y6); a **74LS32** ORs them with the strobes: -RD_PD (the status
@@ -88,9 +88,9 @@ new board.
 
 **The software.** The V4 line's ROM (`video-v4-software`, since 2026-11-10) already reads this keyboard: `kbst` (IN PD
 bit 0), and `const`, `uartin` and `uartinne` take a waiting key before the UART. On main, for V1.4:
-- `kbst` tests VLATCH bit 3 (and VIDPRES) instead of the V4's card ID; the rest is the V4 code unchanged. About 40
-  bytes, with `const` and the two input routines. The monitor half has **30 bytes free** (4,066 of 4,096) and BASIC's
-  90: the code goes in BASIC's half, or room is made in the monitor (to settle when it is written). The output side
+- `kbst` tests VLATCH bit 3 (and VIDPRES) instead of the V4's card ID; the rest is the V4 code unchanged. Written
+  2026-11-30 (`ROM 2026-11-30`, not burned; `firmware/rom/README.md`): `kbst` is 26 bytes at $FFA2-$FFBB and the
+  monitor half holds 4,093 of its 4,096 bytes (it had 30 free); `docs/programming/MONITOR.md` section 11. The output side
   needs nothing: the screen driver is the V1.3's (`ROM 2026-10-22`).
 - the emulators: main's card model (`software/videomodel.h`) gets a V1.4 card, Y1VID_CARD=v1.4: the V1.3 window and
   the PS/2 ports, whose queue and `Y1VID_KBD=stdin` are the V4 model's (on `video-v4-software`), brought across.
@@ -135,7 +135,7 @@ placer, Freerouting, checks, the order's files), with the PS/2 jacks rendered fi
 | Other parts | crystal, Mini-DIN-6 (x1 or x2), PTC, 6-pin and 2-pin headers, 9 resistors, 3 small capacitors, 9 bypass capacitors |
 | Board | about 220 x 114 mm, 4 layers: longer than the V1.3, so a little dearer |
 | Firmware | none: `embedded/video-ps2` as it is (an ATmega with the Uno bootloader, flashed through the FTDI header) |
-| ROM | `kbst`, `const`, `uartin`, `uartinne`: about 40 bytes, in the 30 + 90 free; a new ROM build, not burned |
+| ROM | `kbst`, `const`, `uartin`, `uartinne`: `ROM 2026-11-30`, not burned (`kbst` 26 bytes at $FFA2-$FFBB; the monitor half 4,093 of 4,096) |
 | Emulators | a V1.4 card in `software/videomodel.h` (the V4 model's PS/2 queue), both emulators |
 | Board tooling | `v14_netlist.py`, `gen_v14.py`, `build.sh` from the V4.0's; the V1.3 circuit checked against its netlist |
 | Tests (`make check`) | the netlist's own checks; a `v14_netsim.py` as `v40_netsim.py` (the port decode, FULL / BUSY, the data latch at the parts' delays); the V1.4 card in `tests/video` on both emulators (a key in, the ROM's console out); the sketch already compiled |
@@ -152,7 +152,7 @@ without waiting for the V4 line. If the V4.0 replaces the V1 card in the machine
 | # | Question | Decided |
 |---|---|---|
 | 1 | Build V1.4 at all, beside the V4.0? | **Yes, on the next order**, with the V4.0 |
-| 2 | Keyboard only, or the mouse jack too? | **Keyboard only**: J3 left off, its two pull-ups kept; the firmware unchanged |
+| 2 | Keyboard only, or the mouse jack too? | **Keyboard only**: the mouse jack (the V4.0's J3) left off, its two pull-ups kept; the firmware unchanged |
 | 3 | Ports PD / PE, or addresses in the window? | **The I/O ports PD / PE, as the V4.0** |
 | 4 | Polled, or by interrupt? | **Polled** (the default): the interrupt circuit fitted, its INT-EN jumper off |
 | 5 | A longer board, or the V1.3's 177.8 mm packed? | **About 220 mm**, the length from the placement |
@@ -173,6 +173,7 @@ The circuit, the schematic and the routed board are drawn the V4.0's way:
 | `reports/` | netlist, ERC, DRC, the netlist proof, the schematic PDF, the renders (top and bottom, the PS/2 jack fitted) |
 | `video-v1.4-placement.pdf` | the placement drawing (outline, bodies, silkscreen) |
 | `BOM.md` | the bill of materials, from `v14_netlist.py` |
+| `../../../../../firmware/video/chargen-v13.bin` | the character EPROM's image (IC25, a 2732): the v1.3's, unchanged, both fonts with DOTS on A10 (`firmware/video/README.md`); written by `tools/vidsim.py chargen --card v1.3`, not burned |
 
 **The circuit.** 86 parts, **24 ICs**: the V1.3's fifteen with their references, and nine new ones - IC29
 74LS138 and IC30 74LS32 (the decode of PD and PE), IC31 ATmega328P, IC32 74LS374 (data, IN PE), IC33 74HCT374

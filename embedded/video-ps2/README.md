@@ -1,8 +1,10 @@
-# video-ps2 — the PS/2 keyboard and mouse controller of the video card V4.0
+# video-ps2 — the PS/2 keyboard and mouse controller of the video cards V4.0 and V1.4
 
 The firmware of the ATmega328P on the video card V4.0 (`hardware/cards/video/kicad/v4.0`, design note
-`docs/cards/video-v4.md`), whose PS/2 section is the V2.0 design's unchanged (the V2.0 card was never built; its design
-and reviews were removed on 2026-11-18 and are in the git history). Designed 2026-10-22; no card with it is built yet,
+`docs/cards/video-v4.md`) and on the video card V1.4 (`hardware/cards/video/kicad/v1.4`, 2026-11-30: the V1.3 with the
+same PS/2 section, keyboard only; the mouse jack is left off, its lines keep their pull-ups, and the firmware is
+unchanged), whose PS/2 section is the V2.0 design's unchanged (the V2.0 card was never built; its design
+and reviews were removed on 2026-11-18 and are in the git history). Designed 2026-10-22; neither card is built yet,
 so the sketch has run on no hardware. `tools/verify_embedded.py` compiles it with every other sketch (`make check`): 5,838 bytes of flash
 (Arduino Uno target = the ATmega328P at 16 MHz).
 

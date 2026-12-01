@@ -36,12 +36,24 @@ Instructions: `OUTA Pn` (port ← ACC), `OUTI Pn,byte` (port ← immediate), `IN
 | P9 | the CF section's data port | CF data (`cfmodel.h`) | same | **CF data**: a read/write strobes -IOR/-IOW on the selected register |
 | PA, PB | free (the V1.0 video card in the machine is in memory, $D000-$DFFF) | nothing | nothing | video card V4: OUT PA the 6845's address register, OUT PB its data; IN PB reads R14-R17 on the V4.0, nothing on the V4.1 (its 6845 is only written) |
 | PC | free | nothing | nothing | video card V4: IN the status (the card ID $7x, VSYNC, DE), OUT control 1 |
-| PD | free | nothing | nothing | video card V4: IN the PS/2 status, OUT a PS/2 command |
-| PE | free | nothing | nothing | video card V4: IN the PS/2 data; OUT PE free (a second card on the V4.1's J5 / J6 may take it) |
+| PD | free | with `Y1VID_CARD=v1.4` the V1.4's PS/2 status and command (`videomodel.h`, 2026-11-30) | the same | video card V4: IN the PS/2 status, OUT a PS/2 command; the video card V1.4 the same (its PS/2 keyboard) |
+| PE | free | with `Y1VID_CARD=v1.4` the V1.4's PS/2 data | the same | video card V4: IN the PS/2 data; OUT PE free (a second card on the V4.1's J5 / J6 may take it); the video card V1.4: IN the PS/2 data |
 | PF | free | nothing | nothing | video card V4: OUT control 2; IN PF free (a second card on the V4.1's J5 / J6 may take it) |
 
 PA-PF were the video card V2.0's here until it was removed (2026-11-18, `4f9950f`, never built); they are now the
 video card V4's (`docs/cards/video-v4.md` section 9). Its model in the emulators is on the branch `video-v4-software`.
+
+PD and PE are also the video card V1.4's (designed 2026-11-30, not ordered:
+`hardware/cards/video/kicad/v1.4/README.md`): the V1.3 card with the V4.0's PS/2 section, keyboard only, on the same
+two ports with the same bits (IN PD: bit 0 FULL, 1 SRC, 2 BUSY; OUT PD: a command; IN PE: the byte, read only after
+IN PD showed FULL = 1). It is polled: the ROM's console routines read it (`ROM 2026-11-30`, not burned;
+`MONITOR.md` section 11, "The V1.4 keyboard"), and its interrupt circuit is fitted with the INT-EN jumper (JP3)
+off, so the card never drives -INT. PA-PC and PF stay unused on the V1.4. The V1.4 and the V4 are never in the
+machine together: both answer at $D000 and both decode PD / PE, so only one of the two is in the machine at a time. The ROM reads PD only on a
+card whose JP1 latch ($D801) reads bits 2 and 3 = 0 (a V1.4); with a V1.0-V1.3 card with JP1 5-6 open (bit 3 = 1),
+or no card, it never reads PD or PE. A V1.3 with a jumper on JP1 5-6 reads bits 3..2 = 00 as a V1.4 does, and the ROM
+then reads PD; nothing drives it, and the guard in `kbst` (a key only when IN PD AND $F9 is 1: bits 7..3 = 0 and FULL)
+does not take the floating $FF for a key.
 
 `yacc1.def` had `P8=9` until 2026-09-22 (no firmware used P8 before the CF driver); it is `P8=8` now
 (`tools/patched_files.txt`).

@@ -1,6 +1,7 @@
 # Video card 2 - a drawing engine on the video card V4.1
 
-**A design note (2026-11-26), not drawn, not ordered.** The second card that stands on the video card V4.1 through its
+**A design note (2026-11-26), not drawn, not ordered; stopped 2026-11-29 with the V4.1 (the V4.0, without the second
+card's headers, is back on the next order).** The second card that stands on the video card V4.1 through its
 headers J5 and J6 and draws in the graphics RAM in the slots the CPU leaves. The interface it keeps to is the V4.1's,
 `docs/cards/video-v4.md` section 14 (the signals, the two headers' pins, the timing rules). This note was written
 before the V4.1's order, to find out whether such a card needs anything of the V4.1 that it does not have.

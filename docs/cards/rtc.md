@@ -38,7 +38,7 @@ Alternatives considered:
 | Option | For | Against |
 |---|---|---|
 | DS12C887 on two I/O ports (chosen 2026-11-03) | one part: time, date, battery, RAM; the PC's interface, well known | a 24-pin module, not the cheapest part |
-| The video card's ATmega (V2.0's PS/2 section, kept on the V4; PD/PE, 16 MHz crystal) | no new hardware: a firmware reply with a tick count | no battery (the time is lost at power-off: fine for timeouts, useless for file dates); needs that card built |
+| The video card's ATmega (V2.0's PS/2 section, kept on the V4 and the V1.4; PD/PE, 16 MHz crystal) | no new hardware: a firmware reply with a tick count | no battery (the time is lost at power-off: fine for timeouts, useless for file dates); needs that card built |
 | 82C54 counter/timer from the UART's 1.8432 MHz | timeouts and ticks | no calendar, no battery |
 | DS1307 / DS3231 (I2C) | cheap modules | the bus has no I2C: a bit-banged port or the ATmega |
 | **DS12885 + 32.768 kHz crystal + CR2032 holder** (added 2026-11-12; **chosen 2026-11-18**, section 5.1) | the DS12C887's registers and software, with a coin cell that can be replaced (the module's sealed cell lasts about 10 years, then the module goes) | two more parts; the crystal wants short tracks and a guard |

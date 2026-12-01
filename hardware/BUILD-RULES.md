@@ -14,7 +14,8 @@ source below is a video V2.0 README or review, it is in the git history before t
 - **Rules for new boards** (section 1) are for future work only. They do not apply to any card already built or
   ordered: everything in [`docs/system/MACHINE.md`](../docs/system/MACHINE.md), and the memory card v2.0 (ordered
   2026-10-09). The video card V4.0 (not ordered) follows them from the start, silk at angle 270 included
-  (2026-11-18), and so does the V4.1 (2026-11-24, not ordered), the card that takes its place on the next order.
+  (2026-11-18), and so do the V4.1 (2026-11-24, not ordered, stopped 2026-11-29) and the V1.4 (2026-11-30, not
+  ordered); the V4.0 and the V1.4 are on the next order.
 - **Always ask Ken before changing a card that might be built, ordered or in production**, for any change at all.
 - The other sections describe how the existing cards were built.
 
@@ -71,7 +72,7 @@ card name 1.5 mm; 0.15 mm from other silk, 0.2 mm from pads, 0.4 mm from the boa
 
 | Rule | Source |
 |---|---|
-| 4-layer KiCad masters (memory v2.0, video v1.3 and V2.0): F.Cu signals, In1 solid GND, In2 solid VCC, B.Cu signals; GND and VCC never routed as tracks | memory v2.0 `gen_relayout.py`, video v1.3 and V2.0 READMEs |
+| 4-layer KiCad masters (memory v2.0, video v1.3, V1.4 and V4.0; V2.0 before them): F.Cu signals, In1 solid GND, In2 solid VCC, B.Cu signals; GND and VCC never routed as tracks | memory v2.0 `gen_relayout.py`, video v1.3, V1.4 and V2.0 READMEs |
 | 6-layer KiCad master (video V4.1, 2026-11-26): F.Cu signal, In1.Cu GND plane, In2.Cu and In3.Cu signal, In4.Cu VCC plane, B.Cu signal; a plane beside each outer layer, through vias only, the V4.0's track, clearance and via sizes; pcb-check with `--layers 6` | video V4.1 README (`STACKUP` in `gen_v41.py`) |
 | Signal tracks 0.25 mm, clearance 0.2 mm, vias 0.8/0.4 mm, copper 0.5 mm from the edge, antipads 0.3 mm, thermals 0.4 mm gap / 0.5 mm spokes | the same; the `.kicad_pro` files agree |
 | Through-hole parts and through vias only | memory v2.0 JLCPCB order, video V2.0 README |

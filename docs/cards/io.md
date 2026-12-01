@@ -482,7 +482,8 @@ decoded by this card's IC5, was designed on 2026-09-23 and dropped on 2026-09-24
   from the bus tester.
 - The port map: P0/P1 this card; P2-P7 decoded by it, unused on V1.1 (on V1.2 the clock chip takes P6/P7, above);
   P8/P9 the CF; PA-PF the video card V4 (designed, not built: [`video-v4.md`](video-v4.md)), PA/PB its 6845, PD/PE
-  its PS/2 section. The video card V2.0 planned for PA-PE was removed on 2026-11-18, never built; the built video
+  its PS/2 section; the video card V1.4 (designed 2026-11-30, not ordered) has the same PS/2 section on PD/PE and
+  leaves PA-PC and PF unused (one of the two cards in the machine, never both). The video card V2.0 planned for PA-PE was removed on 2026-11-18, never built; the built video
   card V1.0 is in memory ($D000-$D7FF RAM, the 6845 at $D800/$D802: [`video.md`](video.md)) and uses no port.
 
 ---
