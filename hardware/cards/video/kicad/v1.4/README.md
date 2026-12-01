@@ -281,10 +281,11 @@ shorts or opens; DAMAGE 16 of 16 noticed. The run before it, at db053720, failed
 assembler's transcripts list `monitor.asm`'s size, which JP1's comment edits had changed (50470 to 50467 bytes);
 5e829a66 brought them up to date. The warning:
 - BODIES: J3 (the V1.x card's RCA footprint) has no body on the fab layer; its courtyard stands in.
-- LAYOUT passes now, where the first run (at 7beb801e) warned that X2, the DB9, stands away from the front edge. X2
-  has not moved: pcb-check knows a D-sub by its name (`DB9`, `DE-9` in the value or the footprint's name), and X2's
-  value is now `TTL 5151` on Eagle's F09HP footprint, so the check no longer sees it as one. The acceptance stands
-  (2026-11-30, "Accept the DB9": X2 stays where the V1 cards have it; `pcb-check.ini`).
+- LAYOUT passed in this run, where the first run (at 7beb801e) warned that X2, the DB9, stands away from the front
+  edge. X2 had not moved: pcb-check then knew a D-sub only by a shell's name (`DB9`, `DE-9`) or KiCad's DSUB
+  footprints, and X2's value had become `TTL 5151` on Eagle's F09HP footprint, so the check no longer saw it. Since
+  pcb-check 2f642bc (2026-12-01) it knows Eagle's D-sub footprints by name, and LAYOUT warns for X2 again; the
+  warning is accepted (2026-11-30, "Accept the DB9": X2 stays where the V1 cards have it; `pcb-check.ini`).
 The first run (7beb801e, before these changes): no failures, 4 warnings - BODIES (J3), COMMITTED (two: files not yet
 committed) and LAYOUT (X2, accepted).
 Notes: INTOC pulled up on another board (the bus -INT); sourcing: the 6845, the 2732 and the 74S85 (the IDT7134 in

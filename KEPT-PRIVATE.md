@@ -1,5 +1,5 @@
 # Kept out of this public copy
-This repository is the public copy of YACC1-D, made by `tools/public/export.py` from commit 76c71cd8 of the private working repository, without its history. These files and folders of that commit are not in it.
+This repository is the public copy of YACC1-D, made by `tools/public/export.py` from commit edd91779 of the private working repository, without its history. These files and folders of that commit are not in it.
 
 ## Other people's work
 
