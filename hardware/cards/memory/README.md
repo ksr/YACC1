@@ -6,7 +6,7 @@ block is left undecoded for the video card). Boot remap: FORCE-ROM (74LS74 + 74L
 every address until the first access with ADDR15 high. Also carries the 16-bit TMP registers (IC26–IC29).
 Verified on hardware 2026-09-18 with the bus tester; the burned EEPROM is `firmware/rom/`.
 
-- `eagle/v1.3/` – **the card in the machine**: the Fusion 360 export (2026-09-24) of the design
+- `eagle/v1.3/` – **the card in the machine until 2026-11-09** (the v2.0 below in its place since): the Fusion 360 export (2026-09-24) of the design
   JLCPCB fabricated on 2025-06-27 (order 2000765A, 4 layers; the order archive is in `fab/`). Proven against the order's
   gerbers by `tools/verify_fab_vs_brd.py` (every hole, every track, part list, pick-and-place; see its README). Adds
   **IC15 74ALS11**: the 74245 data buffer (IC5) is enabled by AND(-LO-RAM, -HI-RAM, -ROM-CS), i.e. only while one of
@@ -19,8 +19,8 @@ Verified on hardware 2026-09-18 with the bus tester; the burned EEPROM is `firmw
   built card's copper kept the CF section did not fit, so the whole card is laid out again (decided 2026-09-24):
   three re-layout options with J2 at the top edge; B was picked and routed (fab files), then the same day it was decided
   that the CF adapter (HX-2118P) mounts on two M3 standoffs on the card with J2 parallel to X1: standoff options A / B,
-  then C / D / E with the adapter at the free top edge; **E was chosen (2026-09-25): `memory-v2.0.kicad_pcb`, finished
-  for fabrication, not ordered**; 2026-09-29 + **JP3, the ROM write-protect jumper** (design review M2); 2026-09-30 +
+  then C / D / E with the adapter at the free top edge; **E was chosen (2026-09-25): `memory-v2.0.kicad_pcb`, ordered
+  2026-10-09, built, and in the machine since 2026-11-09 (`hardware/FABRICATED.md`)**; 2026-09-29 + **JP3, the ROM write-protect jumper** (design review M2); 2026-09-30 +
   **R15, the ADDR15 pull-down** (470 Ω, the FORCE-ROM race fix, design review M1). The top-edge
   board is kept as a record in `options-top-edge-J2/`.
 - `eagle/deprecated/v1.3-do-not-use/` – **DO NOT USE: earlier save (notes 2025-03-06, board 2021-03-17), NOT the built

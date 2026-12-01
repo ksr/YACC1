@@ -149,5 +149,5 @@ coding and documentation.
   The memory card v2.0 is in the machine, and Y1/OS boots from its CompactFlash disk. The video card works, with the
   console mirrored on the screen.
 - **Ready, waiting to be loaded into the machine:** new microcode (the hold-step pass) and a ROM that reads the video
-  card's screen size (`ROM 2026-10-22`).
+  card's screen size and takes the V1.4's PS/2 keyboard (`ROM 2026-11-30`).
 - **Next:** finding out how fast the machine can be clocked.

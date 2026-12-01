@@ -1,6 +1,7 @@
 # video-v1.3 — KiCad design for the video card
 
-**Superseded by `../v2.0/` (2026-10-22), which builds on it; kept as the DOTS-jumper design. Not ordered.**
+**Not ordered; kept as the DOTS-jumper design.** The V2.0 that was built on it from 2026-10-22 was removed on 2026-11-18
+(never built; git history); the V1.4 (`../v1.4/`, 2026-11-30) is the V1.3 with a PS/2 keyboard, on the next order.
 
 (Was the master from 2026-10-22.) v1.3 is `../v1.2/` (the bench state of 2026-10-21) with one
 jumper that chooses **6 or 8 dots a character**, and a new board: **4 layers, routed from scratch** - In1.Cu a solid GND

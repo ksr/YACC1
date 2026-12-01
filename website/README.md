@@ -24,9 +24,10 @@ looking at the site locally is not counted as a visit.
 **Publishing.** `.github/workflows/website.yml` runs on every push to `main` (or by hand: Actions -> website -> Run
 workflow): it builds `website/build.sh publish` on GitHub's machine, so every push proves the site builds. It deploys
 to GitHub Pages only when the repository variable `PAGES_DEPLOY` is `true` (Settings -> Secrets and variables ->
-Actions -> Variables) and Pages is on (Settings -> Pages -> Source: GitHub Actions); until then nothing is published.
-The address will be `https://yacc1.cottageworker.com` (a CNAME record at the domain's DNS host, Gandi, and the custom domain in
-Settings -> Pages); `site_url` in `mkdocs-publish.yml` already names it.
+Actions -> Variables) and Pages is on (Settings -> Pages -> Source: GitHub Actions); both are set, and the site is live
+at `https://yacc1.cottageworker.com` (a CNAME record at the domain's DNS host, Gandi, and the custom domain in
+Settings -> Pages; `site_url` in `mkdocs-publish.yml` names it). The site's links to source files go to the public
+copy, `github.com/ksr/YACC1` (`hooks.py`).
 
 ---
 *Public copy: `.github/workflows/website.yml` named in this document is kept in the private repository and not in this copy (`KEPT-PRIVATE.md` at the copy's root says why and where to get other people's work).*

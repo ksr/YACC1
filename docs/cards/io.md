@@ -345,7 +345,7 @@ Proof so far:
   ON LED and IN line and found the missing second register card.
 - **The UART with the CPU:** the 2021 monitor ran on the machine at 38400 (MACHINE.md "UART behind P0/P1 at
   38400"), and every rebuilt ROM since: `ROM 2026-09-23` booted on 2026-09-23, and the chip in the machine holds
-  `ROM 2026-10-21` (burned 2026-10-21); the tree's `ROM 2026-10-22` is not burned (`firmware/rom/README.md`). `software/ucemu/y1ucemu.c` runs the same routines against its
+  `ROM 2026-10-21` (burned 2026-10-21); the tree's `ROM 2026-11-30` is not burned (`firmware/rom/README.md`). `software/ucemu/y1ucemu.c` runs the same routines against its
   16550 model, so a console fault on the machine and not on the emulator points at the card.
 
 **The V1.2 as a circuit (2026-11-23):** `tests/io/gate/run.py` (in `make check`; `tests/README.md` says what it covers and
@@ -380,9 +380,9 @@ If it misbehaves:
 |---|---|---|---|
 | V1.0 | 2020-07 | fabricated, retired 2021-01 | no IC9 latch / IC11; two 1x10 headers instead of the 2x3 jumper (README) |
 | V1.1 | 2020-11-29 | **in the machine** (`media/io v1.1 top.jpeg`, `bottom.jpeg`) | TIL311 latch pins to GND and VCC to pin 14; LED bit order; keep-out under the LCD; DB9 with the null-modem jumper; TIL311 broken out to its own control bit (bit 7). The Working copy of 2020-07-31 was the same board with the V3.1 bus names; folded 2026-09-20 |
-| V1.2 | 2026-11-18 | **designed and routed, not ordered** (`hardware/cards/io/kicad/v1.2`) | a data buffer; a DS12885 clock on ports 6 and 7; the DB9 at the top edge with the panel under it; the INT jumper behind IC8/F; 218 mm, four layers. The list below |
+| V1.2 | 2026-11-18 | **designed and routed, not ordered; on the next PCB order** (`hardware/cards/io/kicad/v1.2`; routed again 2026-11-23 without the TTL header, the copper rings removed 2026-11-27) | a data buffer; a DS12885 clock on ports 6 and 7; the DB9 at the top edge with the panel under it; the INT jumper behind IC8/F; 218 mm, four layers. The list below |
 
-### V1.2 (designed 2026-11-18, not ordered)
+### V1.2 (designed 2026-11-18, not ordered; on the next PCB order)
 
 [![I/O card V1.2, top](images/io-v1.2-render-top.png)](images/io-v1.2-render-top.png "Open full size")
 

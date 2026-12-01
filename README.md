@@ -1,6 +1,6 @@
 # YACC1-D — the definitive YACC1 tree
 
-**Status (2026-09-28):** the single source of truth for YACC1, migrated from
+**Status (2026-12-01):** the single source of truth for YACC1, migrated from
 the old `YACCS/` folders on 2026-09-19/20. What is in the machine today: `docs/system/MACHINE.md`; which board
 revisions exist and were made: `hardware/FABRICATED.md`; what is open: `BACKLOG.md`. Published at
 [github.com/ksr/YACC1](https://github.com/ksr/YACC1): a copy of this tree without its history, made by
@@ -12,15 +12,19 @@ since 2026; the header at the top of every source file says who wrote it. — Ke
 
 **Working on it:** `CLAUDE.md` (the working notes for Claude sessions) has the standing rules, the machine facts that
 bite, where things are and how to build and test. On a new Mac: clone, `python3 tools/setup_check.py` (which tools are
-missing, and the command for each), `make` (the C tools), then `make check`.
+missing, and the command for each), `make` (the C tools), then `make check`. The public copy
+([github.com/ksr/YACC1](https://github.com/ksr/YACC1)) leaves out the RC/asm assembler, `software/assembler/` (its
+licence does not let it be passed on), and the top-level `make` builds it with the other tools, so there `make` stops
+at the assembler until a copy of it is put back at that path (`KEPT-PRIVATE.md` at the copy's root says where to get
+it).
 
 ## What YACC1 is
 
 YACC1 ("Yet Another Custom CPU") is a hand-built 8-bit TTL computer: an 8-bit accumulator and TMP register, eight
 16-bit registers R0-R7, microcoded, on a 96-pin bus. The cards: backplane, a two-board sequencer (logic + microcode
 memory), ALU, two index-register cards, memory (RAM, the 8K ROM, TMP registers), I/O (16550 UART console, switches,
-LEDs, TIL311s), a 6845 video card (working since 2026-10-21; its VGA successor, V4, designed and not ordered), and
-a bus tester for driving the bus by hand.
+LEDs, TIL311s), a 6845 video card (working since 2026-10-21; the V1.4, the same card with a PS/2 keyboard, and its VGA successor,
+V4, designed and on the next order), and a bus tester for driving the bus by hand.
 
 <p align="center"><img src="media/video%20v1.0%20top.jpeg" alt="The 6845 video card V1.0 as built" width="360"></p>
 <p align="center"><em>The 6845 video card V1.0 as built, working in the machine since 2026-10-21.</em></p>
@@ -73,7 +77,7 @@ YACC1-D/
 │   ├── microcode/            ucode-generator2 (C) -> test.hex, the sequencer EEPROM image
 │   ├── monitor/  basic/      monitor.asm, basic.asm (+ candidates never burned)
 │   ├── rom/                  shipped/ (the image to burn and what is burned), builds/, captured chips
-│   └── abi/                  BIOS vectors, variable and port map (still to be written)
+│   └── abi/                  BIOS vectors, variable and port map (README.md)
 ├── os/                       Y1/OS: y1os.asm + y1os.c, commands/ (C), commands-asm/ (asm.asm, basic.asm), lib_*.c,
 │                             man/, docs/, Makefile -> os/disk.img
 ├── software/                 host-side toolchain (runs on the Mac)
@@ -127,8 +131,8 @@ YACC1-D/
 | sequencer-memory | V2.1 + EEPROM adaptor | |
 | alu | V3.2 | |
 | register (index registers) | 1.1, two cards (R0-R3, R4-R7) | |
-| io | V1.1 | |
-| memory | v1.3 | **v2.0**: v1.3 + the CompactFlash interface on P8/P9, finished for fabrication |
+| io | V1.1 | **V1.2**: a data buffer and a DS12885 clock on P6/P7, 4 layers, on the next order |
+| memory | v2.0 (v1.3 + the CompactFlash interface on P8/P9; in the machine since 2026-11-09, in place of the v1.3) | |
 | video | V1.0 (6845 fitted 2026-10-21) | **V4.0** (VGA, `docs/cards/video-v4.md`) and **V1.4** (the v1.3 with a PS/2 keyboard), on the next order; v1.1-v1.3 and V4.1 designs before them |
 | cf | | v1.0, a separate CF card, superseded by memory v2.0 |
 | bus-tester | V1.1 (2016; a bench tool) | V3.1 (2020, never ordered) |
@@ -146,7 +150,8 @@ card V3.1 (built) and V3.2 (the template for new cards).
   diffs against the committed file; `make check` does it for all of them.
 - Every file is explained: `tools/audit_tree.py` must report 0 unexplained after every commit.
 - Files that came from YACCS are edited only with a dated entry in `tools/patched_files.txt`.
-- Third-party code and libraries are vendored under a folder that says so, with their licence.
+- Third-party code and libraries are vendored under a folder that says so, with their licence (the public copy leaves
+  out those whose licence does not let them be passed on: `tools/public/README.md`).
 - Third-party files that may not be republished (datasheets, papers, other people's programs) are not in this
   repository: they are at the same paths in the private `../private-resources/YACC1-D/`, and
   `tools/private_files.txt` lists the ones the tree audit looks for there.
@@ -158,7 +163,8 @@ card V3.1 (built) and V3.2 (the template for new cards).
 
 - Repo: `~/Developer/YACC1-D` on both Macs (out of iCloud Drive, which corrupts `.git`), on GitHub, no LFS.
 - History: started fresh (the first commit is the migration); the old `ksr/YACC1-2020` repo is not grafted in.
-- `archive/` is committed (about 186 MB), and so are the datasheets.
+- `archive/` is committed (about 186 MB). The datasheets were too, until 2026-11-20; they are in
+  `../private-resources/YACC1-D/` since (`docs/datasheets/README.md`).
 - Older board revisions that were built stay with their card under `eagle/deprecated/`;
   `archive/superseded-revisions/` holds designs never built and the old tree's snapshots.
 - Monitor and BASIC: the 2026 builds in `firmware/rom/shipped` are current; the 2021 `8afde21` build (ON/OFF, break-in)
@@ -167,4 +173,4 @@ card V3.1 (built) and V3.2 (the template for new cards).
   no longer needed.
 
 ---
-*Public copy: `CLAUDE.md` named in this document is kept in the private repository and not in this copy (`KEPT-PRIVATE.md` at the copy's root says why and where to get other people's work).*
+*Public copy: `CLAUDE.md`, `software/assembler/` named in this document are kept in the private repository and not in this copy (`KEPT-PRIVATE.md` at the copy's root says why and where to get other people's work).*

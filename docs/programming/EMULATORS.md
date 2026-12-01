@@ -42,6 +42,7 @@ Options (`print_usage`, `main`):
 | `-W` | log every CRTC register write on stderr (and writes to the latch's odd addresses) |
 | `-N` | no video card: $D000-$DFFF reads $FF, writes are lost (the monitor's "not found" path) |
 | `Y1VIDSTATE=FILE` | (environment, 2026-10-10, with `-V`) also save the card's state (CRTC registers, the 2K display RAM) for `tools/vidsim.py render`, which draws the picture; `Y1VID_R12READ=1` models a 6845 that reads R12/R13 back (Motorola's MC6845 does not: only R14-R17) |
+| `Y1VID_CARD=v1.4` | (environment, 2026-11-30, both emulators) which video card: `v1.0` (the default, the card in the machine: the latch at the odd addresses reads `Y1VID_LATCH`, default `FF`), `v1.3` (the latch's default `FB`: bit 2 = 0, DOTS open) or `v1.4` (the V1.3 with the PS/2 keyboard: the latch's default `F3`, bits 2 and 3 = 0, `F2` with DOTS fitted through `Y1VID_LATCH`; PD / PE are its PS/2 controller, keyboard only). `Y1VID_LATCH=HH` sets the latch's value. On a V1.4: `Y1VID_KEYS=TEXT` the keys the keyboard sends, in order (`\r \n \e \t \\ \xHH`); `Y1VID_KBD=stdin` makes the console input the keyboard (the UART receives nothing, and on the instruction-level emulator `BRDEV` branches so the ROM takes the machine's path); `Y1_CLOCK` the CPU clock for the PS/2 delays; `-W` also logs OUT PD, `-V` counts any IN PD / IN PE on a card without the keyboard. `software/videomodel.h`, `docs/programming/MONITOR.md` section 11, `tests/video/kbd.py` |
 | `Y1IO_CARD=v1.2` | (environment, 2026-11-20, both emulators) the I/O card V1.2 (designed, not built): its DS12885 real-time clock answers on P6 (the register number, write only; a read gives $FF) and P7 (the register's data), `software/rtcmodel.h`. The default, `v1.1`, is the card in the machine: nothing on those ports. `Y1RTC_TIME="2026-11-20 12:34:56"` starts the clock at that time and runs it on the emulated machine's clocks (`Y1_CLOCK` Hz, default 1 MHz), so a transcript repeats; without it the clock has the Mac's local time. `Y1RTC_NEW=1` is a chip never set (oscillator stopped, BCD, 12-hour). Not modelled: the -IRQ pin (JP8 is left off), SQW, daylight saving, the cell. `tests/io/rtc/run.py` (in `make check`) |
 | `-h` | usage |
 
@@ -147,8 +148,9 @@ million steps; the mechanical review's two-driver count went from 37 to 3.
 Both emulators include `software/videomodel.h`: the display RAM stays plain RAM at $D000-$D7FF (so the ROM's probe
 finds the card), the $D800-$DFFF half is the card's CRTC side (even addresses: the 6845's address register at A1 = 0,
 its data register at A1 = 1, as after the RS-to-A1 fix; R14-R17 read back as on Motorola's MC6845, R12/R13 too with
-`Y1VID_R12READ=1`, the rest read 0; odd addresses: the JP1
-latch, $FF). Until 2026-09-25 $D800-$DFFF was plain RAM on both. `tests/video/emu.py` drives the monitor's `V`
+`Y1VID_R12READ=1`, the rest read 0; odd addresses: the $D801
+latch, $FF on the V1.0 card, $FB on a V1.3, $F3 on a V1.4, or `Y1VID_LATCH`). Since 2026-11-30 `Y1VID_CARD=v1.4` adds
+the V1.4's PS/2 keyboard on PD / PE (section 2's options table; the same settings on y1ucemu, whose `-G` gate-level card refuses `v1.4`). Until 2026-09-25 $D800-$DFFF was plain RAM on both. `tests/video/emu.py` drives the monitor's `V`
 command and Y1/OS's `video` with `-V`/`-N`.
 
 ## 3b. The debugger: y1dbg (2026-10-11)

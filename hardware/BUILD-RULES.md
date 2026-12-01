@@ -110,7 +110,9 @@ boards carry `cottageworker.com`).
 |---|---|---|
 | Sequencer-logic V2.1l | 218 × 114 mm (lengthened) | `FABRICATED.md` |
 | Sequencer-memory | 114 × 152 mm, no bus connector | `BUS.md` |
-| Video V4.0 | 250 × 113.97 mm (not ordered) | video V4.0 JLCPCB order parameters |
+| Video V4.0 | 250 × 113.97 mm (not ordered; on the next order) | video V4.0 JLCPCB order parameters |
+| Video V1.4 | 220 × 113.97 mm (on the next order) | video V1.4 README, `pcb-check.ini` |
+| I/O V1.2 | 218 × 113.97 mm (on the next order) | I/O V1.2 README, `pcb-check.ini` |
 | Video V4.1 | 260 × 113.97 mm, six layers (the J5/J6 stack did not route on four); two 2x20 sockets mid-board for a second card | video V4.1 README |
 | Bus tester v3.1 | 114 × 178 mm, never built | `BUS.md` |
 | Bus jumpers (horizontal v3.0 / v3.2, vertical) | 231 × 70, 231 × 115 and 76 × 114 mm; obsolete, not fitted | `FABRICATED.md` |
@@ -127,10 +129,10 @@ boards carry `cottageworker.com`).
 
 ## 8. Where the files disagree (to sort out)
 
-1. **Memory v2.0 order status:** `KICAD.md` and `cards/memory/README.md` say not ordered; `FABRICATED.md`, the
-   memory v2.0 README and `CLAUDE.md` say ordered 2026-10-09.
-2. **Fab output folder:** `FABRICATED.md` names `hardware/fab/<card>/<rev>/`, which does not exist; the files are in
-   `eagle/<rev>/fab/`.
+1. **Memory v2.0 order status:** settled 2026-12-01: ordered 2026-10-09 and in the machine since 2026-11-09;
+   `KICAD.md`, `cards/memory/README.md` and the v2.0 README say so now, as `FABRICATED.md` does.
+2. **Fab output folder:** settled 2026-12-01: the files are in `eagle/<rev>/fab/` (a KiCad board's order zip beside
+   the board), and `FABRICATED.md` says so now (it named `hardware/fab/<card>/<rev>/`, which never existed).
 3. **Power pins:** `BUS.md` says "three outermost pins of each row are GND, next three VCC"; the pinout and the
    netlist have one GND and one VCC at each end of each row (12 pins in all).
 4. **Signal count:** `BUS.md` says 84 signals in one place and 86 signal pins in another; the mechanical pass (`hardware/reviews/mechanical-2026-09-21.md`) counts 86.

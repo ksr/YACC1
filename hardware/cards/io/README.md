@@ -3,7 +3,8 @@
 16 I/O ports (IO-ADDR[0..3], -IO-RD/-IO-WR): 16550-style UART behind P0/P1, switch/LED port, LCD, TIL311
 displays. Port map in `firmware/abi/`.
 
-- `kicad/v1.2/` – **V1.2, designed and routed 2026-11-18, not ordered**: V1.1 to software, with a data buffer, a
+- `kicad/v1.2/` – **V1.2, designed and routed 2026-11-18 (routed again 2026-11-23 without the TTL header, the copper
+  rings removed 2026-11-27), not ordered; on the next PCB order**: V1.1 to software, with a data buffer, a
   DS12885 clock on ports 6 and 7, the DB9 at the top edge and the panel under it; 218 mm, four
   layers. `io12_netlist.py` is the circuit, `gen_io12.py` and `build.sh` make the schematic, the board and the
   order's files; its `README.md` has the build and the checks, `docs/cards/io.md` section 8 the changes.

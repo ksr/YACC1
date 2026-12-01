@@ -41,7 +41,7 @@ marked power); pcb-check runs with `--layers 6`.
 
 ## State
 
-The schematic equals the netlist (268 nets) as it was before the 6845's change (2026-11-24). **Routed 2026-11-26 on six
+The schematic equals the netlist (268 nets), the 6845's change of 2026-11-24 included (all committed together, `54cb0e78`). **Routed 2026-11-26 on six
 layers** (`build.sh`, four orders, optimised; order 1 kept): every connection made, 259 vias, 28.2 m of track, no copper
 DRC error, `build.sh: ALL CHECKS PASS`; pcb-check `--layers 6`: no failures, 1 warning (`BACKLOG.md`, "Video V4.1").
 The board, the drawn files, `reports/`, `gerbers/` and the zip are committed. Not ordered.

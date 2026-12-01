@@ -23,10 +23,11 @@ emulators run it), `BACKLOG.md`.
   d2d7b027e7c6951d7dd93412a8fd9cd8, CF driver on P8/P9), burned 2026-09-23, and before that the 2021 build (git
   ff7d85a), captured 2026-09-18 as `firmware/rom/eprom-captured-2026-09-18.bin/.hex`, byte-identical to the 2021
   sources.
-- **In the tree** (`firmware/rom/shipped/rom`, since 2026-10-22): `ROM 2026-10-22`, **not burned** — `ROM 2026-10-21`
-  plus `vmode`, the screen geometry read from the video card's latch at $D801 (section 11); the routines after the
-  video driver moved, the vectors did not (MD5 in `firmware/rom/README.md`). Before burning it, fit a jumper on the
-  video card's JP1 pins 3-4.
+- **In the tree** (`firmware/rom/shipped/rom`, since 2026-11-30): `ROM 2026-11-30`, **not burned** — `ROM 2026-10-21`
+  plus `vmode`, the screen geometry read from the video card's latch at $D801 (from `ROM 2026-10-22`, never burned),
+  and `kbst`, the video card V1.4's PS/2 keyboard as console input (section 11); the routines after the video driver
+  moved, the vectors did not (MD5 in `firmware/rom/README.md`). Before burning it, fit a jumper on the video card's
+  JP1 pins 3-4.
 - **The 2026-09-23 build** (`git show 65851b0:firmware/rom/shipped/rom`): the 2026-09-22 rebuild of `monitor.asm` — the `G` command
   fixed (`JSRUR R7` instead of `BRVR R7`), the T-menu bench tests removed (1,062 bytes), the CompactFlash driver, the
   `O` boot command, four new BIOS vectors and two new variable areas — plus, on 2026-09-23, `uartinne` (console
@@ -35,7 +36,7 @@ emulators run it), `BACKLOG.md`.
   (`monitor.lst`). A `ROM 2026-09-23B` rebuild (CF driver and `O` on P4/P5, for an I/O card v2.0) was made on
   2026-09-23 evening and withdrawn on 2026-09-24 without being burned (`firmware/rom/README.md`).
 
-`tests/memory/rom_verify.py` and `memory_status.py` compare the chip with the tree's image, so until `ROM 2026-10-22`
+`tests/memory/rom_verify.py` and `memory_status.py` compare the chip with the tree's image, so until `ROM 2026-11-30`
 is burned they report differences (`memory_status.py` takes the burned image with `--rom`, `firmware/rom/README.md`); a chip still holding the 2021 build
 differs in the monitor half.
 
@@ -51,8 +52,8 @@ differs in the monitor half.
 4a. (2026-09-25) `JSR vidreset`: mirroring and the CRTC cursor off, the video cursor home, the $D000 probe
    (`VIDPRES`); with `VIDAUTO` = 1 also the CRTC table, a clear and mirroring on (section 11). `VIDAUTO` is 0: the
    card is only probed.
-5. `JSR lblink` (a long LED blink), the banner `hello` → `YACC 2020: HELLO WORLD  ROM 2026-10-22` (upper-cased by
-   the assembler, see [ASSEMBLER.md](ASSEMBLER.md) quirk 1; `ROM 2026-10-21` on the chip, `ROM 2026-10-22` in the tree), then `VIDEO CARD FOUND` when the probe found the card,
+5. `JSR lblink` (a long LED blink), the banner `hello` → `YACC 2020: HELLO WORLD  ROM 2026-11-30` (upper-cased by
+   the assembler, see [ASSEMBLER.md](ASSEMBLER.md) quirk 1; `ROM 2026-10-21` on the chip, `ROM 2026-11-30` in the tree), then `VIDEO CARD FOUND` when the probe found the card,
    `JSR basic_cold` (initialise the BASIC interpreter: it clears the token buffer at $1000).
 6. Proof of life: `showaddr`/`show16` of the first 16 ROM bytes at $F000, `showregs`, then the address of `tttt`
    (the start-up test entry) printed as `F060:`.
@@ -289,15 +290,15 @@ latches bits 0-5 (a 64-glyph character EPROM) and bit 7 (inverse); the driver st
 (`firmware/video/chargen-remapped.bin`, burned 2026-10-20) is such a set. The columns times 23 must be a multiple of 8
 (the scroll moves 8 bytes a pass) and at most 2,040: 64 x 24 and 80 x 24 both qualify.
 
-**The card's geometry** (`vmode`, 2026-10-22, from `ROM 2026-10-22`): the probe then reads the JP1 latch at
+**The card's geometry** (`vmode`, 2026-10-22, from `ROM 2026-10-22`): the probe then reads the latch at
 `VLATCH` ($D801, read only - a write fights the latch) and sets `VCOLSV` ($0FF8), `VSCRLN` ($0FF9) and the CRTC's
-R0..R3 for `V I` (R4..R15 are common, `vcrtab`). Bit 2 is the card ID, bit 0 a V1.3 card's DOTS jumper:
+R0..R3 for `V I` (R4..R15 are common, `vcrtab`). Bit 2 is the card ID, bit 0 a V1.3 or V1.4 card's DOTS jumper (a V1.4 reads the same rows: its bit 3 = 0 is the keyboard's, below):
 
 | $D801 bit 2 | bit 0 | Card | Screen, CRTC R0..R3 |
 |---|---|---|---|
 | 1 | either | V1.0-V1.2 (the card in the machine: a jumper on JP1 3-4 holds bit 2 high) | 80 x 24, 116, 80, 94, 9 (11.0592 MHz, 6 dots) |
-| 0 | 1 | V1.3, DOTS open | 80 x 24, 126, 80, 98, 10 (12 MHz, 6 dots, 15.75 kHz) |
-| 0 | 0 | V1.3, DOTS fitted | 64 x 24, 94, 64, 75, 8 (12 MHz, 8 dots, 15.79 kHz) |
+| 0 | 1 | V1.3 or V1.4, DOTS open | 80 x 24, 126, 80, 98, 10 (12 MHz, 6 dots, 15.75 kHz) |
+| 0 | 0 | V1.3 or V1.4, DOTS fitted | 64 x 24, 94, 64, 75, 8 (12 MHz, 8 dots, 15.79 kHz) |
 
 `V P` and `V I` read the latch again; `V S` ends with `COLS` and the width in hex (50 or 40). Every use of the width
 in the driver (wrap, line feed, scroll, `V W`'s column check, `V D`'s rows) reads `VCOLSV`. The emulators' latch is

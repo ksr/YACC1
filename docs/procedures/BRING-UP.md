@@ -231,9 +231,11 @@ From `firmware/rom/README.md`, `firmware/abi/README.md`, and a byte comparison o
 
 - The image to burn is **`firmware/rom/shipped/rom.bin`**: 8,192 bytes, offset 0 = $E000; BASIC (`firmware/basic/basic.img`) at
   $E000, the monitor (`firmware/monitor/monitor.img`) at $F000; bytes the sources never write are $FF like a blank part.
-  **Since 2026-10-22: MD5 `ffee916318157f829a75cba09e6b2139`, `ROM 2026-10-22` (the video geometry read from the card's
-  latch at $D801) — not burned yet; before burning it, fit a jumper on the video card's JP1 pins 3-4 (latch bit 2 held
-  high = the V1.0-V1.2 card; `firmware/rom/README.md`).** Before it, `ROM 2026-10-21` (MD5
+  **Since 2026-11-30: MD5 `a213faebcfd5a4015b974dbe2c4abbbe`, `ROM 2026-11-30` (the video geometry read from the card's
+  latch at $D801, and the console input from the video card V1.4's PS/2 keyboard on PD / PE when a V1.4 is found) — not
+  burned yet; before burning it, fit a jumper on the video card's JP1 pins 3-4 (latch bit 2 held high = the V1.0-V1.2
+  card, which also keeps the keyboard test off; `firmware/rom/README.md`).** Before it, `ROM 2026-10-22` (MD5
+  `ffee916318157f829a75cba09e6b2139`, the geometry alone), never burned, and `ROM 2026-10-21` (MD5
   `68b584fc04885ac6abbfc26a96548696`, the CRTC table for the 11.0592 MHz crystal, 80 x 24): the chip in the machine. The
   earlier builds (`ROM 2026-09-23` with the `:` loader, `2026-09-25` with the video unit, `2026-10-07` with BASIC's line
   input fixed) are listed in `firmware/rom/README.md`. Programmer: the TL866II+/T48 with `minipro`; the chip is an Atmel
@@ -250,7 +252,7 @@ From `firmware/rom/README.md`, `firmware/abi/README.md`, and a byte comparison o
   the `T` menu tests are gone; the CompactFlash driver and the `O` boot command are in; the `:` Intel-hex loader
   (section 6a) and a no-echo console vector are in; the banner ends with the build date, `ROM 2026-09-23`. (A `ROM 2026-09-23B` rebuild, CF on P4/P5, was made that
   evening and withdrawn on 2026-09-24 without being burned; the tree's image is the burned build again.)
-- **How to tell which build a chip holds**: the banner at power-up ends with the build date: `ROM 2026-10-22` on the
+- **How to tell which build a chip holds**: the banner at power-up ends with the build date: `ROM 2026-11-30` on the
   tree's build, `ROM 2026-10-21` on the chip in the machine (from `ROM 2026-09-25` on, then `VIDEO CARD FOUND` when the
   video card answers; the 2021 chip and the 2026-09-22 build print `YACC 2020: HELLO WORLD` alone). Without a console, read back two bytes with
   the programmer or `busdrv.py`:
@@ -268,7 +270,7 @@ From `firmware/rom/README.md`, `firmware/abi/README.md`, and a byte comparison o
   `bus-driver` tester firmware, blocks-2): it reads $E000-$FFFF through the bus tester and diffs against the image
   `tools/romimage.py` assembles from `basic.img` + `monitor.img`, i.e. the tree's build. A chip holding an older build
   differs where the builds differ - expected, not a fault: on 2026-11-09 `memory_status.py` reported the chip identical
-  to `ROM 2026-10-21`, and `memory_full_test.py`'s ROM lines, which compare the tree's unburned `ROM 2026-10-22`, differed
+  to `ROM 2026-10-21`, and `memory_full_test.py`'s ROM lines, which compared the tree's unburned build of the time, `ROM 2026-10-22`, differed
   only there (`tests/memory/full-run-2026-11-09-2211-v2.0.log`, `MACHINE.md`).
 - Compiled programs for the **old** chip need `y1cc.py --vector` (a first word for `BRVR` to jump through); for the new one
   `G3000` calls `main` directly (`software/emulator/README.md`, `MACHINE.md`).

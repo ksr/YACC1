@@ -66,7 +66,7 @@ Ports 6 and 7 are the clock's: the control and the data port must not be set the
 
 ## The circuit's own checks
 
-`python3 io12_netlist.py` (in `make check`): 89 parts, 15 ICs, 129 nets.
+`python3 io12_netlist.py` (in `make check`): 86 parts, 15 ICs, 127 nets (89 parts and 129 nets until 2026-11-23, when J2, JP2 and R12 were removed).
 
 - `check()`: every pin on a net or listed as open, no pin on two nets, no net with one pin, no two outputs on a net,
   an output on every net of ICs, a capacitor for every IC.
@@ -79,7 +79,7 @@ Ports 6 and 7 are the clock's: the control and the data port must not be set the
 ## The schematic
 
 `gen_io12.py sch` (KiCad's Python; node and elkjs in `tools/kicad`) draws `io-v1.2.kicad_sch`, the root, and six
-sheets. KiCad's own netlist of it equals `io12_netlist.py` net for net (129 nets), and its electrical rules check
+sheets. KiCad's own netlist of it equals `io12_netlist.py` net for net (129 nets then, 127 since 2026-11-23), and its electrical rules check
 finds nothing (`reports/netlist.net`, `reports/erc.json`, `reports/io-v1.2-schematic.pdf`).
 
 | Sheet | What is on it |
@@ -95,7 +95,7 @@ Local symbols (`io-v1.2-local.kicad_sym`): the DS12885, the TIL311, the LCD modu
 
 ## The board: 218 mm, placed and routed
 
-Four layers: signals on the front and the back, In1.Cu a GND plane, In2.Cu a VCC plane. 89 parts.
+Four layers: signals on the front and the back, In1.Cu a GND plane, In2.Cu a VCC plane. 86 parts (89 until 2026-11-23).
 
 **The footprints of the parts whose fit matters are the built V1.1 card's own** (`../v1.1/io-v1.1-eagle.pretty`),
 copied into `io-v1.2-local.pretty` with a body outline and a courtyard: the DB9 (pin rows 2.84 mm apart, 10.17 mm

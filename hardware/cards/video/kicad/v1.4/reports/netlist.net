@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "hardware/cards/video/kicad/v1.4/video-v1.4.kicad_sch")
-		(date "2026-11-30T21:49:03")
+		(date "2026-12-01T08:16:11")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -3223,79 +3223,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "X2")
-			(value "TTL 5151")
-			(footprint "video-v1.4-local:F09HP")
-			(description "TTL video: 7 video, 8 HSYNC, 9 VSYNC, 1 GND")
-			(fields
-				(field
-					(name "Footprint") "video-v1.4-local:F09HP")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "TTL video: 7 video, 8 HSYNC, 9 VSYNC, 1 GND")
-			)
-			(libsource
-				(lib "video-v1.4-local")
-				(part "DE9_SHIELD")
-				(description "DE-9 female, right angle, with its two shell (mounting) tags G1/G2")
-			)
-			(property
-				(name "Sheetname")
-				(value "Video out")
-			)
-			(property
-				(name "Sheetfile")
-				(value "video-v1.4-video.kicad_sch")
-			)
-			(sheetpath
-				(names "/Video out/")
-				(tstamps "/338b906e-9644-5a7a-9392-31807749bfb1/")
-			)
-			(tstamps "ce259791-1901-585e-8491-360bea09ef11")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "G1")
-						)
-						(pin
-							(num "G2")
 						)
 					)
 				)
@@ -9836,82 +9763,6 @@
 		)
 		(libpart
 			(lib "video-v1.4-local")
-			(part "DE9_SHIELD")
-			(description "DE-9 female, right angle, with its two shell (mounting) tags G1/G2")
-			(fields
-				(field
-					(name "Reference") "X")
-				(field
-					(name "Value") "DE9_SHIELD")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "DE-9 female, right angle, with its two shell (mounting) tags G1/G2")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "4")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "5")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "6")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "7")
-					(type "passive")
-				)
-				(pin
-					(num "8")
-					(name "8")
-					(type "passive")
-				)
-				(pin
-					(num "9")
-					(name "9")
-					(type "passive")
-				)
-				(pin
-					(num "G1")
-					(name "SHELL")
-					(type "passive")
-				)
-				(pin
-					(num "G2")
-					(name "SHELL")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "video-v1.4-local")
 			(part "EPROM_2732")
 			(description "2732 4K x 8 EPROM, DIP-24 600 mil")
 			(fields
@@ -12805,12 +12656,6 @@
 				(pin "3")
 				(pintype "input")
 			)
-			(node
-				(ref "X2")
-				(pin "9")
-				(pinfunction "9_9")
-				(pintype "passive")
-			)
 		)
 		(net
 			(code "110")
@@ -12826,12 +12671,6 @@
 				(ref "IC27")
 				(pin "5")
 				(pintype "input")
-			)
-			(node
-				(ref "X2")
-				(pin "8")
-				(pinfunction "8_8")
-				(pintype "passive")
 			)
 		)
 		(net
@@ -12892,12 +12731,6 @@
 			(node
 				(ref "R11")
 				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "X2")
-				(pin "7")
-				(pinfunction "7_7")
 				(pintype "passive")
 			)
 		)
@@ -14170,24 +14003,6 @@
 				(ref "X1")
 				(pin "C32")
 				(pinfunction "GND_C32")
-				(pintype "passive")
-			)
-			(node
-				(ref "X2")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "X2")
-				(pin "G1")
-				(pinfunction "SHELL_G1")
-				(pintype "passive")
-			)
-			(node
-				(ref "X2")
-				(pin "G2")
-				(pinfunction "SHELL_G2")
 				(pintype "passive")
 			)
 		)
@@ -15596,61 +15411,6 @@
 				(ref "X1")
 				(pin "C27")
 				(pinfunction "OUT_C27")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "237")
-			(name "unconnected-(X2-Pad2)")
-			(class "Default")
-			(node
-				(ref "X2")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "238")
-			(name "unconnected-(X2-Pad3)")
-			(class "Default")
-			(node
-				(ref "X2")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "239")
-			(name "unconnected-(X2-Pad4)")
-			(class "Default")
-			(node
-				(ref "X2")
-				(pin "4")
-				(pinfunction "4_4")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "240")
-			(name "unconnected-(X2-Pad5)")
-			(class "Default")
-			(node
-				(ref "X2")
-				(pin "5")
-				(pinfunction "5_5")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "241")
-			(name "unconnected-(X2-Pad6)")
-			(class "Default")
-			(node
-				(ref "X2")
-				(pin "6")
-				(pinfunction "6_6")
 				(pintype "passive+no_connect")
 			)
 		)

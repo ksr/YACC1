@@ -1,6 +1,6 @@
 # docs/datasheets (third-party)
 
-The datasheets are other makers' documents, so since 2026-11-20 they are kept out of this public repository, in the
+The datasheets are other makers' documents, so since 2026-11-20 they are kept out of this repository and its public copy, in the
 private `../private-resources/YACC1-D/docs/datasheets/` beside it, under the same file names: a mention such as
 `docs/datasheets/74245.pdf` in these docs is that folder's `74245.pdf`. The makers publish their own copies. This
 README stays to say what the folder holds.

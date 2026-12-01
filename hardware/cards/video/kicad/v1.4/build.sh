@@ -21,7 +21,7 @@
 # check; one Freerouting run per DSN component order (SEEDS, in parallel; Power = GND/VCC not routed: -inc Power), each
 # imported and DRC'd; the best kept (fewest unrouted, then fewest vias, then shortest) and its planes made one piece
 # each (gen_v14.py planes); the reports (netlist, ERC, DRC with schematic parity, schematic PDF, the placement drawing,
-# renders, netlist proof, BOM); gen_v14.py verify; and, when every check has passed, the order's files (gen_v14.py
+# renders, the 1:1 print, netlist proof, BOM); gen_v14.py verify; and, when every check has passed, the order's files (gen_v14.py
 # fab: gerbers/ and the zip that pcb-check reads). Needs KiCad 10 and Freerouting 1.9 (FRJAR, default
 # ~/freerouting/freerouting.jar; it opens a window for each run while it works).
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -151,6 +151,9 @@ echo "== 3  reports =="
 python3 ../../../../../tools/models/fit_ps2.py "$P.kicad_pcb" --side top --width 2400 --height 1200 --zoom 1.9 -o "$R/$P-top.png" >/dev/null 2>&1
 python3 ../../../../../tools/models/fit_ps2.py "$P.kicad_pcb" --side bottom --width 2400 --height 1200 --zoom 1.9 -o "$R/$P-bottom.png" >/dev/null 2>&1
 "$PYK" gen_v14.py drawing "$P.kicad_pcb" 2>&1 | q
+# the 1:1 check print, US Letter: the board's own silkscreen, pads, holes and bodies (to lay the MD-60SM and the RCA on)
+{ run "$PYK" gen_v14.py geom "$P.kicad_pcb" "$TMP/geom.json" && python3 print_1to1.py "$TMP/geom.json" "$P-1to1.pdf"; } ||
+  { rm -f "$P-1to1.pdf"; echo "  1:1 print: NOT made (reportlab in the system python3?)"; }   # none, rather than another board's
 "$PYK" gen_v14.py bom 2>&1 | q
 python3 ../../../../../tools/kicad/compare_netlists.py "$R/netlist.net" "$P.kicad_pcb" > "$R/netlist-compare.txt"
 tail -1 "$R/netlist-compare.txt"

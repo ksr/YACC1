@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-30T21:49:33",
+    "date": "2026-12-01T08:16:49",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -177,52 +177,6 @@
             "type": "silk_edge_clearance"
         },
         {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "Segment on Edge.Cuts",
-                    "pos": {
-                        "x": 237.747,
-                        "y": 10.025
-                    },
-                    "uuid": "a7792cbf-0749-47e7-9aae-86ab4126785b"
-                },
-                {
-                    "description": "Segment of X2 on F.Silkscreen",
-                    "pos": {
-                        "x": 237.361,
-                        "y": 20.617
-                    },
-                    "uuid": "b9b8dbd8-59a9-4c8c-bfb2-62da7f79ff81"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
-        {
-            "description": "Silkscreen clipped by board edge",
-            "items": [
-                {
-                    "description": "Segment on Edge.Cuts",
-                    "pos": {
-                        "x": 237.747,
-                        "y": 10.025
-                    },
-                    "uuid": "a7792cbf-0749-47e7-9aae-86ab4126785b"
-                },
-                {
-                    "description": "Segment of X2 on F.Silkscreen",
-                    "pos": {
-                        "x": 237.361,
-                        "y": 36.873
-                    },
-                    "uuid": "c88d8e28-09d9-4457-bc80-79b486e37a59"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_edge_clearance"
-        },
-        {
             "description": "Footprint 'FABC96R' does not match copy in library 'blank-card-v3.2-eagle'",
             "items": [
                 {
@@ -278,52 +232,6 @@
                         "y": 22.3886
                     },
                     "uuid": "423dd6b5-1d64-407e-9f1a-319bfadefc59"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Circle of X2 on F.Silkscreen",
-                    "pos": {
-                        "x": 225.042,
-                        "y": 16.2228
-                    },
-                    "uuid": "242800c2-4f37-46c7-86f0-936e23f9e157"
-                },
-                {
-                    "description": "PTH pad G1 [GND] of X2",
-                    "pos": {
-                        "x": 225.042,
-                        "y": 16.2228
-                    },
-                    "uuid": "61820033-6899-4bf5-9f8e-39a535b4d7ce"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Circle of X2 on F.Silkscreen",
-                    "pos": {
-                        "x": 225.042,
-                        "y": 41.2672
-                    },
-                    "uuid": "af8abee4-ccb4-405a-959a-5c859e141e89"
-                },
-                {
-                    "description": "PTH pad G2 [GND] of X2",
-                    "pos": {
-                        "x": 225.042,
-                        "y": 41.2672
-                    },
-                    "uuid": "32997d96-bb85-4942-93d2-a7570bdb84ec"
                 }
             ],
             "severity": "warning",

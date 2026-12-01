@@ -19,9 +19,11 @@ ordered): 6 or 8 dots a character chosen by one jumper (DOTS, JP2: 80 x 24 or 64
 in one EPROM, the mode readable at `$D801` bit 0, the card ID on bit 2 = 0: latch 3D tied low; the card in the
 machine reads bit 2 = 1 through a jumper on JP1 3-4; `ROM 2026-10-22` picks its geometry from them), on a new 4-layer board (In1 GND plane, In2 VCC plane) routed from
 scratch (`kicad/v1.3/README.md`, `build.sh`). **V1.4** (2026-11-30, not ordered; on the next PCB order): the V1.3 with a PS/2 keyboard, the V4.0's PS/2 section
-(ATmega328P, `embedded/video-ps2`) on I/O ports PD / PE, keyboard only, polled (the INT-EN jumper JP3 fitted off); JP1
-latch bit 3 = 0 says a keyboard is there, and `ROM 2026-11-30` (not burned) reads it; 220 x 114 mm, 4 layers, routed,
-the pre-order check without a failure (`kicad/v1.4/README.md`). It is never in the machine with a V4: both answer at
+(ATmega328P, `embedded/video-ps2`) on I/O ports PD / PE, keyboard only, polled (the INT-EN jumper JP3 fitted off). It
+has no JP1 (removed 2026-11-30): the $D801 latch's bit 3 is tied to GND and says a keyboard is there, its free inputs
+(bits 1, 4-7) are tied to VCC, so it reads $F3 (DOTS open) or $F2 (fitted), and `ROM 2026-11-30` (not burned) reads it.
+It has no DB9 either (X2 removed 2026-12-01): its video output is the RCA, J3 `COMPOSITE`. JP2 reads `DOTS: ON=8` /
+`OFF=6`; 220 x 114 mm, 4 layers, routed, the pre-order check without a failure (`kicad/v1.4/README.md`). It is never in the machine with a V4: both answer at
 $D000 and both decode PD / PE. **V4.0** (not ordered; on the next PCB order: the V4.1 took its place 2026-11-24, and
 the V4.0 is back since 2026-11-29): the 6845 on VGA, 80 x 25
 characters of 8 x 16 dots and a 640 x 400 graphics layer behind the window $D800-$DFFF, every register on I/O ports

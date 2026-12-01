@@ -339,7 +339,7 @@ How the card was proven (all through the Bus Test Card, `docs/cards/bus-tester.m
    check); reads $F000 to release the remap; write/read spots in low RAM; classifies every 4K block above $8000.
 2. `tests/memory/rom_verify.py` (~30 s): every byte of $E000-$FFFF against the image `tools/romimage.py` builds from
    `firmware/basic/basic.img` + `firmware/monitor/monitor.img`, the tree's image. The chip holds `ROM 2026-10-21` and
-   the tree's image is `ROM 2026-10-22` (not burned), so it reports the bytes where the two differ (MACHINE.md).
+   the tree's image is `ROM 2026-11-30` (not burned), so it reports the bytes where the two differ (MACHINE.md).
 3. `tests/memory/memory_full_test.py` (~16 min with the blocks-1 tester firmware): ROM, address-line independence
    (a unique byte at $0000 and at every 1<<n), two full RAM sweeps written and verified in separate passes (retention),
    the video RAM, ROM again, $D800-$DFFF silent. Result 2026-09-21: 14/14 PASS

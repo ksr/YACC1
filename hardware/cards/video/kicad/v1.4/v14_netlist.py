@@ -18,7 +18,9 @@ Changed in the V1.3 part (CHANGES, and v13_compare() proves that nothing else di
   * JP1 removed (2026-11-30): the latch's free inputs, bit 1 (IC2 pin 4) and bits 4-7 (pins 13, 14, 17, 18), went to
     the 2x7 header for nothing to read; they are tied to VCC (a 74LS input straight to VCC, as the latch's LE, pin 11,
     already is), so they read 1 as they did with JP1 bare. JP1 is V13_REMOVED: v13_compare() allows its pins to be gone;
-  * the DB9's two shell tags X2 G1 / G2 on GND (V1.3's Eagle symbol had no pins for them; as on the V2.0 design);
+  * X2 removed (2026-12-01): the DB9, V1.3's TTL video output (7 video, 8 HSYNC, 9 VSYNC, 1 GND). Its three signal
+    nets keep their other pins and still feed the RCA, J3 (N$82 VSYNC IC17.40-IC27.3, N$83 HSYNC IC17.39-IC27.5,
+    N$86 video IC27.2-R11.2); X2 is V13_REMOVED, as JP1;
   * a bypass capacitor for IC2 (C30): V1.3 has fourteen 100 nF for its fifteen ICs;
   * the latch IC2 drives the bus only in a read (2026-11-30; the V1 card's review, finding 6.4): its -OC (pin 1) is
     LATCHOE# = N$16 OR -MEM-RD (IC30/D, the decode's spare OR gate). N$16 stays as V1.3 has it - IC27/E's open
@@ -98,7 +100,6 @@ PARTS = {
              "fitted = 0: 5-6 only = the $D000 block"),
     "SV4":  ("DOTCLK", "Connector_Generic:Conn_01x03", FP_H % 3, "1-2: the crystal, 2-3: half of it"),
     "JP2":  ("DOTS", "Connector_Generic:Conn_01x02", FP_H % 2, "fitted: 8 dots (64 x 24), open: 6 (80 x 24)"),
-    "X2":   ("TTL 5151", LOCAL + ":DE9_SHIELD", LOCAL + ":F09HP", "TTL video: 7 video, 8 HSYNC, 9 VSYNC, 1 GND"),
     "J3":  ("COMPOSITE", LOCAL + ":RCA", LOCAL + ":RCA", "composite: video and sync"),
     "C16":  ("47u 16V", "Device:C_Polarized", "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm", "bulk"),
     # --- the port decode (as the V4.0's, PD and PE only)
@@ -143,12 +144,13 @@ for _cap, _ic in DECOUPLE.items():
 NIC = 24
 V13_PARTS = {"X1", "IC1", "IC2", "IC15", "IC17", "IC18", "IC19", "IC20", "IC21", "IC22", "IC23", "IC24", "IC25", "IC26",
              "IC27", "IC28", "Q2", "R2", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "LED1", "RN2", "SV3",
-             "SV4", "JP2", "X2", "J3", "C16", "C3"} | {"C%d" % n for n in range(17, 30)}
-V13_REMOVED = {"JP1"}            # V1.3's parts not on V1.4 (2026-11-30: JP1, the latch's free inputs; IC2's pins on VCC)
+             "SV4", "JP2", "J3", "C16", "C3"} | {"C%d" % n for n in range(17, 30)}
+V13_REMOVED = {"JP1", "X2"}      # V1.3's parts not on V1.4 (2026-11-30: JP1, the latch's free inputs, IC2's pins on VCC;
+                                 # 2026-12-01: X2, the DB9, its nets kept for the RCA)
 
 # every pin a part has, for check(): DIP pins by number, the others by name
 PINS = {"X1": ["%s%d" % (r, n) for r in "ABC" for n in range(1, 33)],
-        "X2": [str(n) for n in range(1, 10)] + ["G1", "G2"], "J3": ["C1", "S1", "S2", "S3"],
+        "J3": ["C1", "S1", "S2", "S3"],
         "J2": ["1", "2", "3", "4", "5", "6", "S"], "RN2": [str(n) for n in range(1, 6)],
         "SV3": [str(n) for n in range(1, 9)]}
 for _ref, (_val, _sym, _fp, _note) in PARTS.items():
@@ -298,7 +300,7 @@ V13_NETS = [
 ]
 # V1.3's pins left open (its "unconnected-" nets); its bus pins of one pin each are open too (_X1_USED, below)
 V13_OPEN = {"IC15": [22], "IC17": [16, 17, 34, 35], "IC18": [5, 7], "IC21": [8, 9, 11], "IC22": [3, 6, 11, 14],
-            "IC26": [11], "IC27": [12], "IC28": [11, 13, 14], "X2": [2, 3, 4, 5, 6]}
+            "IC26": [11], "IC27": [12], "IC28": [11, 13, 14]}
 
 # ---- the changes to the V1.3 part (the only differences v13_compare() allows) -----------------------------------------
 # (ref, pin): (V1.3's net, V1.4's net; None = open)
@@ -309,8 +311,6 @@ CHANGES = {
     ("IC2", "14"): ("N$9", "VCC"),
     ("IC2", "17"): ("N$8", "VCC"),
     ("IC2", "18"): ("N$7", "VCC"),
-    ("X2", "G1"): (None, "GND"),              # the DB9's shell tags (no pins on V1.3's Eagle symbol)
-    ("X2", "G2"): (None, "GND"),
     ("IC2", "1"): ("N$16", "LATCHOE#"),       # the latch's -OC: N$16 OR -MEM-RD (IC30/D), on in a read only
 }
 # pins V1.3's Eagle symbols did not draw: open here, as they were there (the 74LS90's two NC pins)
@@ -479,8 +479,6 @@ BUY = {
     "Q2": "12 MHz, HC-49/U",
     "RN2": "10k x4 BUSSED, pin 1 common, 5-pin SIP; not an isolated network",
     "C16": "47 uF electrolytic, 16 V or more, radial 6.3 mm, 2.5 mm pitch (V1.3: 10 uF)",
-    "X2": "DE-9 female, right-angle PCB mount: the V1.0 card's part, or check a new one's pin pitch first - the F09HP "
-          "footprint is 2.74 mm pitch, 2.54 mm between rows (most DE-9s 2.77 / 2.84 mm)",
     "J3": "RCA jack, right-angle PCB mount: the V1.0 card's part (the footprint is V1.0's)",
 }
 for _r, _p in PARTS.items():

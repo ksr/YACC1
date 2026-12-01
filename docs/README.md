@@ -11,6 +11,6 @@ Start with `system/ARCHITECTURE.md`; `DOC-PLAN.md` says how the 2026-09-23 docum
 | `bom/` | GENERATED bills of material per board and consolidated (`make bom`, `tools/gen_bom.py`) |
 | `procedures/` | `BRING-UP.md` (the bench book, 2026-09-23), `TESTING.md` (every test and what it proves), bus tester command reference (PDF), system build notes |
 | `history/` | the 2021 repo front page and status, the PCB folder readme, 2017–2020 design notes, verbatim |
-| `datasheets/` | third-party datasheets used by the designs (28 files, ~19 MB; committed as decided) |
+| `datasheets/` | the list of third-party datasheets used by the designs; the PDFs are in `../private-resources/YACC1-D/` since 2026-11-20 (`datasheets/README.md`) |
 | `references/` | external papers |
 | `../media/` | photos of the built cards and the system |

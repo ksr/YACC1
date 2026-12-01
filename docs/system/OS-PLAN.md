@@ -29,7 +29,9 @@ was never built and was removed on 2026-11-18.
    **Note 2026-11-26:** the built card V1.0 got the RS-to-A1 fix with the 6845 on 2026-10-21 (6845 at $D800/$D802,
    `docs/system/MACHINE.md`). The video card v2 was removed on 2026-11-18, never built; the next video card is the
    V4 (`docs/cards/video-v4.md`), which puts its registers on PA-PF.
-3. **Port map** (16 ports, IO-ADDR0..3, strobes -IO-RD/-IO-WR; `yacc1.def` had `P8=9`, fixed 2026-09-22):
+3. **Port map** (16 ports, IO-ADDR0..3, strobes -IO-RD/-IO-WR; `yacc1.def` had `P8=9`, fixed 2026-09-22). The "Proposed"
+   column is the 2026-09 plan; PA-PF as they are now are in the note below the table and in
+   `docs/programming/IO-PORTS.md`:
 
    | Port | Today | Proposed |
    |---|---|---|

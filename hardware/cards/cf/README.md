@@ -1,8 +1,9 @@
 # CF card (YACC1 CompactFlash interface)
 
 **Plan 2026-09-24:** the v1.0 card below is not going to be built as a card of its own. Its circuit, decode on P8/P9
-unchanged and still I/O-mapped, is to be designed onto the **memory card**, which has more room (not designed yet;
-`docs/cards/cf.md` section 0). The v1.0 files stay as the reference circuit.
+unchanged and still I/O-mapped, went onto the **memory card**, which has more room: memory v2.0
+(`../memory/kicad/v2.0/`), built and in the machine since 2026-11-09, with Y1/OS booting from its CF disk
+(`docs/cards/cf.md` section 0). The v1.0 files stay as the reference circuit.
 
 A CompactFlash card for the YACC1 bus: the CF card sits in a commercial CF-to-IDE adapter on a 40-pin header and is
 driven in 8-bit True IDE mode through two I/O ports - P8 (write) latches the ATA register number and a CF-reset bit,

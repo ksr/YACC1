@@ -1,8 +1,8 @@
-# Video card V1 (V1.0–V1.3) — theory of operation
+# Video card V1 (V1.0–V1.4) — theory of operation
 
 A memory-mapped alphanumeric display: an MC6845 CRTC reads a dual-port RAM that the CPU writes through the bus, a
 character-generator EPROM and a shift register turn the characters into dots, and the result leaves the card as
-separate video/HS/VS on a DB9 and as a sync signal on an RCA jack. Built once and in the machine: the RAM half
+separate video/HS/VS on a DB9 and as video and sync combined (a simple TTL composite) on an RCA jack (section 3.6). Built once and in the machine: the RAM half
 proven 2026-09-21, **the MC6845 fitted 2026-10-21** (RS on A1) and a picture the same day, first from the bus tester
 and then from the CPU (`docs/system/MACHINE.md`).
 
@@ -208,7 +208,7 @@ it.
 | JP1 (2x7) | eight latch inputs (pins 1, 2, 4, 6, 8, 10, 12, 14), LE on 13, VCC on 3, GND on 5: a byte the CPU can read back at odd upper-half addresses (a configuration/ID byte; the README does not say what it was for) | **2026-10-22: a jumper on pins 3-4** (VCC to 3D) on the card in the machine: $D801 bit 2 = 1 tells `ROM 2026-10-22` and later that this is a V1.0-V1.2 card (open, the input floats and usually reads 1 - it read $FD and $3C once each on 2026-10-21). V1.3 ties 3D low and puts DOTS on 1D, JP1 pins 1 and 4 unconnected |
 | IC17 socket | MC6845 | fitted 2026-10-21 (RS on A1, LPSTB to GND); `crtc_regs.py` ALL PASS. C1 measured 1 uF: E lasts ~12 ms on a slow strobe |
 | X2 DB9 female | 7 video (R11), 8 HS, 9 VS, 1 GND | — |
-| U$3 RCA | combined HS+VS (wired-OR, R12) | — |
+| U$3 RCA | video and sync combined: HS and VS wired-OR with R12, joined to the video by R11 (section 3.6) | — |
 | C16 10 µF, C17-C29 0.1 µF | bulk and per-IC decoupling — all on the former `+5V` net | — |
 | Rail wire | +5V to VCC, added 2026-09-21 | fitted |
 | Pull-ups | 4.7k IC2 pin 1 - pin 20 (N$16), 4.7k IC27 pin 8 - pin 14 (N$5), 10k IC27 pin 12 - pin 14 (N$3, 6.1) | fitted (the 4.7ks 2026-10-21) |
@@ -261,7 +261,7 @@ If it misbehaves:
 | v1.3 | KiCad master 2026-10-22, superseded by V2.0 the same day | design only, not ordered | v1.2 plus **6 or 8 dots a character by one jumper** (JP2 DOTS, R15 4.7k pull-up): IC28 loads 8 or 10 on its carry (divide by 8 or 6), CHARCLOCK = NOT RCO (IC19/C), IC24 loads all eight EPROM bits, DOTS on EPROM A10 (two fonts: `firmware/video/chargen-v13.bin`) and on latch input 1D (`$D801` bit 0; the latch's LE tied high), Q2 12 MHz: 80 x 24 (6 dots) or 64 x 24 (8 dots), both 15.75 kHz / 60 Hz. **A 4-layer board routed from scratch**: In1 GND plane, In2 VCC plane, power never routed, signals 0.25 mm / 0.2 mm, vias 0.8/0.4 (the memory card v2.0's rules), v1.2's outline and placement (`hardware/cards/video/kicad/v1.3/README.md`, `build.sh`: proof 116/116, DRC 0 unconnected). The 6-dot mode's 6845 clock is low for 167 ns at 12 MHz (MC6845 minimum 160 ns: a faster grade advised). Next: the ROM reads `$D801` bit 0 and picks its table |
 | V2.0 | KiCad master 2026-10-22 .. 2026-11-12 | design only, never built; removed 2026-11-18 (the git history has it) | v1.3 plus a **graphics layer** (8-dot mode: 512 x 192, a time-shared 62256 behind the window $D800-$DFFF, two pages), the **6845 and every register on I/O ports PA-PE** (the JP1 latch and the memory-mapped 6845 gone), **two PS/2 ports** on an ATmega328P (`embedded/video-ps2`) with an INT jumper; 218 mm, 4 layers, schematic and board generated from `v20_netlist.py` (both removed 2026-11-18) |
 | V4.0 | KiCad master 2026-11-12 .. 2026-11-24 | design only, not ordered; **on the next PCB order** (back in the V4.1's place since 2026-11-29; the V4.1 had taken it 2026-11-24) | the 6845 on VGA at 16 dots a count: 80 x 25 of 8 x 16, 640 x 400 graphics, registers on ports PA-PF, PS/2 keyboard and mouse; 250 mm, 4 layers ([video-v4.md](video-v4.md)) |
-| V1.4 | KiCad 2026-11-30 | design only, not ordered; **on the next PCB order** with the V4.0; routed 2026-11-30, the pre-order check without a failure | the V1.3 plus a **PS/2 keyboard**: the V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on I/O ports PD / PE, keyboard only, polled (INT-EN jumper JP3 fitted off); $D801 latch bit 3 = 0 says so, and `ROM 2026-11-30` (not burned) reads it; the latch drives DATA only in a read (gated with -MEM-RD); JP1 removed (2026-11-30: the latch's free inputs, bits 1 and 4-7, on VCC); 220 x 114 mm, 4 layers, 24 ICs (`hardware/cards/video/kicad/v1.4/README.md`). Never in the machine with a V4: both answer at $D000 and both decode PD / PE |
+| V1.4 | KiCad 2026-11-30 | design only, not ordered; **on the next PCB order** with the V4.0; routed 2026-11-30, the pre-order check without a failure | the V1.3 plus a **PS/2 keyboard**: the V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on I/O ports PD / PE, keyboard only, polled (INT-EN jumper JP3 fitted off); $D801 latch bit 3 = 0 says so, and `ROM 2026-11-30` (not burned) reads it; the latch drives DATA only in a read (gated with -MEM-RD); JP1 removed (2026-11-30: the latch's free inputs, bits 1 and 4-7, on VCC); X2, the DB9, removed (2026-12-01): the video output is the RCA, J3 (composite); 220 x 114 mm, 4 layers, 24 ICs (`hardware/cards/video/kicad/v1.4/README.md`). Never in the machine with a V4: both answer at $D000 and both decode PD / PE |
 | V4.1 | KiCad master 2026-11-24 .. 2026-11-29 | design only, not ordered; routed 2026-11-26; stopped 2026-11-29 (the V4.0 is on the order in its place) | the V4.0 with two headers for a second card that draws in its graphics RAM, and its 6845 (HD68B45SP) only written; 260 mm, 6 layers ([video-v4.md](video-v4.md) section 14) |
 
 The v1.1 board as KiCad renders it, populated (`hardware/cards/video/kicad/v1.1/video-v1.1.kicad_pcb`, rendered
@@ -309,14 +309,14 @@ time (both answer at $D000 and both decode PD / PE).
   rebuild once the card works: reset then programs the CRTC, clears and turns mirroring on.
 - **Mirroring**: while `VIDMIR` ($0FF1) is set, CHAROUT/UARTOUT (the console of the monitor, BASIC, Y1/OS and every
   program) also write each byte at the screen's cursor: CR, LF, BS, TAB, FF, wrap and scroll handled in software.
-- **Geometry from the card** (`ROM 2026-10-22`, built, not burned): after the probe the ROM reads the JP1 latch at
+- **Geometry from the card** (from `ROM 2026-10-22`; in the tree's `ROM 2026-11-30`, not burned): after the probe the ROM reads the latch at
   $D801 and picks the columns and the CRTC's R0..R3 (`vmode`; `docs/programming/MONITOR.md` section 11):
 
   | $D801 bit 2 | bit 0 | Card | Screen, CRTC R0..R3 |
   |---|---|---|---|
   | 1 | either | V1.0-V1.2 (the card in the machine: a jumper on JP1 3-4 holds bit 2 high) | 80 x 24, 116, 80, 94, 9 (11.0592 MHz, 6 dots) |
-  | 0 | 1 | V1.3, DOTS open | 80 x 24, 126, 80, 98, 10 (12 MHz, 6 dots, 15.75 kHz) |
-  | 0 | 0 | V1.3, DOTS fitted | 64 x 24, 94, 64, 75, 8 (12 MHz, 8 dots, 15.79 kHz) |
+  | 0 | 1 | V1.3 or V1.4, DOTS open | 80 x 24, 126, 80, 98, 10 (12 MHz, 6 dots, 15.75 kHz) |
+  | 0 | 0 | V1.3 or V1.4, DOTS fitted | 64 x 24, 94, 64, 75, 8 (12 MHz, 8 dots, 15.79 kHz) |
 
 - **Geometry**: 80 x 24 from $D000 (1,920 of the 2K), one byte a character, the
   driver storing ASCII with lower case moved up (right for the 2513-style set in the EPROM: glyph = ASCII bits 0-5);

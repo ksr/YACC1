@@ -228,10 +228,14 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
 - **Video V1.4: the V1.3 with a PS/2 keyboard (design note 2026-11-30, `hardware/cards/video/kicad/v1.4/README.md`;
   drawn and routed 2026-11-30, the pre-order check without a failure, on main; not ordered).** The V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on ports PD / PE, the card's $D801 latch
   bit 3 = 0 saying so (JP1 removed 2026-11-30, the latch's free inputs on VCC), the ROM's `kbst` from the V4 line. Decided 2026-11-30: on the next order;
-  keyboard only; ports PD / PE; polled (INT-EN off); about 220 mm, drawn with the V4.0's tooling. Changed 2026-11-30 on
-  the branch `silk/v14-composite` (not yet on main): the silk J3 COMPOSITE, X2 TTL 5151, J4 pin 1 GND BLK (the PIN 1 /
-  PIN 3 lines gone), JP2 `DOTS: ON=8` over `OFF=6`; JP1 removed, IC2's free inputs on VCC. pcb-check at 5e829a66: no
-  failures, 1 warning (J3's body); `make check` PASS. Open: the merge.
+  keyboard only; ports PD / PE; polled (INT-EN off); about 220 mm, drawn with the V4.0's tooling. Changed 2026-11-30
+  (merged into main 2026-12-01, `76c71cd8`): the silk J3 COMPOSITE, J4 pin 1 GND BLK (the PIN 1 / PIN 3 lines gone),
+  JP2 `DOTS: ON=8` over `OFF=6`; JP1 removed, IC2's free inputs on VCC. **X2, the DB9, removed 2026-12-01** (on the
+  branch `design/v14-no-x2`, not merged): its TTL output could not drive the IBM 5151 its label named (15.75 kHz and a
+  high-going VSYNC against the 5151's 18.432 kHz and low-going VSYNC); the video output is the RCA, J3. pcb-check
+  2f642bc --tests after it (at 3e01f81c): no failures, 1 warning (J3's body), `make check` PASS; LAYOUT passes, X2's
+  warning gone with it. The 1:1 print is made (`video-v1.4-1to1.pdf`): open before the order, lay the MD-60SM and the
+  RCA on it.
 - **Video v1.3: 6 or 8 dots a character, chosen by one jumper (planned 2026-10-22; design `hardware/cards/video/kicad/v1.3`,
   model `tools/vidsim.py --card v1.3`; not ordered; the board: 4 layers, In1 GND / In2 VCC planes, routed from scratch by
   `build.sh` - proof 116/116, DRC 0 unconnected).** One 12 MHz crystal (Q2, SV4 1-2) gives both modes:
@@ -264,7 +268,7 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
     bit 2 = 0 -> bit 0 picks 80 x 24 (126/80/98/10) or 64 x 24 (94/64/75/8). `VCOLSV` ($0FF8) and `VSCRLN` ($0FF9)
     replace the `VCOLS` constant. Emulators: `Y1VID_LATCH` (default FF); `tests/video/emu.py` case `dots`.
   - **At the machine (Ken)**: fit a jumper on the video card's **JP1 pins 3-4** (VCC to 3D: bit 2 held at 1 - open, the
-    input floats and read $FD/$3C once each on 2026-10-21), burn `ROM 2026-10-22` (MD5 ffee9163...), reset (SS, reset,
+    input floats and read $FD/$3C once each on 2026-10-21), burn the tree's `ROM 2026-11-30` (MD5 a213faeb..., which has this geometry code; `ROM 2026-10-22` itself was never burned), reset (SS, reset,
     FREERUN), then `VS` (ends `COLS 50`), `VI` and `VM1`: the screen as before.
 - **Video: 64 columns of 8-dot characters (planned 2026-10-22, folded into v1.3 above as its 8-dot mode; the IC28 rework
   below is the same load-on-carry scheme with B tied low).** For the graphics overlay's arithmetic: with

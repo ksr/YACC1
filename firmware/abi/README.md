@@ -55,7 +55,7 @@ on the instruction-level emulator; the microcode emulator takes the UART path li
 | $0FF3, $0FF4 | VROW, VCOL | the text cursor: row 0..23, column 0..VCOLSV-1 (read them; the driver owns them) |
 | $0FF5 | VCHAR | the driver's scratch byte |
 | $0FF6–$0FF7 | VLINE | the address of the cursor row's first byte (big-endian word) |
-| $0FF8 | VCOLSV | (2026-10-22) the screen's columns, 80 or 64 (a V1.3 card with DOTS fitted), set at reset from the card's latch ($D801); read it, the driver owns it |
+| $0FF8 | VCOLSV | (2026-10-22) the screen's columns, 80 or 64 (a V1.3 or V1.4 card with DOTS fitted), set at reset from the card's latch ($D801); read it, the driver owns it |
 | $0FF9 | VSCRLN | the driver's scroll count for that width |
 | $0EFF down | | the hardware stack (R1), set by the monitor at reset; $0C00 is the informal floor |
 | $0100–$02FF | | BASIC's variables (BASIC stays in ROM at $E000 for now) |
@@ -72,21 +72,24 @@ program compiled for the OS relies on those addresses as it relies on the vector
 | P0 | I/O card control latch: `UARTCS` $40 + UART register 0/8/…/$38, `SWITCHLED` $01, `LCDENABLE` $02, `LCDREGISTER` $04, `TIL311` $80 |
 | P1 | I/O card data for the device selected in P0 |
 | P2 | the instruction-level emulator's console (no hardware) |
-| P3..P7 | decoded by the I/O card, nothing wired |
+| P3..P5 | decoded by the I/O card, nothing wired |
+| P6, P7 | decoded by the I/O card, nothing wired on the V1.1 in the machine; the I/O card V1.2 (designed, not built) has its DS12885 clock there (`docs/programming/IO-PORTS.md`) |
 | P8 | CompactFlash register select (write): bits 0..2 = ATA task-file register 0..7; bit 3 = CF reset, 1 = held (the ROM never sets it; `docs/cards/cf.md`) |
 | P9 | CompactFlash data: reading/writing the selected register (0 data, 1 error/feature, 2 sector count, 3..5 LBA0..2, 6 drive/head, 7 status/command) |
-| PA, PB | reserved: the 6845 on the next video card (v2; today's v1.0 is memory-mapped, below) |
-| PC..PF | free |
+| PA..PC, PF | free in the machine; the video card V4 (designed, not built): PA / PB its 6845, PC status / control 1, PF control 2 |
+| PD, PE | free in the machine; the video card V1.4 (designed, not built) and the V4: IN PD the PS/2 status (bit 0 FULL, 1 SRC, 2 BUSY), OUT PD a command, IN PE the key. The ROM reads them only on a V1.4 (`kbst`, below) |
+
+`docs/programming/IO-PORTS.md` has every port in full, with the V4's and the V1.4's.
 
 ## The video card (memory-mapped, ROM 2026-09-25)
 
 | Address | What |
 |---|---|
 | $D000–$D7FF | display RAM, CPU side: 80 x 24 characters from $D000, one byte each (bits 0-5 the glyph of a 64-character EPROM, bit 7 inverse); the driver writes ASCII with lower case moved up |
-| $D800 / $D802 | the 6845's address / data register (even addresses of the CRTC half, A1 = the register select after the RS-to-A1 fix; repeats every 4 bytes). `VCRTCA`/`VCRTCD` in `monitor.asm` — the card's README says $D400/$D402, one equate to change if the check in `docs/cards/video.md` section 4 says so |
-| odd $D801.. | the JP1 read-back latch (reads $FF with nothing jumpered); it drives the bus on writes too — never write there |
+| $D800 / $D802 | the 6845's address / data register (even addresses of the CRTC half, A1 = the register select after the RS-to-A1 fix; repeats every 4 bytes). `VCRTCA`/`VCRTCD` in `monitor.asm` (the old README's $D400/$D402 was wrong: settled 2026-09-25, `docs/cards/video.md` section 4) |
+| odd $D801.. | the read-back latch; it drives the bus on writes too — never write there. Bit 0 DOTS (a V1.3 / V1.4: 1 open, 80 x 24; 0 fitted, 64 x 24), bit 2 the card (1 a V1.0-V1.2, 0 a V1.3 or V1.4), bit 3 the keyboard (0 on a V1.4); the ROM reads it at reset (`vmode`, `kbst`). The V1.0 in the machine reads $FF with nothing jumpered on JP1 (the ROM's burn note: a jumper on JP1 3-4 holds bit 2 at 1); a V1.3 reads $FB / $FA, a V1.4, which has no JP1, $F3 / $F2 |
 
-Screen driver, V command and bring-up: `docs/programming/MONITOR.md` section 11.
+Screen driver, V command, the V1.4 keyboard (`kbst`, $FFA2) and bring-up: `docs/programming/MONITOR.md` section 11.
 
 ## Boot (the O command)
 

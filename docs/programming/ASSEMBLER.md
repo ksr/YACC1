@@ -18,7 +18,7 @@ pattern per instruction, how a source line maps to bytes. The YACC1 port (2020-0
 and added the table; the untouched original is kept out of this repository
 (`software/assembler/upstream/README.md`). Build it with `make` in `software/assembler`
 (also built by the top-level `make`). `make check` there re-assembles the monitor and BASIC and diffs the images
-against the committed ones (the tree's ROM, `ROM 2026-10-22`; the chip holds `ROM 2026-10-21`,
+against the committed ones (the tree's ROM, `ROM 2026-11-30`; the chip holds `ROM 2026-10-21`,
 `firmware/rom/README.md`); this is the tree's proof that the assembler and the table still reproduce the ROM image.
 
 ## 2. Invocation

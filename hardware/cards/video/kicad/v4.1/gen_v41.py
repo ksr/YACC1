@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 # Author: Claude (Anthropic) for Ken Rother's YACC1 project, 2026
 
-"""gen_v41.py - the YACC1 video card V4.1 (a 6845 at 16 dots a count, VGA; 2026-11-12): the schematic, the project rules
-and the unrouted 6-layer board with its placement, all from v41_netlist.py (the circuit). Design note:
+"""gen_v41.py - the YACC1 video card V4.1 (2026-11-24: the V4.0 of 2026-11-12, a 6845 at 16 dots a count on VGA, with
+two headers for a second card; 48 ICs, 260 x 113.97 mm, six layers; routed 2026-11-26, not ordered, stopped
+2026-11-29): the schematic, the project rules and the 6-layer board with its placement, all from v41_netlist.py (the
+circuit). Design note:
 docs/cards/video-v4.md (section 5 the clock and the stage, 6 the text, 7 the graphics RAM's two modes, 8 the dots).
 
 Made from the generators of the V3 and V2.0 designs (gen_v30.py, gen_v20.py; removed 2026-11-18, in the git history): the sheet writer's use, the silkscreen
 placer and the checks are theirs; the sheets, the local symbols, the placement and the key connections are this card's.
 
-THE BOARD IS PLACED AND ROUTED (2026-11-12, build.sh; not ordered). The 46 ICs stand in thirteen columns, eleven of
+The next paragraph was written for the V4.0, which this generator was copied from: the V4.1 adds IC47 and IC48, the
+headers' column (HEADGAP, 10 mm) and so a 260 mm outline (LENGTH = 250 + HEADGAP), routed 2026-11-26 on six layers.
+THE V4.0 BOARD IS PLACED AND ROUTED (2026-11-12, build.sh; not ordered). The 46 ICs stand in thirteen columns, eleven of
 300-mil sockets and two of 600-mil ones, a capacitor beside every chip's VCC pin. At the V2.0 card's spacing (columns 14 mm apart, 6.3 mm
 between the chips of a column) this placement is 235 mm long, against the 218 mm of every long card; with one
 column fewer and every column full to the last socket it would still be 221 mm, with nowhere for the oscillator, the

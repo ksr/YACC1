@@ -10,12 +10,12 @@ libraries, silkscreen placer, socket and placement checks, planes, verify and fa
 DB9 and RCA symbols (removed 2026-11-18, in the git history); the sheets, the placement and the key connections are
 this card's.
 
-THE BOARD IS PLACED, NOT ROUTED (2026-11-30). The 24 ICs stand in eight columns, three of them of 600-mil sockets, a
+THE BOARD IS PLACED AND ROUTED (2026-11-30: placed, then routed by build.sh with Freerouting, 0 unrouted, 86 vias). The 24 ICs stand in eight columns, three of them of 600-mil sockets, a
 capacitor beside every chip's VCC pin; left to right: the text RAM and the block select by the bus connector; the code
 latch, the bus gates and the $D801 latch; the 6845; the character generator, the shifter and the dot counter; the
 oscillator and its divider; the port decode and the PS/2 gates; the PS/2 latches; the 7416 and the ATmega. The front
-edge (the right-hand edge, X1 on the left) has the DB9 (X2, TTL 5151 on the silk) and the RCA socket (J3, COMPOSITE)
-at the top, the keyboard jack below them,
+edge (the right-hand edge, X1 on the left) has the RCA socket (J3, COMPOSITE) at the top (the DB9, X2, stood above it
+until 2026-12-01), the keyboard jack below it,
 the power LED at the bottom corner. build.sh PLACE=1 stops there; build.sh without it routes with Freerouting.
 
 The schematic is a root sheet and one sheet per functional block (SHEETS), each drawn by tools/kicad/sch_wire.py: ELK
@@ -336,11 +336,10 @@ SHEETS = [
      "IC23 takes the code (VDATA5-0) on CHARCLOCK; IC25, the 2732, gives its dots for RA2-0, the font by DOTS (A10);\n"
      "IC24 shifts them out on DOTCLOCK. VDATA7 inverts a character (IC26/A with the cursor), IC22 delays the cursor\n"
      "and DE to the shifted dots; IC19/D gates the dot with DE. The V1.3 circuit."),
-    ("video", "Video out", "THE VIDEO AND SYNC OUTPUTS, THE DB9, THE RCA",
-     _g("IC27", 2, 4, 6) + _whole("R11", "R12", "X2", "J3"), None,
-     "IC27 (7416, open collector): the dot to the DB9's pin 7, the two syncs together on the sync node (R12) and with\n"
-     "the dot through R11 on the RCA. HSYNC and VSYNC to the DB9's pins 8 and 9. The V1.3 circuit; the DB9's shell\n"
-     "tags on GND."),
+    ("video", "Video out", "THE VIDEO AND SYNC OUTPUT, THE RCA",
+     _g("IC27", 2, 4, 6) + _whole("R11", "R12", "J3"), None,
+     "IC27 (7416, open collector): the two syncs together on the sync node (R12) and the dot through R11 with them on\n"
+     "the RCA, video and sync combined. The V1.3 circuit without its DB9 (X2, the TTL output, removed 2026-12-01)."),
     ("ps2", "PS2", "PS/2: THE PORT DECODE (PD, PE), ATMEGA328P, LATCHES, STATUS, FTDI, -INT, RESET",
      _whole("IC29", "IC30", "IC31", "Y1", "C41", "C42", "R16", "C43", "J4", "R17", "IC36", "IC37", "IC32", "IC33",
             "IC34", "IC35", "JP3", "F1", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "J2"), None,
@@ -741,9 +740,9 @@ PLACE.update({
     # the oscillator: the crystal and its two resistors above IC20; the dot clock jumper under IC21, at the edge
     "Q2": (_n4 + 1.4, 52.0, 0), "R8": (_n4, 40.0, 0), "R9": (_n4, 44.5, 0),
     "SV4": (_n4 + 1.2, 120.2, 90),
-    # the front edge's top: the DB9 (X2 TTL 5151) and the RCA (J3 COMPOSITE) as on V1.3 (the same distance from the
-    # edge), R11 and R12 left of them
-    "X2": (X1F - 12.705, 28.745, -90), "J3": (X1F - 8.895, 49.065, -90),
+    # the front edge's top: the RCA (J3 COMPOSITE) as on V1.3 (the same distance from the edge), R11 and R12 left of
+    # it; above it stood the DB9 (X2), removed 2026-12-01
+    "J3": (X1F - 8.895, 49.065, -90),
     "R11": (X1F - 20.0, 31.0, 90), "R12": (X1F - 20.0, 42.0, 90),
     # the keyboard jack below them (the MD-60SM's mating face on the edge), its pull-ups and the fuse left of it
     "J2": (X1F, 72.0, 0),
@@ -905,12 +904,13 @@ VALUE_SHORT = {"C16": "47u", "F1": "0.5A"}
 COMPANION = dict({r: TYPE_SHORT.get(r, v[0]) for r, v in N.PARTS.items() if r.startswith("IC")},
                  **{r: VALUE_SHORT.get(r, v[0]) for r, v in N.PARTS.items() if re.match(r"(RN?|C|Q|Y|F)\d", r)},
                  LED1="PWR", JP2="DOTS: ON=8", JP3="INT-EN", SV3="BLOCK", SV4="DOTCLK",
-                 X1="DIN41612 96", X2="TTL 5151", J3="COMPOSITE", J4="FTDI")
+                 X1="DIN41612 96", J3="COMPOSITE", J4="FTDI")
 # the parts whose companion is the footprint's own value field, shown on the silk: their library footprints have no
 # courtyard, so a free text cannot be told to belong to them (pcb-check's LABELS), but their own field can
-VALUE_FIELD = {"X1", "X2", "J3"}
-# the BOM names these parts, where their value is the label on the silk (2026-11-30: X2 reads TTL 5151, the part is a DB9 F)
-BOM_VALUE = {"X2": "DB9 F"}
+VALUE_FIELD = {"X1", "J3"}
+# the BOM names these parts, where their value is the label on the silk (2026-11-30 to 12-01: X2, the DB9, read TTL 5151;
+# X2 is gone, and no part needs it now)
+BOM_VALUE = {}
 # the labels given their place: {reference: (x, y, "line" | "stack")} - where the reference's text stands (its centre)
 # and how its companion stands to it. silk_place() puts these before it places the rest
 LABEL_AT = {
@@ -1504,6 +1504,121 @@ def jp1_cmd(pcb, out=None):
     return not left
 
 
+def geom(pcb, out):
+    """gen_v14.py geom <pcb> <out.json> (2026-12-01, from the I/O card V1.2's gen_io12.py): what print_1to1.py draws, in board mm, read from the board itself - the
+    outline; the front silkscreen as KiCad's own filled outlines, texts included, so the print shows it as the board
+    has it; the parts' bodies (the Fab layer's lines) the same way; every pad's outline with its hole; each part's
+    place and the box of its body; and the board file's SHA-256, which the print carries: a sheet of paper can be
+    matched to the board it was made from"""
+    import pcbnew, hashlib
+    b = pcbnew.LoadBoard(pcb)
+    T = lambda v: round(pcbnew.ToMM(v), 3)
+    ring = lambda c: [(T(c.CPoint(k).x), T(c.CPoint(k).y)) for k in range(c.PointCount())]
+
+    def rings(ps):                                         # [[outline, hole, hole...], ...]
+        return [[ring(ps.Outline(i))] + [ring(ps.Hole(i, h)) for h in range(ps.HoleCount(i))]
+                for i in range(ps.OutlineCount())]
+
+    silk = pcbnew.SHAPE_POLY_SET()                         # the whole layer, texts and all, as it is plotted
+    b.ConvertBrdLayerToPolygonalContours(pcbnew.F_SilkS, silk)
+    fab = pcbnew.SHAPE_POLY_SET()                          # the bodies' lines alone: the Fab layer's texts (each part's
+    for f in b.GetFootprints():                            # reference and value again, turned with the part) left out
+        for g in f.GraphicalItems():
+            if g.GetClass() == "PCB_SHAPE" and g.GetLayer() == pcbnew.F_Fab:
+                g.TransformShapeToPolygon(fab, pcbnew.F_Fab, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_INSIDE)
+    fab.Simplify()
+
+    cuts = [d for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
+    ends = [(T(p.x), T(p.y)) for d in cuts for p in (d.GetStart(), d.GetEnd())]
+    edge = (min(x for x, y in ends), min(y for x, y in ends), max(x for x, y in ends), max(y for x, y in ends))
+    if len(cuts) != 4 or any(d.GetShape() != pcbnew.SHAPE_T_SEGMENT for d in cuts) or \
+            any(x not in (edge[0], edge[2]) or y not in (edge[1], edge[3]) for x, y in ends):
+        raise SystemExit("geom: the outline is no longer four straight lines: print_1to1.py draws a rectangle")
+    back = [f.GetReference() for f in b.GetFootprints() if f.GetLayer() != pcbnew.F_Cu]
+    if back:
+        raise SystemExit("geom: parts on the back (%s): print_1to1.py draws the front only" % ", ".join(back))
+    fps = []
+    for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
+        pads, box = [], None
+        for p in f.Pads():
+            ps = pcbnew.SHAPE_POLY_SET()
+            p.TransformShapeToPolygon(ps, pcbnew.F_Cu, 0, pcbnew.FromMM(0.005), pcbnew.ERROR_INSIDE)
+            size = p.GetSize(pcbnew.F_Cu)
+            pads.append(dict(n=p.GetNumber(), x=T(p.GetPosition().x), y=T(p.GetPosition().y), poly=ring(ps.Outline(0)),
+                             size=sorted((T(size.x), T(size.y))), drill=(T(p.GetDrillSize().x), T(p.GetDrillSize().y)),
+                             plated=p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH, rot=round(p.GetOrientationDegrees(), 3)))
+        for g in f.GraphicalItems():                       # the body: what is drawn on the Fab layer, texts apart,
+            if g.GetClass() == "PCB_SHAPE" and g.GetLayer() == pcbnew.F_Fab:               # to the middle of its lines
+                bb, w = g.GetBoundingBox(), pcbnew.ToMM(g.GetWidth()) / 2
+                r = (T(bb.GetX()) + w, T(bb.GetY()) + w, T(bb.GetRight()) - w, T(bb.GetBottom()) - w)
+                box = r if box is None else (min(box[0], r[0]), min(box[1], r[1]), max(box[2], r[2]), max(box[3], r[3]))
+        fps.append(dict(ref=f.GetReference(), value=f.GetValue(), fp=f.GetFPID().GetUniStringLibItemName(),
+                        x=T(f.GetPosition().x), y=T(f.GetPosition().y), rot=f.GetOrientationDegrees(), pads=pads, box=box))
+    tb = b.GetTitleBlock()
+    d = dict(card=N.CARD, rev=N.REV, date=tb.GetDate(), pcb=os.path.basename(pcb),
+             sha256=hashlib.sha256(open(pcb, "rb").read()).hexdigest(), edge=edge,
+             silk=rings(silk), fab=rings(fab), fps=fps)
+    json.dump(d, open(out, "w"))
+    print("geom: %d parts, %d pads, %d silkscreen and %d body outlines -> %s"
+          % (len(fps), sum(len(f["pads"]) for f in fps), len(d["silk"]), len(d["fab"]), os.path.basename(out)))
+
+
+def x2_cmd(pcb, out=None):
+    """gen_v14.py x2 <pcb> [out] (2026-12-01): X2, the DB9 (the TTL video output), taken off a routed board. Its three
+    signal nets stay, for the RCA: N$82 (VSYNC, IC17.40 - IC27.3), N$83 (HSYNC, IC17.39 - IC27.5) and N$86 (video,
+    IC27.2 - R11.2); its GND pins (1 and the shell tags G1 / G2) reach the planes, with no track. The footprint goes, and
+    with it every track and via that served it alone: from each of its pads, segment by segment, while the far end
+    meets nothing else (no other pad, no other track or via), so each stub is cut back to the pad of the part that
+    still needs the net. No other part, track or via is touched; planes() fills the planes again"""
+    import pcbnew, collections
+    b = pcbnew.LoadBoard(pcb)
+    fp = b.FindFootprintByReference("X2")
+    if fp is None:
+        print("x2: X2 already gone")
+        return True
+    pads = list(fp.Pads())
+    key = lambda pt: (round(pt.x / 1e4), round(pt.y / 1e4))                      # a 10 um grid
+    cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+    def ends(t):
+        if t.GetClass() == "PCB_VIA":
+            return [(l, key(t.GetPosition())) for l in cu]
+        return [(t.GetLayer(), key(t.GetStart())), (t.GetLayer(), key(t.GetEnd()))]
+    items = list(b.GetTracks())
+    at = collections.defaultdict(list)
+    for t in items:
+        for k in ends(t):
+            at[k].append(t)
+    others = {(l, key(p.GetPosition())) for f in b.GetFootprints() if f.GetReference() != "X2" for p in f.Pads()
+              for l in cu if p.IsOnLayer(l)}
+    mine = {(l, key(p.GetPosition())) for p in pads for l in cu}
+    uid = lambda t: t.m_Uuid.AsString()
+    todo = [t for t in items if any(k in mine for k in ends(t)) or (t.GetClass() != "PCB_VIA" and
+            any(p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd()) for p in pads))]
+    gone = {}
+    while todo:
+        t = todo.pop()
+        if uid(t) in gone:
+            continue
+        gone[uid(t)] = t
+        for k in ends(t):
+            if k in mine or k in others:
+                continue
+            rest = [u for u in at[k] if uid(u) not in gone]
+            if len(rest) == 1:                          # the stub goes on through this end, to one item and no more
+                todo.append(rest[0])
+    nets = sorted({t.GetNetname().lstrip("/") for t in gone.values()})
+    for t in gone.values():
+        b.Remove(t)
+    b.Remove(fp)
+    b.BuildConnectivity()
+    left = b.GetConnectivity().GetUnconnectedCount(False)
+    pcbnew.SaveBoard(out or pcb, b)
+    print("x2: X2 removed; %d tracks and %d vias of %s removed; %d unconnected"
+          % (sum(1 for t in gone.values() if t.GetClass() != "PCB_VIA"), sum(1 for t in gone.values() if t.GetClass() == "PCB_VIA"),
+             " ".join(nets), left))
+    return left == 0
+
+
 def silk_cmd(pcb, *rest):
     """gen_v14.py silk <pcb> [out] [REF...]: the silkscreen texts written afresh (silk_texts()) and placed
     (silk_place()) on a finished board - texts only: no footprint, pad, track, via or zone is touched (board() does
@@ -1676,8 +1791,8 @@ KEY = N.KEY + [
     ("IC18", "6", "BOARDSEL"), ("IC17", "24", "ADDR1"), ("IC17", "21", "CRTCCLOCK"), ("IC28", "12", "CRTCCLOCK"),
     ("IC28", "4", "DOTS"), ("IC25", "19", "DOTS"), ("JP2", "1", "DOTS"), ("JP2", "2", "GND"), ("R15", "2", "DOTS"),
     ("IC28", "9", "CHARCLOCK"), ("IC19", "8", "CHARCLOCK"), ("IC28", "15", "RCO"), ("SV4", "2", "DOTCLOCK"),
-    ("X2", "7", "N$86"), ("X2", "8", "N$83"), ("X2", "9", "N$82"), ("X2", "1", "GND"), ("X2", "G1", "GND"),
-    ("X2", "G2", "GND"), ("J3", "C1", "N$85"), ("LED1", "2", "N$11"), ("R2", "1", "N$11"), ("LED1", "1", "GND"),
+    ("IC27", "2", "N$86"), ("R11", "2", "N$86"), ("IC27", "5", "N$83"), ("IC17", "39", "N$83"), ("IC27", "3", "N$82"),
+    ("IC17", "40", "N$82"), ("J3", "C1", "N$85"), ("LED1", "2", "N$11"), ("R2", "1", "N$11"), ("LED1", "1", "GND"),
 ]
 
 
@@ -1784,6 +1899,11 @@ if __name__ == "__main__":
         ok = rings_cmd(*a)
     elif cmd == "jp1":
         ok = jp1_cmd(*a)
+    elif cmd == "x2":
+        ok = x2_cmd(*a)
+    elif cmd == "geom":
+        geom(*a)
+        ok = True
     elif cmd == "planes":
         ok = planes(*a)
     elif cmd == "verify":

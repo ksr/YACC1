@@ -8,7 +8,7 @@ from disk, and tracked netlists that name a whole local path; then tools/privacy
 tracked file). Run from anywhere. Exit code 1 if anything is
 unexplained/mismatched/missing or a netlist names such a path.
 
-The plan rows in tools/private_files.txt are third-party files kept out of this public repository, at the same
+The plan rows in tools/private_files.txt are third-party files kept out of this repository and its public copy, at the same
 paths in ../private-resources/YACC1-D/ (2026-11-20); since 2026-11-27 also files that are not plan rows (generated
 ones, and files holding personal data), each with its own MD5 on its line. They are not expected in the tree: where that repository is
 beside this one each must be there with the plan's hash, and where it is not (a public clone) the audit says so
@@ -85,7 +85,7 @@ if unexplained:
     buckets["ignored by git (build products)"] += len([u for u in unexplained if u in ignored])
     unexplained = [u for u in unexplained if u not in ignored]
 for k, v in sorted(buckets.items(), key=lambda kv: -kv[1]): print("%6d  %s" % (v, k))
-# Third-party files kept out of this public repository (tools/private_files.txt, 2026-11-20). A copy brought back to
+# Third-party files kept out of this repository and its public copy (tools/private_files.txt, 2026-11-20). A copy brought back to
 # its old place (git-ignored) was hash-checked by the walk above; the others are looked for in the private repository.
 PRIVATE = sorted({l.split("\t")[0].strip() for l in open(os.path.join(DST, "tools/private_files.txt")) if l.strip() and not l.startswith("#")})
 PRIV = os.path.join(os.path.dirname(DST), "private-resources", "YACC1-D"); THERE = "../private-resources/YACC1-D"

@@ -2,7 +2,7 @@
 
 | Folder | What | Status |
 |---|---|---|
-| `assembler/` | RC/asm v2.2 (Michael H. Riley), YACC1 port: `asm.c asmcmds.c support.c mstrings.*`, `yacc1.def` (the ISA table), `rcasm.rc`, manual `asm.txt/asm.doc`; the unmodified upstream kept privately (`upstream/README.md`) | `make`; `make check` reproduces the burned firmware |
+| `assembler/` | RC/asm v2.2 (Michael H. Riley), YACC1 port: `asm.c asmcmds.c support.c mstrings.*`, `yacc1.def` (the ISA table), `rcasm.rc`, manual `asm.txt/asm.doc`; the unmodified upstream kept privately (`upstream/README.md`). Not in the public copy: `software/assembler/` is left out of it (`tools/public/README.md`, choice `rcasm`) | `make`; `make check` reproduces the burned firmware |
 | `opcodes.h` | the opcode table shared by the emulator, the disassembler and the microcode generator | 2024-06-19; BRUR $AD added 2026-09-22 |
 | `emulator/` | the C emulator, reference model of the ISA (`-m/-f` options added 2026-06) | `make`; double-click runs the burned ROM |
 | `disassembler/disasm2/` | microcode disassembler for the 64-step Generator2 format | `make`; `./disasm2 [opcode…]`, finds the image relative to itself |
@@ -23,3 +23,6 @@ build UNCHANGED here. Verified 2026-09-20 (`make check`): all six compile; the a
 
 Firmware sources (monitor, BASIC, ROM images, microcode) live under `firmware/`, not here. The 2021 16-bit
 experiment (Assembler-16, emulator-16) was deleted 2026-09-20.
+
+---
+*Public copy: `software/assembler/` named in this document is kept in the private repository and not in this copy (`KEPT-PRIVATE.md` at the copy's root says why and where to get other people's work).*

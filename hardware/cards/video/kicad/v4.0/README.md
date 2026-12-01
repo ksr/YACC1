@@ -6,8 +6,8 @@ are. Not ordered, not built.
 
 The circuit as data, checked and simulated; its schematic; and the board, 250 mm long, every part placed and
 **every connection routed** (2026-11-12; reviewed, changed and routed again 2026-11-13; routed once more
-2026-11-14, its four clocks laid first). Not ordered, not built. The pre-order check (`pcb-check`, 2026-11-14)
-finds no failure and leaves one warning: "The pre-order check", below. Changed on the routed board since, no track
+2026-11-14, its four clocks laid first). Not ordered, not built. The pre-order check (`pcb-check`, 2026-11-14; last run
+2026-11-30 with `--tests`, after X1's rings were removed) finds no failure and leaves one warning: "The pre-order check", below. Changed on the routed board since, no track
 moved: the oscillator's pin 1 tied to +5 V (2026-11-18); a place that takes the oscillator in a can of either
 size, and the labels by the power LED set apart (2026-11-20). `v40_netlist.py` is the card's circuit (parts, nets, the pins left open), written from the design note
 `docs/cards/video-v4.md` (section 5 the clock and the stage, 6 the text, 7 the graphics RAM's two modes, 8 the dot
@@ -336,7 +336,12 @@ the design review changed" above, and the review's status table for each finding
 and V4-2 have their resistors, and since 2026-11-14 the clocks are laid first: each one's farthest input is nearer
 than on either route before.
 
-## The pre-order check (2026-11-14, and again 2026-11-18): no failures, one warning
+## The pre-order check (2026-11-14, again 2026-11-18, last 2026-11-30): no failures, one warning
+
+The last run, 2026-11-30, at YACC1-D `20be33d0` (the merge of `fix/v40-x1-rings`, X1's two unplated holes without a
+copper ring), with `--tests`: no failures, the one warning below (IC28 pin 1, accepted); NETLIST 254 of 254, TESTS
+PASS, DAMAGE 16 of 16 noticed. pcb-check's record of it: `orders/reports/yacc1-video-v4.0.txt` in the pcb-check
+repository.
 
 `~/Developer/pcb-check/pcb-check video-v4.0.kicad_pcb video-v4.0-gerbers.zip --layers 4`, with the settings in
 `pcb-check.ini` beside the board. The order's files are `gerbers/` and `video-v4.0-gerbers.zip`, written by

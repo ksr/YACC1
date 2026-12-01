@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Author: Claude (Anthropic) for Ken Rother's YACC1 project, 2026
 
-"""tools/privacy_check.py - no personal data in a tracked file of this public repository (2026-11-27).
+"""tools/privacy_check.py - no personal data in a tracked file of this repository, which its public copy is made from (2026-11-27).
 
 What is read: every file git tracks, whole, as bytes and, where it holds UTF-16 text (Windows and SketchUp
 metadata), as that text; every member of every zip (.zip, and the zip-format documents: .xlsx, .docx, .pptx,

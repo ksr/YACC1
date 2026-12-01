@@ -26,7 +26,7 @@
   card had no write-protect jumper; the memory card v2.0 in the machine since 2026-11-09 also has JP3, on 2-3 = ROM
   write-protected, `docs/system/MACHINE.md`). Nothing in the tree writes the ROM in place. Then read back and
   compare: `minipro -p AT28C64B -r /tmp/rb.bin && cmp /tmp/rb.bin firmware/rom/shipped/rom.bin`.
-- **2026-10-22: `shipped/rom` and `rom.bin` are `ROM 2026-10-22` — NOT BURNED** (the chip holds `ROM 2026-10-21`,
+- **2026-10-22: `shipped/rom` and `rom.bin` were `ROM 2026-10-22` — never burned; superseded by `ROM 2026-11-30`** (the chip holds `ROM 2026-10-21`,
   MD5 68b584fc04885ac6abbfc26a96548696). The video geometry from the card: at reset, after the probe, `vmode` reads
   the JP1 latch at $D801 - bit 2 = 1 the V1.0-V1.2 card (80 x 24, the 11.0592 MHz table as before), bit 2 = 0 a V1.3
   card, its DOTS jumper on bit 0 (open: 80 x 24, 126/80/98/10; fitted: 64 x 24, 94/64/75/8, both 12 MHz). The columns
@@ -41,7 +41,7 @@
   `minipro -p AT28C64B -r /tmp/rb.bin && cmp /tmp/rb.bin firmware/rom/shipped/rom.bin`. Until it is burned the bus
   tester's ROM checks report the chip as differing: pass `--rom` with the burned image (`git show cb5463f:firmware/rom/shipped/rom.bin`).
 - **2026-11-30: `shipped/rom` and `rom.bin` are `ROM 2026-11-30` — NOT BURNED** (built on the branch
-  `design/video-v1.4-sw`; the chip holds `ROM 2026-10-21`, MD5 68b584fc04885ac6abbfc26a96548696). The console input
+  `design/video-v1.4-sw`, on main since the merge `7e97efc4`; the chip holds `ROM 2026-10-21`, MD5 68b584fc04885ac6abbfc26a96548696). The console input
   takes the video card V1.4's PS/2 keyboard (`hardware/cards/video/kicad/v1.4/README.md`: the V1.3 with the V4.0's
   keyboard on the I/O ports PD / PE): `kbst` returns 1 when a card was found at reset (`VIDPRES` = 1), its latch at
   $D801 reads bit 2 = 0 and bit 3 = 0 (a V1.4) and IN PD reads FULL with bits 7..3 = 0; `const`, `uartin` and

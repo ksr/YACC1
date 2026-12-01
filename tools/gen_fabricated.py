@@ -21,10 +21,10 @@ for row in FABRICATED: by_card.setdefault(row[0], []).append(row)
 order = ["in-machine", "fabricated", "edits", "design-only"]
 with open(os.path.join(HW, "FABRICATED.md"), "w") as f:
     f.write("# Fabricated boards\n\nGenerated %s by `tools/gen_fabricated.py` from `tools/fabricated.py` (edit the table, then re-run).\n"
-            "Every revision folder under `hardware/` is listed; the ones with status **in-machine** or **fabricated** also carry a `FABRICATED` marker file.\n"
+            "Every Eagle revision folder under `hardware/` is listed, and the KiCad revisions that were ordered (the KiCad designs never ordered are in `hardware/KICAD.md`); the ones with status **in-machine** or **fabricated** also carry a `FABRICATED` marker file.\n"
             "\"presumed\" means the only evidence is that the folder sat in `PCB/Production` in the old tree.\n"
-            "Fabrication output (gerber zips, CAM jobs, drill/photoplotter logs, order invoices) lives in `hardware/fab/<card>/<rev>/`; "
-            "the Eagle folder keeps only the design. Where the tree holds no fab output the board was most likely ordered by uploading "
+            "Fabrication output (gerber zips, CAM jobs, drill/photoplotter logs, order invoices) lives in the revision's own `fab/` folder (`eagle/<rev>/fab/`), "
+            "and a KiCad board's order zip beside the board. Where the tree holds no fab output the board was most likely ordered by uploading "
             "the `.brd` straight to OSH Park, so the `.brd` in the design folder IS what was sent.\n\n" % time.strftime("%Y-%m-%d"))
     def fab_of(folder):
         d = os.path.join(HW, folder, "fab")

@@ -64,15 +64,15 @@ Details: [ASSEMBLER.md](ASSEMBLER.md) (the invocation gotcha: source name before
    through the monitor's `:` loader (`docs/programming/MONITOR.md`, `docs/procedures/BRING-UP.md` section 6a).
 3. Burn with Visual Minipro / `minipro`, device 28C64 (`firmware/rom/README.md`). A program lands at offset `$1000`
    of the chip when assembled at `$F000`.
-4. Tell builds apart: the power-up banner ends `ROM 2026-10-22` on the tree's build (the video geometry from the
-   card's latch, MD5 ffee916318157f829a75cba09e6b2139, not burned) and `ROM 2026-10-21` on the chip in the machine
+4. Tell builds apart: the power-up banner ends `ROM 2026-11-30` on the tree's build (the video geometry from the
+   card's latch and the V1.4's PS/2 keyboard, MD5 a213faebcfd5a4015b974dbe2c4abbbe, not burned) and `ROM 2026-10-21` on the chip in the machine
    (MD5 68b584fc04885ac6abbfc26a96548696, burned 2026-10-21, `MACHINE.md`); otherwise `rom.bin`'s MD5
    (`firmware/rom/README.md`) or the check bytes in `docs/procedures/BRING-UP.md` section 5. Before 2026-09-23 the
    chip held the 2021 build (`eprom-captured-2026-09-18.bin/.hex`).
 5. After burning: `tests/memory/rom_verify.py` (~30 s, through the bus tester) compares every byte with
    `tools/romimage.py`'s image of `basic.img` + `monitor.img`; `memory_status.py` (~1 min) also checks the boot remap
    and the block map. Against a chip holding another build than the tree's (today: `ROM 2026-10-21` against the tree's
-   `ROM 2026-10-22`) both report differences; `memory_status.py` takes the burned image with `--rom` (`firmware/rom/README.md`).
+   `ROM 2026-11-30`) both report differences; `memory_status.py` takes the burned image with `--rom` (`firmware/rom/README.md`).
 
 ## 4. Image → CF disk image (Y1/OS)
 
@@ -178,18 +178,22 @@ and the BRVR/JSRUR/BRUR semantics, the assembler's `DS` fix and `P8=8`, the moni
 command, the generator's BRUR and H-1/H-2 fixes, the regenerated `test.hex`, the compiler-warning cleanups of the
 sketches. **Any further edit to a migrated file needs a line there, or `make check` fails at the first step.**
 
-`tools/private_files.txt` is the list of **migrated files that are kept out of this public repository**: 79
-third-party files (the datasheets, two papers, the A18 assembler from CUG149, the first generation's reading) that
-moved on 2026-11-20 to the same paths in the private repository beside this one, `../private-resources/YACC1-D/`.
-The audit does not expect them in the tree. Where that repository is there, each file must be in it with the plan's
-MD5, and a file that is missing or differs fails the audit like any other plan row. Where it is not there (a public
-clone), the audit prints `NOT CHECKED` on its last line and checks everything else. A copy brought back to its old
-place is git-ignored and hash-checked where it lies; the audit fails if git tracks one of the 79 again, or if a line
-of the list is not a copy/archive row of the plan.
+`tools/private_files.txt` is the list of **migrated files that are kept out of this repository and its public
+copy**, 414 lines (2026-12-01): 79 third-party files (the datasheets, two papers, the A18 assembler from CUG149, the
+first generation's reading) that moved on 2026-11-20 to the same paths in the private repository beside this one,
+`../private-resources/YACC1-D/`, and 335 more that moved there on 2026-11-27 - other people's work (Tiny BASIC for the
+1802, RC/asm as received, a magazine scan) and files holding personal data (home-folder paths, old e-mail addresses,
+a licence file, an invoice, a photo); the list's comment lines say what each group is. The audit does not expect them
+in the tree. Where that repository is there, each file must be in it with the plan's MD5 (or, for a file that is not
+a copy/archive row of the plan, the MD5 on its own line), and a file that is missing or differs fails the audit like
+any other plan row. Where it is not there (a public clone), the audit prints `NOT CHECKED` on its last line and
+checks everything else. A copy brought back to its old place is git-ignored (the third-party files) or hash-checked
+where it lies; the audit fails if git tracks one of them again, or if a line of the list is neither a copy/archive
+row of the plan nor carries an MD5.
 
 ## 8. What is not automated yet (`BACKLOG.md`)
 
-- Burning the tree's ROM (`ROM 2026-10-22`) and re-capturing it; loading the tree's microcode (the hold-step pass).
+- Burning the tree's ROM (`ROM 2026-11-30`) and re-capturing it; loading the tree's microcode (the hold-step pass).
   (Done since this list was written: the monitor's `:` loader with `tools/monload.py` (section 3), and the bench
   checks of the reloaded microcode: `tests/bench` on the machine, 14/14 on 2026-09-23, 15/15 on 2026-10-04.)
 - The Python replacement of the Processing command sender for the bus-tester scripts.
