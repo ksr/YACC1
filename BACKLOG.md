@@ -719,6 +719,8 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   merged), pcb-check `3ca703a` `--tests` after it: no failures, the IC28 pin 1 warning. Card 2's branch
   `card2-schematic` keeps three local commits (the stack's parts, main merged in, the netlist path), not pushed.
 - **Video V4.1 (2026-11-24): the V4.0 with two headers for a second card.** `hardware/cards/video/kicad/v4.1/`,
+  (Open, 2026-12-01, for when the V4.1 is taken up again: its FTDI silk still has the `PIN 1 GND: BLACK` / `PIN 3 VCC:
+  NC` lines the V4.0 and V1.4 dropped; `gen_v41.py`'s SILK, as the V4.0's `silk/v40-ftdi` change.)
   `docs/cards/video-v4.md` section 14. The CPU uses 0.3% of the graphics
   RAM's slots, so for faster graphics a drawing engine on a second card (on J5 / J6, no bus connector, as the sequencer's memory card) is the
   way; V4.1 is the card made ready for it. The V4.0 is unchanged, a design not ordered: the V4.1 took its place on the next order (row 6), decided 2026-11-24; reversed 2026-11-29: the V4.0 is back on the next order in its place since 2026-11-29, and work on the V4.1 is stopped. **Done:** the
