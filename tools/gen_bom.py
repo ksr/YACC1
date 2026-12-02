@@ -30,7 +30,8 @@ OUT = os.path.join(ROOT, "docs/bom")
 TOOL = "tools/gen_bom.py"
 
 # (key, title, schematic path relative to the repo, role, copies, note)
-# role: "machine" = on the bus in the machine; "bench" = bring-up / test boards plugged in only for sessions.
+# role: "machine" = on the bus in the machine; "bench" = bring-up / test boards plugged in only for sessions;
+# "retired" = out of the machine (its page is kept, it is in neither consolidated bill).
 # Source of the list: docs/system/MACHINE.md "Cards on the bus" and hardware/FABRICATED.md "In the machine".
 BOARDS = [
     ("backplane",        "Backplane V2.0",                 "hardware/bus/backplane/eagle/v2.0/yacc2buss.sch",                                    "machine", 1, "8 slots, Bus Template V3.2 signal names"),
@@ -40,7 +41,7 @@ BOARDS = [
     ("alu",              "ALU V3.2",                       "hardware/cards/alu/eagle/v3.2/ALU V3.2.sch",                                         "machine", 1, ""),
     ("register",         "Index Registers 1.1",            "hardware/cards/register/eagle/v1.1/Index Registers - 1.1.sch",                       "machine", 2, "two cards: R0-R3 and R4-R7 (J3 selects the card)"),
     ("io",               "I/O V1.1",                       "hardware/cards/io/eagle/v1.1/IO V1.1.sch",                                           "machine", 1, "UART, switch/LED port, TIL311s, LCD"),
-    ("memory",           "Memory v1.3 (built card, Fusion export)", "hardware/cards/memory/eagle/v1.3/Memory V1.3.sch", "machine", 1, "two 62256 + 28C64, FORCE-ROM remap, TMP registers, IC15 buffer enable; eagle/deprecated/v1.3-do-not-use is an earlier save"),
+    ("memory",           "Memory v1.3 (built card, Fusion export)", "hardware/cards/memory/eagle/v1.3/Memory V1.3.sch", "retired", 1, "two 62256 + 28C64, FORCE-ROM remap, TMP registers, IC15 buffer enable; eagle/deprecated/v1.3-do-not-use is an earlier save"),
     ("video",            "Video V1.0 (Fusion export)",     "hardware/cards/video/eagle/v1.0-fusion-export-2026-09-18/Video_1.0.sch",             "machine", 1, "in the machine, the MC6845 fitted 2026-10-21 (MACHINE.md); the KiCad designs after it are v1.1-v1.4 and V4; the built card's IC18 is a 74LS85 (read off the chip 2026-11-25), where the drawing says 74S85"),
     ("bus-tester",       "Bus Test Card v1.1",             "hardware/cards/bus-tester/eagle/v1.1/tester.sch",                                    "bench",   1, "plugged in for bring-up sessions"),
     ("mem-switch",       "Mem Switch V1.1 (bring-up)",     "hardware/cards/mem-switch/eagle/v1.1/Mem Switch V1.1.sch",                           "bench",   1, "16-byte switch ROM at $0000"),
@@ -164,7 +165,8 @@ def readme(boards, date):
     L.append("")
     L.append("Not covered (not in the machine): the bus jumper boards (obsolete, not fitted), Blank V3.1/V3.2 and the bus template "
              "(templates), Bus Tester V3.1 (never ordered), the protocard, Address+TMP (retired 2021) and every `deprecated/` revision - "
-             "see `hardware/FABRICATED.md`.\n")
+             "see `hardware/FABRICATED.md`. Memory v1.3 is out of the machine since 2026-11-09 (role: retired); the memory card in "
+             "the machine, v2.0, and the other KiCad boards are not read here (this reads Eagle schematics): see their own BOM.md.\n")
     for role, heading, blurb in (("machine", "Consolidated bill: the machine",
                                   "Every board on the bus, the index-register card counted twice. Quantity = sum over boards x copies."),
                                  ("bench", "Consolidated bill: bench boards",
