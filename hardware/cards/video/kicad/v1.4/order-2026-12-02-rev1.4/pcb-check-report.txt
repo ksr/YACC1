@@ -1,0 +1,54 @@
+PASS  LAYERS      ordering 4, board has 4 copper layers ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'], zip has 4 copper files
+PASS  ERC         0 errors, 0 warnings 
+PASS  DRC         0 errors , 15 warnings (silkscreen notes are warnings)
+PASS  UNCONNECTED 0
+PASS  PARITY      0 board/schematic differences in nets or parts
+PASS  FRESH ZIP   every file matches the board
+PASS  ZIP CONTENT copper layers, nets per layer, routed nets and holes read back from the zip
+PASS  BYPASS CAPS all 0.1 uF at 2.54 mm
+PASS  NETLIST     identical net groups: 152 of 152; RESULT: MATCH
+PASS  PLANES      
+              PASS In1.Cu plane GND: 1 piece(s), 109 GND pads all reach it: yes, other-net pads inside: none, tracks on the layer: 0
+              PASS In2.Cu plane VCC: 1 piece(s), 88 VCC pads all reach it: yes, other-net pads inside: none, tracks on the layer: 0
+PASS  PICTURES    look at each by eye: check-video-v1.4-B_Cu.png, check-video-v1.4-F_Cu.png, check-video-v1.4-In1_Cu.png, check-video-v1.4-In2_Cu.png
+
+RESULT: PASS - now look at the pictures, check the fab's gerber viewer and order 4 layers
+PASS  COPPER       4 layers, 779 plated holes and 693 pads rebuilt from the gerbers: 152 nets, no shorts or opens, against the schematic
+PASS  DESIGN       84 parts, 236 nets: rails fed, every power pin on a rail, no inputs floating, no output fights, 26 caps for 24 ICs
+NOTE  DESIGN       open-collector lines pulled up on another board, to confirm: INTOC
+PASS  SUPPLY       one name for each rail
+PASS  ONE-PIN NETS none
+PASS  NAME + REV   'YACC1 Video Card V1.4  cottageworker.com', 1.50 mm tall
+PASS  URL          cottageworker.com
+PASS  POWER LED    LED1 through R2
+PASS  LABELS       every reference and value on the silk, and every text clear of the parts
+WARN  BODIES       1 parts with no body drawn on the fab layer, so what they cover is not known: J3 RCA (its courtyard stands in, 228.9 mm beyond the pads' centres)
+PASS  POLARITY     LEDs and polarised capacitors the right way round
+PASS  THERMALS     reliefs on the planes
+PASS  POWER TRACKS planes, or tracks of 0.50 mm or more
+PASS  FAB LIMITS   track 0.250, hole 0.400, ring 0.200
+PASS  COMMITTED    the board, its zip and the files beside it are as committed, f1d02a88
+PASS  ONE REV      1.4, in pcb-check.ini, the job file, the schematic, the zip's name
+PASS  PARTS LIST   84 parts of 45 kinds, and 24 sockets
+PASS  ORDERED      not ordered before
+PASS  FOOTPRINTS   every chip's pins and width as the real part's
+PASS  FIT          220.1 x 114.1 mm, 0 mounting holes
+PASS  PLUG EDGE    X1: row a 5.08 mm from the left edge (4.90 to 5.35)
+NOTE  SOURCING     obsolete: 6845 x1 (IC17): the 6845 CRT controller (Hitachi, Motorola, UMC, Rockwell), out of production for decades: new-old stock and pulls; a 'new' one may be a re-marked pull (as of 2026-11-22)
+NOTE  SOURCING     obsolete: 2716/2732 x1 (IC25): 2 and 4 KB UV EPROMs, out of production: used or new-old stock, a UV eraser and a programmer with the old 21 or 25 V (as of 2026-11-22)
+PASS  SOURCING     obsolete IDT7134 x1 (IC15), in hand: in stock (2026-11-19, confirmed 2026-11-22)
+NOTE  SOURCING     hard: 74S x1 (IC18): bipolar Schottky 74S logic, mostly out of production: new-old stock. A 74F, 74AS or 74ACT part may stand in: check the timing and the drive (as of 2026-11-22)
+PASS  LAYOUT       the panel parts at the right edge, the bus at the left
+PASS  DRAWING      landscape sheet, as the board
+PASS  BUS PINS     96 pins on X1 as the bus definition has them
+PASS  LAYER ORDER  4 copper layers in order, by name, by content and in the job file
+PASS  OUTLINE      closed, 220.0 x 114.0 mm
+PASS  DRILL FILES  779 plated holes, 2 not plated, in a file of their own, all on the board
+PASS  INDEPENDENT  4 layers, 779 plated and 2 unplated holes, 693 pads, 152 nets: no shorts or opens, as COPPER; two methods agree
+PASS  DAMAGE       16 faults in copies of the zip: the independent check noticed 16 of 16, COPPER 12 of the 12 that change a connection; 4 seen by the independent check only: swap, swap-relabelled, no-pad-copper-F_Cu, no-pad-copper-B_Cu; 4 not applicable: open-In1_Cu, open-In2_Cu, plane-short-F_Cu, plane-short-B_Cu; 107 s
+NOTE  DAMAGE       not applicable: a track cut on In1.Cu: no tracks on this layer
+NOTE  DAMAGE       not applicable: a track cut on In2.Cu: no tracks on this layer
+NOTE  DAMAGE       not applicable: the copper area on F.Cu shorted at an antipad: no copper area on this layer
+NOTE  DAMAGE       not applicable: the copper area on B.Cu shorted at an antipad: no copper area on this layer
+
+RESULT: no failures, 1 warning(s). Work files: /var/folders/mv/xrgd0shx1rv1b5k3fb8dkcfc0000gp/T/pcb-check-ypy5ms82

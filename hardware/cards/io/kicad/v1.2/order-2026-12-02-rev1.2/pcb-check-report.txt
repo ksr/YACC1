@@ -1,0 +1,52 @@
+PASS  LAYERS      ordering 4, board has 4 copper layers ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'], zip has 4 copper files
+PASS  ERC         0 errors, 0 warnings 
+PASS  DRC         0 errors , 33 warnings (silkscreen notes are warnings)
+PASS  UNCONNECTED 0
+PASS  PARITY      0 board/schematic differences in nets or parts
+PASS  FRESH ZIP   every file matches the board
+PASS  ZIP CONTENT copper layers, nets per layer, routed nets and holes read back from the zip
+PASS  BYPASS CAPS all 0.1 uF at 2.54 mm
+PASS  NETLIST     identical net groups: 127 of 127; RESULT: MATCH
+PASS  PLANES      
+              PASS In1.Cu plane GND: 1 piece(s), 92 GND pads all reach it: yes, other-net pads inside: none, tracks on the layer: 0
+              PASS In2.Cu plane VCC: 1 piece(s), 69 VCC pads all reach it: yes, other-net pads inside: none, tracks on the layer: 0
+PASS  PICTURES    look at each by eye: check-io-v1.2-B_Cu.png, check-io-v1.2-F_Cu.png, check-io-v1.2-In1_Cu.png, check-io-v1.2-In2_Cu.png
+
+RESULT: PASS - now look at the pictures, check the fab's gerber viewer and order 4 layers
+PASS  COPPER       4 layers, 683 plated holes and 620 pads rebuilt from the gerbers: 127 nets, no shorts or opens, against the schematic
+PASS  DESIGN       86 parts, 218 nets: rails fed, every power pin on a rail, no inputs floating, no output fights, 16 caps for 15 ICs
+NOTE  DESIGN       open-collector lines pulled up on another board, to confirm: RTC-IRQ#, UINT#
+PASS  SUPPLY       one name for each rail
+PASS  ONE-PIN NETS none
+PASS  NAME + REV   'YACC1 I/O Card V1.2', 1.50 mm tall
+PASS  URL          cottageworker.com
+PASS  POWER LED    LED9 through R2
+PASS  LABELS       every reference and value on the silk, and every text clear of the parts
+NOTE  LABELS       1 marks printed inside their own part, hidden once it is fitted: BT1 '+'
+PASS  BODIES       every part drawn with its body
+PASS  POLARITY     LEDs and polarised capacitors the right way round
+PASS  THERMALS     reliefs on the planes
+PASS  POWER TRACKS planes, or tracks of 0.50 mm or more
+PASS  FAB LIMITS   track 0.250, hole 0.400, ring 0.200
+PASS  COMMITTED    the board, its zip and the files beside it are as committed, f1d02a88
+PASS  ONE REV      1.2, in pcb-check.ini, the job file, the schematic, the zip's name
+PASS  PARTS LIST   86 parts of 56 kinds, and 16 sockets
+PASS  ORDERED      not ordered before
+PASS  FOOTPRINTS   every chip's pins and width as the real part's
+PASS  FIT          218.1 x 114.1 mm, 0 mounting holes
+PASS  PLUG EDGE    X1: row a 5.08 mm from the left edge (4.90 to 5.35)
+PASS  SOURCING     obsolete TIL311 x2 (DS1 DS2), in hand: 10 in the drawers, the 10 that the order's three boards with TIL311s take (the IC order of 2026-11-19, confirmed 2026-11-22)
+PASS  LAYOUT       the panel parts at the right edge, the bus at the left
+PASS  DRAWING      landscape sheet, as the board
+PASS  BUS PINS     96 pins on X1 as the bus definition has them
+PASS  LAYER ORDER  4 copper layers in order, by name, by content and in the job file
+PASS  OUTLINE      closed, 218.0 x 114.0 mm
+PASS  DRILL FILES  683 plated holes, 6 not plated, in a file of their own, all on the board
+PASS  INDEPENDENT  4 layers, 683 plated and 6 unplated holes, 620 pads, 127 nets: no shorts or opens, as COPPER; two methods agree
+PASS  DAMAGE       16 faults in copies of the zip: the independent check noticed 16 of 16, COPPER 12 of the 12 that change a connection; 4 seen by the independent check only: swap, swap-relabelled, no-pad-copper-F_Cu, no-pad-copper-B_Cu; 4 not applicable: open-In1_Cu, open-In2_Cu, plane-short-F_Cu, plane-short-B_Cu; 93 s
+NOTE  DAMAGE       not applicable: a track cut on In1.Cu: no tracks on this layer
+NOTE  DAMAGE       not applicable: a track cut on In2.Cu: no tracks on this layer
+NOTE  DAMAGE       not applicable: the copper area on F.Cu shorted at an antipad: no copper area on this layer
+NOTE  DAMAGE       not applicable: the copper area on B.Cu shorted at an antipad: no copper area on this layer
+
+RESULT: no failures, 0 warning(s). Work files: /var/folders/mv/xrgd0shx1rv1b5k3fb8dkcfc0000gp/T/pcb-check-o6k72nn0
