@@ -32,14 +32,14 @@
   `docs/cards/video-v4.md` section 14.
 - `basic/` — `test`, a small BASIC program (LET/FOR loops) used to exercise the interpreter.
 - `io/rtc/` — the I/O card V1.2's clock chip, a DS12885, in both emulators (2026-11-20, in `make check`; no hardware:
-  the card is designed, not built). `run.py` builds and runs `model_test.c`, the model `software/rtcmodel.h` on its
+  the card is ordered (2026-12-02), not built yet). `run.py` builds and runs `model_test.c`, the model `software/rtcmodel.h` on its
   own (the registers in binary and BCD, 12- and 24-hour, the calendar, UIP, SET and the oscillator's bits, the RAM,
   register C's flags, the chip on the host's clock), then `rtc.asm` through the monitor on the instruction-level and
   the microcode emulator with `Y1IO_CARD=v1.2` and a fixed `Y1RTC_TIME`: a YACC1 program finds the chip on ports 6
   and 7, reads it, sets it across the end of 2099 and waits for seconds to pass; both emulators must print the same.
   The same program with no card named finds no chip: the V1.1 card of the machine has nothing on those ports.
 - `io/gate/` — the I/O card V1.2 run as a circuit, gate for gate (2026-11-23, in `make check`, about two minutes; no
-  hardware: the card is designed, not built). `run.py`: the netlist is read from the card's board file, whatever board is
+  hardware: the card is ordered (2026-12-02), not built yet). `run.py`: the netlist is read from the card's board file, whatever board is
   there, and compared pin for pin with the schematic's (a fresh export where KiCad is installed, SKIP otherwise). The
   directed tests run at the parts' data-sheet corners and the bus's, at 1 and 3.5 MHz, on bus cycles as the microcode's
   records have them: the buffer off DATA0-7 in every step but a read of an own port, through all 256 opcodes; the sixteen

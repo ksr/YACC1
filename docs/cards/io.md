@@ -380,9 +380,9 @@ If it misbehaves:
 |---|---|---|---|
 | V1.0 | 2020-07 | fabricated, retired 2021-01 | no IC9 latch / IC11; two 1x10 headers instead of the 2x3 jumper (README) |
 | V1.1 | 2020-11-29 | **in the machine** (`media/io v1.1 top.jpeg`, `bottom.jpeg`) | TIL311 latch pins to GND and VCC to pin 14; LED bit order; keep-out under the LCD; DB9 with the null-modem jumper; TIL311 broken out to its own control bit (bit 7). The Working copy of 2020-07-31 was the same board with the V3.1 bus names; folded 2026-09-20 |
-| V1.2 | 2026-11-18 | **designed and routed, not ordered; on the next PCB order** (`hardware/cards/io/kicad/v1.2`; routed again 2026-11-23 without the TTL header, the copper rings removed 2026-11-27) | a data buffer; a DS12885 clock on ports 6 and 7; the DB9 at the top edge with the panel under it; the INT jumper behind IC8/F; 218 mm, four layers. The list below |
+| V1.2 | 2026-11-18 | **designed and routed; ordered 2026-12-02 at JLCPCB, order Y67-2000765A (5 pcs); not built yet** (`hardware/cards/io/kicad/v1.2`; routed again 2026-11-23 without the TTL header, the copper rings removed 2026-11-27) | a data buffer; a DS12885 clock on ports 6 and 7; the DB9 at the top edge with the panel under it; the INT jumper behind IC8/F; 218 mm, four layers. The list below |
 
-### V1.2 (designed 2026-11-18, not ordered; on the next PCB order)
+### V1.2 (designed 2026-11-18; ordered 2026-12-02, JLCPCB Y67-2000765A, 5 pcs; not built yet)
 
 [![I/O card V1.2, top](images/io-v1.2-render-top.png)](images/io-v1.2-render-top.png "Open full size")
 
@@ -452,8 +452,9 @@ once the holder is fitted. And five labels moved, where two read as one on the 1
 `CTL PORT`, RN2's among JP10's positions, DS1's `TIL311 HI` beside a switch's `0`): the two displays' names now
 stand under them. The pre-order check with the system's tests passed again on that board (2026-11-19: no failures,
 the same one warning). On 2026-11-23 the TTL serial header came off, the card was routed again and the null-modem
-block's two settings were drawn on the silkscreen; the pre-order check with the tests passes on that board. It is not
-ordered.
+block's two settings were drawn on the silkscreen; the pre-order check with the tests passes on that board. It was
+ordered on 2026-12-02 from JLCPCB (order Y67-2000765A, 5 pcs; the files sent are in the board folder's
+`order-2026-12-02-rev1.2/`); it is not built yet, and the V1.1 stays in the machine until it is.
 
 ### The device on the other half: CompactFlash on P8/P9
 
@@ -481,8 +482,8 @@ decoded by this card's IC5, was designed on 2026-09-23 and dropped on 2026-09-24
   the selected register; no image attached = $FF like a floating bus); `tests/memory/cf_test.py` tests the hardware
   from the bus tester.
 - The port map: P0/P1 this card; P2-P7 decoded by it, unused on V1.1 (on V1.2 the clock chip takes P6/P7, above);
-  P8/P9 the CF; PA-PF the video card V4 (designed, not built: [`video-v4.md`](video-v4.md)), PA/PB its 6845, PD/PE
-  its PS/2 section; the video card V1.4 (designed 2026-11-30, not ordered) has the same PS/2 section on PD/PE and
+  P8/P9 the CF; PA-PF the video card V4 (designed, held, not ordered: [`video-v4.md`](video-v4.md)), PA/PB its 6845, PD/PE
+  its PS/2 section; the video card V1.4 (designed 2026-11-30, ordered 2026-12-02, not built yet) has the same PS/2 section on PD/PE and
   leaves PA-PC and PF unused (one of the two cards in the machine, never both). The video card V2.0 planned for PA-PE was removed on 2026-11-18, never built; the built video
   card V1.0 is in memory ($D000-$D7FF RAM, the 6845 at $D800/$D802: [`video.md`](video.md)) and uses no port.
 

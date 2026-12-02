@@ -73,11 +73,11 @@ program compiled for the OS relies on those addresses as it relies on the vector
 | P1 | I/O card data for the device selected in P0 |
 | P2 | the instruction-level emulator's console (no hardware) |
 | P3..P5 | decoded by the I/O card, nothing wired |
-| P6, P7 | decoded by the I/O card, nothing wired on the V1.1 in the machine; the I/O card V1.2 (designed, not built) has its DS12885 clock there (`docs/programming/IO-PORTS.md`) |
+| P6, P7 | decoded by the I/O card, nothing wired on the V1.1 in the machine; the I/O card V1.2 (ordered 2026-12-02, not built yet) has its DS12885 clock there (`docs/programming/IO-PORTS.md`) |
 | P8 | CompactFlash register select (write): bits 0..2 = ATA task-file register 0..7; bit 3 = CF reset, 1 = held (the ROM never sets it; `docs/cards/cf.md`) |
 | P9 | CompactFlash data: reading/writing the selected register (0 data, 1 error/feature, 2 sector count, 3..5 LBA0..2, 6 drive/head, 7 status/command) |
-| PA..PC, PF | free in the machine; the video card V4 (designed, not built): PA / PB its 6845, PC status / control 1, PF control 2 |
-| PD, PE | free in the machine; the video card V1.4 (designed, not built) and the V4: IN PD the PS/2 status (bit 0 FULL, 1 SRC, 2 BUSY), OUT PD a command, IN PE the key. The ROM reads them only on a V1.4 (`kbst`, below) |
+| PA..PC, PF | free in the machine; the video card V4 (designed, held, not ordered): PA / PB its 6845, PC status / control 1, PF control 2 |
+| PD, PE | free in the machine; the video card V1.4 (ordered 2026-12-02, not built yet) and the V4: IN PD the PS/2 status (bit 0 FULL, 1 SRC, 2 BUSY), OUT PD a command, IN PE the key. The ROM reads them only on a V1.4 (`kbst`, below) |
 
 `docs/programming/IO-PORTS.md` has every port in full, with the V4's and the V1.4's.
 

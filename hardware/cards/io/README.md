@@ -4,7 +4,8 @@
 displays. Port map in `firmware/abi/`.
 
 - `kicad/v1.2/` – **V1.2, designed and routed 2026-11-18 (routed again 2026-11-23 without the TTL header, the copper
-  rings removed 2026-11-27), not ordered; on the next PCB order**: V1.1 to software, with a data buffer, a
+  rings removed 2026-11-27); ordered 2026-12-02 at JLCPCB, order Y67-2000765A (5 pcs), not built yet**
+  (the files sent: `kicad/v1.2/order-2026-12-02-rev1.2/`, recorded in `kicad/v1.2/FABRICATED.md`): V1.1 to software, with a data buffer, a
   DS12885 clock on ports 6 and 7, the DB9 at the top edge and the panel under it; 218 mm, four
   layers. `io12_netlist.py` is the circuit, `gen_io12.py` and `build.sh` make the schematic, the board and the
   order's files; its `README.md` has the build and the checks, `docs/cards/io.md` section 8 the changes.

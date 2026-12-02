@@ -1,13 +1,14 @@
 # Video card V4.0 (6845, VGA, 16 dots a count) - the circuit, the schematic, the routed board
 
-**Back on the next order (2026-11-29), in place of the V4.1**; the V4.1 and video card 2 are stopped. For the order:
-the 6845 an HD68B45SP, Hitachi only; the review's V4-8 accepted, to scope at the bench; R3-R7's labels left as they
-are. Not ordered, not built.
+**Held, not ordered (Ken, 2026-12-02)**: it was not on the order of 2026-12-02 (that order took the Video V1.4 and
+the I/O card V1.2) and is to be ordered later. **Back on the next order (2026-11-29), in place of the V4.1**; the
+V4.1 and video card 2 are stopped. For the order: the 6845 an HD68B45SP, Hitachi only; the review's V4-8 accepted, to
+scope at the bench; R3-R7's labels left as they are. Not ordered, not built.
 
 The circuit as data, checked and simulated; its schematic; and the board, 250 mm long, every part placed and
 **every connection routed** (2026-11-12; reviewed, changed and routed again 2026-11-13; routed once more
-2026-11-14, its four clocks laid first). Not ordered, not built. The pre-order check (`pcb-check`, 2026-11-14; last run
-2026-11-30 with `--tests`, after X1's rings were removed) finds no failure and leaves one warning: "The pre-order check", below. Changed on the routed board since, no track
+2026-11-14, its four clocks laid first). Not ordered, not built. The pre-order check (`pcb-check`, 2026-11-14; run
+2026-11-30 with `--tests`, after X1's rings were removed, and last 2026-12-01 with `--tests`, after the FTDI silk) finds no failure and leaves one warning: "The pre-order check", below. Changed on the routed board since, no track
 moved: the oscillator's pin 1 tied to +5 V (2026-11-18); a place that takes the oscillator in a can of either
 size, and the labels by the power LED set apart (2026-11-20). `v40_netlist.py` is the card's circuit (parts, nets, the pins left open), written from the design note
 `docs/cards/video-v4.md` (section 5 the clock and the stage, 6 the text, 7 the graphics RAM's two modes, 8 the dot
@@ -361,7 +362,7 @@ repository.
 `~/Developer/pcb-check/pcb-check video-v4.0.kicad_pcb video-v4.0-gerbers.zip --layers 4`, with the settings in
 `pcb-check.ini` beside the board. The order's files are `gerbers/` and `video-v4.0-gerbers.zip`, written by
 `gen_v40.py fab` (and by `build.sh` after every build whose checks pass); `video-v4.0-jlcpcb-order.txt` has the
-order's parameters. **Nothing is ordered.**
+order's parameters. **Nothing is ordered** (held, not ordered, Ken 2026-12-02).
 
 What it proves from the zip alone: the four copper layers, 1630 plated holes and 1175 pads rebuilt from the gerbers
 and the drill files give the schematic's 254 nets with no short and no open; each plane is one piece; the layers

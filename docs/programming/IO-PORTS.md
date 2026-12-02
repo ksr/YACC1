@@ -30,7 +30,7 @@ Instructions: `OUTA Pn` (port ← ACC), `OUTI Pn,byte` (port ← immediate), `IN
 | P1 | I/O card **data port** for the device selected in P0 | `OUTI P1`/`OUTA P1` with P0 = $40 prints; `INP P1` with P0 = 1 returns $FF once (the switches); with P0 selecting the UART (2026-09-26) RBR and LSR as ucemu models them | modelled: 16550 (stdin/stdout), switches (`-s`), LEDs (`-L`) | unchanged |
 | P2 | `-IO-SEL2` on the I/O card's header, nothing wired | **the console**: `OUTA P2` prints, `INP P2` reads a key | also a console (kept as the old shortcut) | stays the emulator console; reserved to the I/O card |
 | P3–P5 | `-IO-SEL3..5` on the header, nothing wired | nothing | nothing | reserved to the I/O card (a second UART, a printer port…); since nothing on the card uses them, probably usable by another card that decodes them itself - verify on the board first (BACKLOG, 2026-09-24) |
-| P6 | `-IO-SEL6` on the V1.1 card's header, nothing wired; on the I/O card V1.2 (designed 2026-11-18, not built) the DS12885 clock's **register number** (write only) | nothing; with `Y1IO_CARD=v1.2` the clock (`rtcmodel.h`; a read gives $FF) | the same | the real-time clock (`docs/cards/rtc.md`) |
+| P6 | `-IO-SEL6` on the V1.1 card's header, nothing wired; on the I/O card V1.2 (designed 2026-11-18, ordered 2026-12-02, not built yet) the DS12885 clock's **register number** (write only) | nothing; with `Y1IO_CARD=v1.2` the clock (`rtcmodel.h`; a read gives $FF) | the same | the real-time clock (`docs/cards/rtc.md`) |
 | P7 | `-IO-SEL7` on the V1.1 card's header, nothing wired; on the I/O card V1.2 the DS12885's **data**: the register P6 chose | nothing; with `Y1IO_CARD=v1.2` the clock | the same | the real-time clock |
 | P8 | the memory card v2.0's CF section (built, in use since 2026-11-03) | CF register select (`cfmodel.h`) | same | **CF register select** (write-only latch): bits 0–2 = ATA register 0–7, bit 3 = CF reset (1 = held; the ROM never sets it, the model ignores it), 4–7 ignored |
 | P9 | the CF section's data port | CF data (`cfmodel.h`) | same | **CF data**: a read/write strobes -IOR/-IOW on the selected register |
@@ -43,7 +43,7 @@ Instructions: `OUTA Pn` (port ← ACC), `OUTI Pn,byte` (port ← immediate), `IN
 PA-PF were the video card V2.0's here until it was removed (2026-11-18, `4f9950f`, never built); they are now the
 video card V4's (`docs/cards/video-v4.md` section 9). Its model in the emulators is on the branch `video-v4-software`.
 
-PD and PE are also the video card V1.4's (designed 2026-11-30, not ordered:
+PD and PE are also the video card V1.4's (designed 2026-11-30, ordered 2026-12-02, not built yet:
 `hardware/cards/video/kicad/v1.4/README.md`): the V1.3 card with the V4.0's PS/2 section, keyboard only, on the same
 two ports with the same bits (IN PD: bit 0 FULL, 1 SRC, 2 BUSY; OUT PD: a command; IN PE: the byte, read only after
 IN PD showed FULL = 1). It is polled: the ROM's console routines read it (`ROM 2026-11-30`, not burned;

@@ -226,16 +226,18 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   PS/2 clock/data into a shift register or a small MCU, read on an I/O port behind the console vectors (OS-PLAN
   phase 4). `tools/vidsim.py timing` checks a register table against both monitors.
 - **Video V1.4: the V1.3 with a PS/2 keyboard (design note 2026-11-30, `hardware/cards/video/kicad/v1.4/README.md`;
-  drawn and routed 2026-11-30, the pre-order check without a failure, on main; not ordered).** The V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on ports PD / PE, the card's $D801 latch
+  drawn and routed 2026-11-30, the pre-order check without a failure, on main; **ordered 2026-12-02 at JLCPCB, order
+  Y65-2000765A (5 pcs), archived in `order-2026-12-02-rev1.4/`; not built yet**).** The V4.0's PS/2 section (ATmega328P, `embedded/video-ps2`) on ports PD / PE, the card's $D801 latch
   bit 3 = 0 saying so (JP1 removed 2026-11-30, the latch's free inputs on VCC), the ROM's `kbst` from the V4 line. Decided 2026-11-30: on the next order;
   keyboard only; ports PD / PE; polled (INT-EN off); about 220 mm, drawn with the V4.0's tooling. Changed 2026-11-30
   (merged into main 2026-12-01, `76c71cd8`): the silk J3 COMPOSITE, J4 pin 1 GND BLK (the PIN 1 / PIN 3 lines gone),
-  JP2 `DOTS: ON=8` over `OFF=6`; JP1 removed, IC2's free inputs on VCC. **X2, the DB9, removed 2026-12-01** (on the
-  branch `design/v14-no-x2`, not merged): its TTL output could not drive the IBM 5151 its label named (15.75 kHz and a
+  JP2 `DOTS: ON=8` over `OFF=6`; JP1 removed, IC2's free inputs on VCC. **X2, the DB9, removed 2026-12-01** (branch
+  `design/v14-no-x2`, merged into main the same day, `a56f2429`; the board as ordered has no X2): its TTL output could not drive the IBM 5151 its label named (15.75 kHz and a
   high-going VSYNC against the 5151's 18.432 kHz and low-going VSYNC); the video output is the RCA, J3. pcb-check
   2f642bc --tests after it (at 3e01f81c): no failures, 1 warning (J3's body), `make check` PASS; LAYOUT passes, X2's
-  warning gone with it. The 1:1 print is made (`video-v1.4-1to1.pdf`): open before the order, lay the MD-60SM and the
-  RCA on it.
+  warning gone with it. The 1:1 print is made (`video-v1.4-1to1.pdf`): laying the MD-60SM and the
+  RCA on it was open before the order and is not recorded as done; the order went ahead 2026-12-02, so it is left for
+  the build, with the parts in hand.
 - **Video v1.3: 6 or 8 dots a character, chosen by one jumper (planned 2026-10-22; design `hardware/cards/video/kicad/v1.3`,
   model `tools/vidsim.py --card v1.3`; not ordered; the board: 4 layers, In1 GND / In2 VCC planes, routed from scratch by
   `build.sh` - proof 116/116, DRC 0 unconnected).** One 12 MHz crystal (Q2, SV4 1-2) gives both modes:
@@ -339,7 +341,8 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   for another machine's video card (its README; the design note's section 13 is the handover). The part simulator
   the V4 check uses stays, as `tests/video/netsim.py`. The git history before 2026-11-18 has the rest.
 - **Video card V4 (the card to build: `docs/cards/video-v4.md`, `hardware/cards/video/kicad/v4.0`, back on the next
-  order since 2026-11-29; `kicad/v4.1`, the V4.0 with two headers for a second card, took its place 2026-11-24 and is
+  order since 2026-11-29, then **held, not ordered (Ken, 2026-12-02)**: it was not on the order of 2026-12-02 and is
+  to be ordered later; `kicad/v4.1`, the V4.0 with two headers for a second card, took its place 2026-11-24 and is
   stopped since 2026-11-29), grown out of the
   V2.0 design (designed 2026-10-22, never ordered; WILL NOT BE BUILT 2026-11-17; REMOVED 2026-11-18).** On 2026-11-18
   V2.0 left the tree: its board (`hardware/cards/video/kicad/v2.0`), `docs/cards/video-v2.md`, its reviews, renders and
@@ -687,12 +690,14 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
   -BUS-EN without shorting the LS04. With that, the tester loads RAM with everything plugged in. Until then: ROM monitor
   over the UART, or unplug the logic card.
 - **IO V1.2 ideas** (IO notes): directional data-bus buffer driven by -IO-RD; 74138 IC5 pin 5 tied to -BUS-EN.
-  **Both drawn on the I/O card V1.2 (2026-11-18, `docs/cards/io.md` section 8); not ordered.**
+  **Both drawn on the I/O card V1.2 (2026-11-18, `docs/cards/io.md` section 8); ordered 2026-12-02 at JLCPCB, order
+  Y67-2000765A (5 pcs); not built yet.**
 - **I/O card V1.2: the serial port, before its order** (2026-11-23). It was to be clear on the board that the 2x3 block
   decides which of the DB9's pins 2 and 3 is TX and which RX: its two settings are drawn on the silkscreen beside it
   (JP1, `TX/RX`). The TTL serial header (J2, JP2, R12) is taken out, and the card routed again (86 parts, 127 nets;
   `hardware/cards/io/kicad/v1.2/README.md`). pcb-check with `--tests`: no failures. Left: a look at the board (`io-v1.2-1to1.pdf`, `reports/io-v1.2-top.png`, the check's copper pictures). V1.1 is the
-  built card and stays as it is.
+  built card and stays as it is. **Ordered 2026-12-02 at JLCPCB, order Y67-2000765A (5 pcs), archived in
+  `hardware/cards/io/kicad/v1.2/order-2026-12-02-rev1.2/`; not built yet** (V1.1 stays in the machine until it is).
 - **Index Registers**: notes ask whether bus direction should follow -RD-SEL (the same question as the IO buffer).
 - **Memory v1.3 notes**: "should TMP registers move to the ALU", hard-jumper a boot-loader enable, 4K-block EEPROM select.
 - **Sequencer logic notes**: expose ucode-count-reset / instruction number for an external debugger; HALT LED.
@@ -715,15 +720,17 @@ Gathered from the card/folder READMEs and the old notes so that pending work is 
 - **2026-11-29: the Video V4.0 is back on the next order in place of the V4.1; work on the V4.1 and on video card 2 is
   stopped.** For the V4.0: the 6845 an HD68B45SP, Hitachi only; V4-8 accepted, scope E against R/-W at the first `OUT PB`;
   R3-R7's labels left as they are; its order files as checked (pcb-check run again before the order). 2026-12-01: the
-  FTDI header's silk tidied (the `PIN 1` / `PIN 3` lines gone, `BLK` under pin 1's `GND`; branch `silk/v40-ftdi`, not
-  merged), pcb-check `3ca703a` `--tests` after it: no failures, the IC28 pin 1 warning. Card 2's branch
+  FTDI header's silk tidied (the `PIN 1` / `PIN 3` lines gone, `BLK` under pin 1's `GND`; branch `silk/v40-ftdi`,
+  merged into main 2026-12-01, `1ccc8c28`), pcb-check `3ca703a` `--tests` after it: no failures, the IC28 pin 1 warning.
+  **2026-12-02: the V4.0 is held, not ordered (Ken)**: it was not on the order of 2026-12-02 (the I/O V1.2 and the Video
+  V1.4 were), and is to be ordered later. Card 2's branch
   `card2-schematic` keeps three local commits (the stack's parts, main merged in, the netlist path), not pushed.
 - **Video V4.1 (2026-11-24): the V4.0 with two headers for a second card.** `hardware/cards/video/kicad/v4.1/`,
   (Open, 2026-12-01, for when the V4.1 is taken up again: its FTDI silk still has the `PIN 1 GND: BLACK` / `PIN 3 VCC:
   NC` lines the V4.0 and V1.4 dropped; `gen_v41.py`'s SILK, as the V4.0's `silk/v40-ftdi` change.)
   `docs/cards/video-v4.md` section 14. The CPU uses 0.3% of the graphics
   RAM's slots, so for faster graphics a drawing engine on a second card (on J5 / J6, no bus connector, as the sequencer's memory card) is the
-  way; V4.1 is the card made ready for it. The V4.0 is unchanged, a design not ordered: the V4.1 took its place on the next order (row 6), decided 2026-11-24; reversed 2026-11-29: the V4.0 is back on the next order in its place since 2026-11-29, and work on the V4.1 is stopped. **Done:** the
+  way; V4.1 is the card made ready for it. The V4.0 is unchanged, a design not ordered: the V4.1 took its place on the next order (row 6), decided 2026-11-24; reversed 2026-11-29: the V4.0 is back on the next order in its place since 2026-11-29, and work on the V4.1 is stopped (the V4.0 then held, not ordered, 2026-12-02). **Done:** the
   netlist (48 ICs, 268 nets), its simulation with a model of a second card (`tests/video/v41_netsim.py`: no fault), the
   schematic (equals the netlist), the placement (260 mm); **the 6845 write-only** (2026-11-24, V4-8: R/W on ground, E = NOT -IO-WR); the routing and its
   checks (2026-11-26, below). **Six layers since 2026-11-26** (F.Cu, In1 GND, In2, In3, In4 VCC, B.Cu; `gen_v41.py` STACKUP, pcb-check
@@ -1237,8 +1244,8 @@ Items below were traced to nets/pins or to test.hex and spot-checked; the report
     the switches, the LCD and the TIL311s under them; the DS12885 clock on ports 6 and 7 with a CR2032, its -IRQ on a
     jumper (off) and a RAM-clear jumper. Also: the UART's INT jumper behind IC8/F (on V1.1 an open INT header lets the
     gate's input float high and the gate holds -INT low: **to verify on the card in the machine**); the oscillator's
-    pin 1 high. 218 x 114 mm, four layers, `build.sh: ALL CHECKS PASS`. **Not ordered**: row 11 of pcb-check's
-    `orders/next-order.md`. **`pcb-check --layers 4 --tests` at `9c96b2e` (2026-11-18): no failures, one warning**
+    pin 1 high. 218 x 114 mm, four layers, `build.sh: ALL CHECKS PASS`. **Not ordered** (then): row 11 of pcb-check's
+    `orders/next-order.md`; **ordered 2026-12-02 at JLCPCB, order Y67-2000765A (5 pcs); not built yet**. **`pcb-check --layers 4 --tests` at `9c96b2e` (2026-11-18): no failures, one warning**
     (the DS12885+ is not in pcb-check's table of chips, as on System-5's IO panel). **Settled 2026-11-19: the board
     stays as drawn and checked** - four layers, the 218 mm length, the panel's arrangement (the DB9 and the LEDs at
     the top edge, the switches, the LCD and the TIL311s under them) and the labels (each reference with its function,
@@ -1265,7 +1272,8 @@ Items below were traced to nets/pins or to test.hex and spot-checked; the report
     card's README), and it is answered in the card's `pcb-check.ini` since 2026-11-22: its line passes. Open on
     this card: the holder's own `+` inside its outline, left
     there (pcb-check's note stays; taking it off is one more `SILK=1 build.sh`); the by-hand steps above; the order
-    itself. After it: the clock's
+    itself (done: ordered 2026-12-02, Y67-2000765A; the by-hand steps were not recorded as done, and laying the parts
+    on the 1:1 print is left for the build). After it: the clock's
     software (`docs/cards/rtc.md` section 6), and the microcode's -IO-ADDR-LD steps (L-2, below) if they are to go.
     **The clock in the emulators (2026-11-20, the first step of that section): done.** `software/rtcmodel.h`, in both
     emulators with `Y1IO_CARD=v1.2` (off by default: the machine has the V1.1 card); the Mac's time, or

@@ -92,7 +92,7 @@ coding and documentation.
 -   ![I/O card V1.2, KiCad render](docs/cards/images/io-v1.2-render-top.png)
 
     **[I/O V1.2](hardware/cards/io/kicad/v1.2/notes.md)** — the next I/O card: V1.1's circuit with a data buffer and a
-    battery-backed real-time clock (KiCad render; not ordered).
+    battery-backed real-time clock (KiCad render; ordered 2026-12-02, not built yet).
 
 -   ![Video card V1.0, photo](media/video-v1.0-top.jpg)
 
@@ -102,8 +102,8 @@ coding and documentation.
 -   ![Video card V4.0, KiCad render](docs/cards/images/video-v4.0-render-top.png)
 
     **[Video V4](docs/cards/video-v4.md)** — the next video card: VGA, 80 x 25 characters, 640 x 400 graphics and two
-    PS/2 ports (KiCad render; not built yet). Beside it on the next order: the V1.4, the V1 card with the same PS/2
-    keyboard, for the TV-rate monitor.
+    PS/2 ports (KiCad render; held, not ordered yet). Ordered 2026-12-02 in its place: the V1.4, the V1 card with
+    the same PS/2 keyboard, for the TV-rate monitor (not built yet).
 
 -   ![Bus tester](media/test-board-v1.1-top.jpg)
 

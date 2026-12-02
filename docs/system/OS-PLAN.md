@@ -38,7 +38,7 @@ was never built and was removed on 2026-11-18.
    | P0 | I/O card select latch (write): UART = `UARTCS` $40 + register 0/8/…/$38, `SWITCHLED` $01, `LCDENABLE` $02, `LCDREGISTER` $04, `TIL311` $80 | unchanged |
    | P1 | I/O card data port for the device selected in P0 (UART registers, switches in / LEDs out, LCD, TIL311) | unchanged |
    | P2 | -IO-SEL2 on the I/O card's header, nothing wired; the emulator's console (`OUTA P2`/`INP P2`) | stays the emulator console; reserved to the I/O card |
-   | P3-P7 | -IO-SEL3..7 on the I/O card's header (its 74138 decodes all eight, the card wires two) | reserved to the I/O card (a second UART, a printer port…); since nothing on the card uses them, probably usable by another card that decodes them itself - verify on the board first (BACKLOG, 2026-09-24). The I/O card V1.2 (designed 2026-11-18, not ordered, `docs/cards/io.md`) puts a DS12885 clock on P6/P7; both emulators model it with `Y1IO_CARD=v1.2` |
+   | P3-P7 | -IO-SEL3..7 on the I/O card's header (its 74138 decodes all eight, the card wires two) | reserved to the I/O card (a second UART, a printer port…); since nothing on the card uses them, probably usable by another card that decodes them itself - verify on the board first (BACKLOG, 2026-09-24). The I/O card V1.2 (designed 2026-11-18, ordered 2026-12-02, not built yet, `docs/cards/io.md`) puts a DS12885 clock on P6/P7; both emulators model it with `Y1IO_CARD=v1.2` |
    | P8 | free on 2026-09-22; the memory card v2.0's CF since 2026-11-03 | **CF register select** (write-only latch): bits 0-2 = ATA register 0-7, bit 3 = CF reset (1 = held; 2026-09-23: the card design chose a hardware reset over the CS1 control block, `docs/cards/cf.md` section 5), bits 4-7 ignored |
    | P9 | free on 2026-09-22; the memory card v2.0's CF since 2026-11-03 | **CF data**: reading/writing it strobes -IOR/-IOW on the selected register |
    | PA | free | video card v2: 6845 address register (RS = 0); v2 removed 2026-11-18, the V4 uses PA-PF |
@@ -48,8 +48,8 @@ was never built and was removed on 2026-11-18.
    | PE, PF | free | free (second CF select+data, sound; the RTC went to P6/P7 on the I/O card V1.2) |
 
    **Note 2026-11-30:** PA-PF are the video card V4's (`docs/cards/video-v4.md` section 9: the 6845 on PA / PB, the
-   status and control on PC / PF, the PS/2 section on PD / PE). The video card V1.4 (designed 2026-11-30, not
-   ordered, `hardware/cards/video/kicad/v1.4/README.md`) is the V1.3 with the V4.0's PS/2 section, keyboard only, on
+   status and control on PC / PF, the PS/2 section on PD / PE). The video card V1.4 (designed 2026-11-30, ordered
+   2026-12-02, not built yet, `hardware/cards/video/kicad/v1.4/README.md`) is the V1.3 with the V4.0's PS/2 section, keyboard only, on
    **PD / PE** with the same bits; polled, its INT-EN jumper off by default. The two cards are never in the machine
    together: both answer at $D000 and both decode PD / PE, so only one of the two is in the machine at a time
    (`docs/programming/IO-PORTS.md` section 2).

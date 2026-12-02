@@ -346,7 +346,7 @@ the start of phase 3). Still to do, in the plan's order:
    `create` with load/exec (done), a no-echo console read (done: `UARTINNE`/`SYS_CONIN`).
 4. **Video console + PS/2 keyboard** behind the console vectors: the video card V4 (the 6845 on PA/PB, PS/2 on
    PD/PE; `docs/cards/video-v4.md`, its software on the branch `video-v4-software`). The video card v2 planned here
-   was removed on 2026-11-18, never built. On main, the video card V1.4 (designed 2026-11-30, not ordered) puts the
+   was removed on 2026-11-18, never built. On main, the video card V1.4 (designed 2026-11-30, ordered 2026-12-02, not built yet) puts the
    V4.0's PS/2 keyboard on the V1 card at the same ports PD/PE, polled behind the console vectors (`ROM 2026-11-30`,
    not burned): Y1/OS needs no change. The V1.4 and the V4 both answer at $D000 and both decode PD/PE, so only one
    is in the machine.

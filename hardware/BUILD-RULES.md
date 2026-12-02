@@ -12,10 +12,11 @@ source below is a video V2.0 README or review, it is in the git history before t
 ## Scope
 
 - **Rules for new boards** (section 1) are for future work only. They do not apply to any card already built or
-  ordered: everything in [`docs/system/MACHINE.md`](../docs/system/MACHINE.md), and the memory card v2.0 (ordered
-  2026-10-09). The video card V4.0 (not ordered) follows them from the start, silk at angle 270 included
-  (2026-11-18), and so do the V4.1 (2026-11-24, not ordered, stopped 2026-11-29) and the V1.4 (2026-11-30, not
-  ordered); the V4.0 and the V1.4 are on the next order.
+  ordered: everything in [`docs/system/MACHINE.md`](../docs/system/MACHINE.md), the memory card v2.0 (ordered
+  2026-10-09), and the I/O card V1.2 and the video card V1.4 (both ordered 2026-12-02, JLCPCB Y67-2000765A and
+  Y65-2000765A). The video card V4.0 (held, not ordered, Ken 2026-12-02) follows them from the start, silk at angle 270
+  included (2026-11-18), and so do the V4.1 (2026-11-24, not ordered, stopped 2026-11-29), the V1.4 (2026-11-30) and
+  the I/O V1.2 (2026-11-18), which were drawn to them before their order.
 - **Always ask Ken before changing a card that might be built, ordered or in production**, for any change at all.
 - The other sections describe how the existing cards were built.
 
@@ -110,9 +111,9 @@ boards carry `cottageworker.com`).
 |---|---|---|
 | Sequencer-logic V2.1l | 218 × 114 mm (lengthened) | `FABRICATED.md` |
 | Sequencer-memory | 114 × 152 mm, no bus connector | `BUS.md` |
-| Video V4.0 | 250 × 113.97 mm (not ordered; on the next order) | video V4.0 JLCPCB order parameters |
-| Video V1.4 | 220 × 113.97 mm (on the next order) | video V1.4 README, `pcb-check.ini` |
-| I/O V1.2 | 218 × 113.97 mm (on the next order) | I/O V1.2 README, `pcb-check.ini` |
+| Video V4.0 | 250 × 113.97 mm (held, not ordered, 2026-12-02) | video V4.0 JLCPCB order parameters |
+| Video V1.4 | 220 × 113.97 mm (ordered 2026-12-02, Y65-2000765A) | video V1.4 README, `pcb-check.ini` |
+| I/O V1.2 | 218 × 113.97 mm (ordered 2026-12-02, Y67-2000765A) | I/O V1.2 README, `pcb-check.ini` |
 | Video V4.1 | 260 × 113.97 mm, six layers (the J5/J6 stack did not route on four); two 2x20 sockets mid-board for a second card | video V4.1 README |
 | Bus tester v3.1 | 114 × 178 mm, never built | `BUS.md` |
 | Bus jumpers (horizontal v3.0 / v3.2, vertical) | 231 × 70, 231 × 115 and 76 × 114 mm; obsolete, not fitted | `FABRICATED.md` |

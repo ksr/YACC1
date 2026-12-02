@@ -1,6 +1,6 @@
 # Video card V4.1 - the V4.0 with two headers for a second card
 
-**A design (2026-11-24), not ordered, not built; stopped 2026-11-29: the V4.0 is back on the next order in its place.** The V4.0 (`../v4.0/`, untouched) with what a second card needs to draw
+**A design (2026-11-24), not ordered, not built; stopped 2026-11-29: the V4.0 is back on the next order in its place (and the V4.0 itself held, not ordered, 2026-12-02).** The V4.0 (`../v4.0/`, untouched) with what a second card needs to draw
 in its graphics RAM in the slots the CPU leaves: J5 and J6 (2x20 sockets), IC47 and IC48, R24-R28, three-state
 multiplexers, the RAM's other 64K as control 2 bit 4 (BANK), and a hole under J6 and one at the front for standoffs.
 The 6845 is an HD68B45SP (Hitachi only) and is only written: R/W on ground, E from the write strobe alone (the V4.0's

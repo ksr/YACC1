@@ -23,8 +23,8 @@ it).
 YACC1 ("Yet Another Custom CPU") is a hand-built 8-bit TTL computer: an 8-bit accumulator and TMP register, eight
 16-bit registers R0-R7, microcoded, on a 96-pin bus. The cards: backplane, a two-board sequencer (logic + microcode
 memory), ALU, two index-register cards, memory (RAM, the 8K ROM, TMP registers), I/O (16550 UART console, switches,
-LEDs, TIL311s), a 6845 video card (working since 2026-10-21; the V1.4, the same card with a PS/2 keyboard, and its VGA successor,
-V4, designed and on the next order), and a bus tester for driving the bus by hand.
+LEDs, TIL311s), a 6845 video card (working since 2026-10-21; the V1.4, the same card with a PS/2 keyboard, ordered
+2026-12-02, and its VGA successor V4, designed and held, not ordered), and a bus tester for driving the bus by hand.
 
 <p align="center"><img src="media/video%20v1.0%20top.jpeg" alt="The 6845 video card V1.0 as built" width="360"></p>
 <p align="center"><em>The 6845 video card V1.0 as built, working in the machine since 2026-10-21.</em></p>
@@ -131,9 +131,9 @@ YACC1-D/
 | sequencer-memory | V2.1 + EEPROM adaptor | |
 | alu | V3.2 | |
 | register (index registers) | 1.1, two cards (R0-R3, R4-R7) | |
-| io | V1.1 | **V1.2**: a data buffer and a DS12885 clock on P6/P7, 4 layers, on the next order |
+| io | V1.1 | **V1.2**: a data buffer and a DS12885 clock on P6/P7, 4 layers; ordered 2026-12-02 at JLCPCB, order Y67-2000765A (5 pcs), not built yet |
 | memory | v2.0 (v1.3 + the CompactFlash interface on P8/P9; in the machine since 2026-11-09, in place of the v1.3) | |
-| video | V1.0 (6845 fitted 2026-10-21) | **V4.0** (VGA, `docs/cards/video-v4.md`) and **V1.4** (the v1.3 with a PS/2 keyboard), on the next order; v1.1-v1.3 and V4.1 designs before them |
+| video | V1.0 (6845 fitted 2026-10-21) | **V1.4** (the v1.3 with a PS/2 keyboard): ordered 2026-12-02 at JLCPCB, order Y65-2000765A (5 pcs), not built yet. **V4.0** (VGA, `docs/cards/video-v4.md`): held, not ordered (Ken, 2026-12-02). V4.1 stopped (2026-11-29); v1.1-v1.3 designs before them |
 | cf | | v1.0, a separate CF card, superseded by memory v2.0 |
 | bus-tester | V1.1 (2016; a bench tool) | V3.1 (2020, never ordered) |
 | mem-switch, mem-register | bring-up cards (switch ROM at $0000, 16-byte RAM at $0010), fitted when needed | |

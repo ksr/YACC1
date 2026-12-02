@@ -552,7 +552,7 @@ What was known to be wrong before the 6845 went in, and how each was settled:
    is a 74163 (a synchronous clear: a clean one-dot CHARCLOCK).
 5. (6.3) 74LS outputs driving 74HC inputs (IC28): measure the high level at IC28 pin 2. Moot since IC28 is a 74163.
 
-The next to order (not ordered) are `hardware/cards/video/kicad/v4.0/` (2026-11-12, the VGA card; back on the order since 2026-11-29) and `hardware/cards/video/kicad/v1.4/` (2026-11-30, the v1.3 with a PS/2 keyboard on ports PD/PE; only one of the two in the machine at a time). Before them: v4.1 = the V4.0 with two headers for a second card (2026-11-24, stopped 2026-11-29); v1.3 = the DOTS jumper, v1.2 = the bench fixes, v1.1 from 2026-09-21; the Eagle folder is the record of the built board.
+`hardware/cards/video/kicad/v1.4/` (2026-11-30, the v1.3 with a PS/2 keyboard on ports PD/PE, no DB9) was ordered 2026-12-02 (JLCPCB Y65-2000765A, 5 pcs; not built yet); `hardware/cards/video/kicad/v4.0/` (2026-11-12, the VGA card) is held, not ordered (Ken, 2026-12-02); only one of the two in the machine at a time. Before them: v4.1 = the V4.0 with two headers for a second card (2026-11-24, stopped 2026-11-29); v1.3 = the DOTS jumper, v1.2 = the bench fixes, v1.1 from 2026-09-21; the Eagle folder is the record of the built board.
 
 ---
 

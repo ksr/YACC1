@@ -1,6 +1,6 @@
 # video-v1.4 — design note: V1.3 with a PS/2 keyboard (2026-11-30)
 
-**Design under way (decided 2026-11-30, section 6): on the next order; routed 2026-11-30, pcb-check without failures (again after the silk changes and JP1's removal, 5e829a66); X2, the DB9, removed 2026-12-01 ("X2 removed", below), not ordered (section 7).** V1.4 is the V1.3 card (`../v1.3/`: the DOTS jumper,
+**Ordered 2026-12-02 at JLCPCB, order Y65-2000765A (5 pcs); not built yet.** Decided 2026-11-30 (section 6); routed 2026-11-30, pcb-check without failures (again after the silk changes and JP1's removal, 5e829a66, and after X2's removal, 3e01f81c); X2, the DB9, removed 2026-12-01 ("X2 removed", below), so the board as ordered has no DB9. The files sent are in `order-2026-12-02-rev1.4/` (the gerber zip, the placement and schematic PDFs, the parts list and the pcb-check report), recorded in `FABRICATED.md` beside this README (section 7). V1.4 is the V1.3 card (`../v1.3/`: the DOTS jumper,
 80 x 24 or 64 x 24 on a TV-rate monitor, 4 layers, the 2K window at $D000, the 6845 at $D800 / $D802 and the
 read-back latch at $D801, JP1 on V1.3) with a **PS/2 keyboard**, so that the machine has a console of its own: the screen it already has,
 and a keyboard in place of the serial terminal. The choices are settled (section 6).
@@ -140,11 +140,12 @@ placer, Freerouting, checks, the order's files), with the PS/2 jacks rendered fi
 | Emulators | a V1.4 card in `software/videomodel.h` (the V4 model's PS/2 queue), both emulators |
 | Board tooling | `v14_netlist.py`, `gen_v14.py`, `build.sh` from the V4.0's; the V1.3 circuit checked against its netlist |
 | Tests (`make check`) | the netlist's own checks; a `v14_netsim.py` as `v40_netsim.py` (the port decode, FULL / BUSY, the data latch at the parts' delays); the V1.4 card in `tests/video` on both emulators (a key in, the ROM's console out); the sketch already compiled |
-| Before an order | pcb-check `--layers 4 --tests` |
+| Before an order | pcb-check `--layers 4 --tests` (done; ordered 2026-12-02) |
 
 ## 5. Against the V4.0
 
-The V4.0 has this keyboard already, with VGA, 80 x 25, a graphics layer and the mouse, and is on the next order.
+The V4.0 has this keyboard already, with VGA, 80 x 25, a graphics layer and the mouse; it was to be on the same
+order, and is held, not ordered (Ken, 2026-12-02).
 V1.4 is for the TV-rate monitor and the V1 line's software as it is on main: a keyboard for the machine as built,
 without waiting for the V4 line. If the V4.0 replaces the V1 card in the machine, a V1.4 is not needed.
 
@@ -152,14 +153,19 @@ without waiting for the V4 line. If the V4.0 replaces the V1 card in the machine
 
 | # | Question | Decided |
 |---|---|---|
-| 1 | Build V1.4 at all, beside the V4.0? | **Yes, on the next order**, with the V4.0 |
+| 1 | Build V1.4 at all, beside the V4.0? | **Yes, on the next order**, with the V4.0 (ordered 2026-12-02; the V4.0 held) |
 | 2 | Keyboard only, or the mouse jack too? | **Keyboard only**: the mouse jack (the V4.0's J3) left off, its two pull-ups kept; the firmware unchanged |
 | 3 | Ports PD / PE, or addresses in the window? | **The I/O ports PD / PE, as the V4.0** |
 | 4 | Polled, or by interrupt? | **Polled** (the default): the interrupt circuit fitted, its INT-EN jumper off |
 | 5 | A longer board, or the V1.3's 177.8 mm packed? | **About 220 mm**, the length from the placement |
 | 6 | The V4.0's tooling, or the converted V1.3 schematic? | **The V4.0's tooling**: `v14_netlist.py`, `gen_v14.py`, `build.sh` |
 
-## 7. The board so far (2026-11-30): placed and routed, not ordered
+## 7. The board (2026-11-30): placed and routed; ordered 2026-12-02
+
+**Ordered 2026-12-02 at JLCPCB, order Y65-2000765A, 5 pcs**, by `pcb-check --archive` from the board at f1d02a88
+(zip SHA-256 4b61a87f6e0c...): the files sent are in `order-2026-12-02-rev1.4/`, the order in `FABRICATED.md`. Not
+built yet. Laying the MD-60SM and the RCA on the 1:1 print (below) was not recorded as done before the order: do it
+when the parts are in hand, before soldering.
 
 The circuit, the schematic and the routed board are drawn the V4.0's way:
 
@@ -169,7 +175,7 @@ The circuit, the schematic and the routed board are drawn the V4.0's way:
 | `gen_v14.py`, `build.sh` | the schematic, the project rules, the board, the silkscreen, the checks; `PLACE=1 ./build.sh` stops after the placement, `./build.sh` routes with Freerouting, runs the reports and the checks and writes the order's files; `SILK=1 RELABEL="REF"` places those parts' labels again on the routed board |
 | `video-v1.4.kicad_sch` + seven sheets | Bus, CRTC and RAM, Clock, Text, Video out, PS2, Power |
 | `video-v1.4.kicad_pcb` | the routed board |
-| `gerbers/`, `video-v1.4-gerbers.zip`, `video-v1.4-jlcpcb-order.txt` | the order's files and its parameters, **not ordered** |
+| `gerbers/`, `video-v1.4-gerbers.zip`, `video-v1.4-jlcpcb-order.txt` | the order's files and its parameters (the parameters file's own header still says NOT ORDERED: `gen_v14.py fab` writes it; the order is in `FABRICATED.md` and `order-2026-12-02-rev1.4/`) |
 | `pcb-check.ini` | pcb-check's settings for this board |
 | `reports/` | netlist, ERC, DRC, the netlist proof, the schematic PDF, the renders (top and bottom, the PS/2 jack fitted) |
 | `video-v1.4-placement.pdf` | the placement drawing (outline, bodies, silkscreen) |

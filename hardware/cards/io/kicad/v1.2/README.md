@@ -2,7 +2,10 @@
 
 **Designed and routed 2026-11-18; settled as drawn 2026-11-19 (four layers, 218 mm, the panel's arrangement, the
 labels); that day's two changes to the silkscreen: a `+` at the cell's holder, and five labels moved; routed again
-2026-11-23 without the TTL serial header, the TX/RX block's settings drawn on the silkscreen. Not ordered.**
+2026-11-23 without the TTL serial header, the TX/RX block's settings drawn on the silkscreen. Ordered 2026-12-02 at
+JLCPCB, order Y67-2000765A (5 pcs); not built yet.** The files sent are in `order-2026-12-02-rev1.2/` (the gerber zip,
+the placement and schematic PDFs, the parts list and the pcb-check report: no failures, no warning), recorded in
+`FABRICATED.md` beside this README.
 The V1.1 card in the machine (`../../eagle/v1.1`, built 2020-11-29)
 with what `docs/cards/io.md` section 8 lists for a next revision: a data buffer between the bus and the card, a DS12885
 real-time clock on ports 6 and 7, the DB9 at the top edge with the panel under it. **To software
@@ -227,8 +230,9 @@ stood beside DS1's `TIL311 HI`. Moved the same day ("Five labels are given their
 ## The pre-order check
 
 `~/Developer/pcb-check/pcb-check io-v1.2.kicad_pcb io-v1.2-gerbers.zip --layers 4`, with the settings in
-`pcb-check.ini` beside the board. The order's files are `gerbers/` and `io-v1.2-gerbers.zip`. **Nothing is ordered**:
-the card is row 11 of pcb-check's `orders/next-order.md`.
+`pcb-check.ini` beside the board. The order's files are `gerbers/` and `io-v1.2-gerbers.zip`. Until 2026-12-02
+nothing was ordered (the card was row 11 of pcb-check's `orders/next-order.md`); **ordered 2026-12-02 at JLCPCB, order
+Y67-2000765A, 5 pcs**, by `pcb-check --archive` from the board at f1d02a88 (zip SHA-256 b61729d348f6...).
 
 2026-11-18, without `--tests`: **no failures.** The four copper layers, 700 plated holes and 631 pads rebuilt from
 the gerbers give the schematic's 129 nets (127 since 2026-11-23) with no short and no open; each plane is one piece; the bus connector's 96
@@ -297,7 +301,7 @@ the same apart from their date lines. `build.sh: ALL CHECKS PASS` (DRC: unconnec
 notes, DS3 and X1 now differ from their library footprints and X1's silk circle crosses its smaller pads).
 pcb-check `38959ee` with `--tests` on the committed board (the tree's `make && make check` passes): **no failures,
 no warning**, 41 lines pass, INDEPENDENT among them; the table's two notes remain. Its four copper pictures are in
-`reports/io-v1.2-copper-*.png`. **This is the board as it stands; nothing is ordered.**
+`reports/io-v1.2-copper-*.png`. **This is the board as it stands, and the board ordered on 2026-12-02** (Y67-2000765A).
 
 The check's four pictures of the copper draw each pad as the shape it is since pcb-check `e65eabd` (2026-11-19); in
 the pictures of the runs before it a rounded-square pad (pin 1 of every DIP) is a speck, an oval pad a circle. The
@@ -309,9 +313,10 @@ each reference with its function (`S7 BIT 7`, `LED8 OUT`), as the board-layout r
 
 ## Next
 
-1. Before any order: the check's four pictures of the copper and the zip in the fab's gerber viewer, by eye; the
-   DB9, a toggle, a TIL311, the LCD module and the cell's holder laid on the 1:1 print (`io-v1.2-1to1.pdf`, above).
-   `pcb-check --tests` again if the board changes.
+1. ~~Before any order~~ (ordered 2026-12-02, Y67-2000765A; not built yet): the check's four pictures of the copper
+   and the zip in the fab's gerber viewer, by eye; the DB9, a toggle, a TIL311, the LCD module and the cell's holder
+   laid on the 1:1 print (`io-v1.2-1to1.pdf`, above). Not recorded as done before the order: laying the parts on the
+   print is left for the build, with the parts in hand, before soldering.
 2. To verify on the V1.1 card in the machine: whether its INT header is fitted and what -INT reads (above); the
    frequency on its oscillator can (1.8432 MHz is what the monitor's divisor says); the fitted values of RN2 and
    R3-R10, for the record.

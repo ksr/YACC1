@@ -1,7 +1,7 @@
 # Video card 2 - a drawing engine on the video card V4.1
 
 **A design note (2026-11-26), not ordered; stopped 2026-11-29 with the V4.1 (the V4.0, without the second card's
-headers, is back on the next order).** On main this note is all there is. The branch `card2-schematic` (not merged)
+headers, is back on the next order; held, not ordered, since 2026-12-02).** On main this note is all there is. The branch `card2-schematic` (not merged)
 has the card drawn: its schematic, its logic in HDL and a four-layer board routed 2026-11-27; there the stack's parts
 were settled on 2026-11-29 (ESQ-120-23 sockets on the V4.1, TSW-120-07 headers, 16 mm spacers), which replaces "The
 height" below. The second card that stands on the video card V4.1 through its

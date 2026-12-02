@@ -1,6 +1,6 @@
 # Fabricated boards
 
-Generated 2026-12-01 by `tools/gen_fabricated.py` from `tools/fabricated.py` (edit the table, then re-run).
+Generated 2026-12-02 by `tools/gen_fabricated.py` from `tools/fabricated.py` (edit the table, then re-run).
 Every Eagle revision folder under `hardware/` is listed, and the KiCad revisions that were ordered (the KiCad designs never ordered are in `hardware/KICAD.md`); the ones with status **in-machine** or **fabricated** also carry a `FABRICATED` marker file.
 "presumed" means the only evidence is that the folder sat in `PCB/Production` in the old tree.
 Fabrication output (gerber zips, CAM jobs, drill/photoplotter logs, order invoices) lives in the revision's own `fab/` folder (`eagle/<rev>/fab/`), and a KiCad board's order zip beside the board. Where the tree holds no fab output the board was most likely ordered by uploading the `.brd` straight to OSH Park, so the `.brd` in the design folder IS what was sent.
@@ -92,6 +92,7 @@ Fabrication output (gerber zips, CAM jobs, drill/photoplotter logs, order invoic
 |---|---|---|---|---|
 | V1.1 | in-machine (2026-09-19) | `cards/io/eagle/v1.1` | `cards/io/eagle/v1.1/fab/` CAMOutputs/ | PCB/Production, 2020-11-29 (the Working copy of 2020-07-31 was the same board with the old Bus V3.1 net names; folded in 2026-09-20, only its Notes.rtf kept: it adds the never-done V1.2 ideas - directional data-bus buffer driven by -IO-RD, IC5 pin 5 to -BUS-EN). CAMOutputs in v1.1/fab |
 | V1.0 | fabricated | `cards/io/eagle/deprecated/v1.0` | `cards/io/eagle/deprecated/v1.0/fab/` CAMOutputs/ | PCB/Production until 2021-01 |
+| V1.2 | fabricated (2026-12-02) | `cards/io/kicad/v1.2` | `cards/io/kicad/v1.2/` io-v1.2-gerbers.zip | ORDERED from JLCPCB 2026-12-02 (Ken), order Y67-2000765A, 5 pcs, 4 layers: the zip of commit f1d02a88, checked and stored by pcb-check --archive in order-2026-12-02-rev1.2/ (its FABRICATED.md). Not yet received or built. |
 
 ### mem-register
 
@@ -117,6 +118,13 @@ Fabrication output (gerber zips, CAM jobs, drill/photoplotter logs, order invoic
 | v1.0 | fabricated | `cards/memory/eagle/deprecated/v1.0` | `cards/memory/eagle/deprecated/v1.0/fab/` CAMOutputs/ | PCB/Production until 2021-01 |
 | v1.3 | design-only | `cards/memory/eagle/deprecated/v1.3-do-not-use` | - | DO NOT USE - EARLIER SAVE (Notes 2025-03-06, board 2021-03-17) of the v1.3 design, NOT the built card (found 2026-09-24; was eagle/v1.3 until it was renamed and deprecated 2026-09-24): no IC15, IC5 pin 19 on -VMA, TMP registers IC26-IC29 and RN5/RN6 placed off the board, unrouted. Kept for its history (Notes.md/.rtf, ROM ZSelect.circ). fab/Memory V1_2025-06-27.zip is the built card's gerber set (= the order's; its design is eagle/v1.3); fab/CAMOutputs/ are older 2020 CAM runs. The Working folder also held V1.0 files (= revision 1.1) and an earlier save of V1.2 - removed 2026-09-20 |
 
+### video
+
+| Revision | Status | Design | Files sent to fab | Note |
+|---|---|---|---|---|
+| V1.0 | in-machine (2026-09-18) | `cards/video/eagle/v1.0-fusion-export-2026-09-18` | **none in tree** | built from the Fusion 360 design (Fusion is the master; this folder is the 2026-09-18 Eagle export). Installed for bring-up; its MC6845 fitted 2026-10-21. The board file was exported as Blank V3.1.brd (the template it was started from) and is stored here as Video_1.0.brd. Inherits Blank V3.1's stale C3-C6 names (unused) |
+| V1.4 | fabricated (2026-12-02) | `cards/video/kicad/v1.4` | `cards/video/kicad/v1.4/` video-v1.4-gerbers.zip | ORDERED from JLCPCB 2026-12-02 (Ken), order Y65-2000765A, 5 pcs, 4 layers, without X2: the zip of commit f1d02a88, checked and stored by pcb-check --archive in order-2026-12-02-rev1.4/ (its FABRICATED.md). Not yet received or built. |
+
 ### protocard
 
 | Revision | Status | Design | Files sent to fab | Note |
@@ -137,12 +145,6 @@ Fabrication output (gerber zips, CAM jobs, drill/photoplotter logs, order invoic
 |---|---|---|---|---|
 | v2.1 | in-machine (2026-09-20) | `cards/sequencer-logic/eagle/v2.1` | `cards/sequencer-logic/eagle/v2.1/fab/` CAMOutputs/ | PCB/Production, 2020-12-01, 218x114 mm ('V2.1l' = the lengthened board); CAMOutputs in fab/. 'orig size/' = the V2.1 circuit on the original 178 mm outline (silk still says V2.0) plus an unrouted 'copy' - intermediates, never ordered. The old-YACC1/ gen-1 files were dropped 2026-09-20 (identical to archive/gen1-2015-2018) |
 | v2.0 | fabricated | `cards/sequencer-logic/eagle/deprecated/v2.0` | `cards/sequencer-logic/eagle/deprecated/v2.0/fab/` CAMOutputs/ | PCB/Production until 2021-01 |
-
-### video
-
-| Revision | Status | Design | Files sent to fab | Note |
-|---|---|---|---|---|
-| V1.0 | in-machine (2026-09-18) | `cards/video/eagle/v1.0-fusion-export-2026-09-18` | **none in tree** | built from the Fusion 360 design (Fusion is the master; this folder is the 2026-09-18 Eagle export). Installed for bring-up; its MC6845 fitted 2026-10-21. The board file was exported as Blank V3.1.brd (the template it was started from) and is stored here as Video_1.0.brd. Inherits Blank V3.1's stale C3-C6 names (unused) |
 
 ---
 *Public copy: `hardware/cards/alu/eagle/deprecated/v3.0-2layer/fab/alu4_2020-06-14.zip`, `hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/ROM ZSelect.circ`, `hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/fab/Memory V1_2025-06-27.zip`, `hardware/cards/memory/eagle/v1.3/fab/jlcpcb-order-2000765A-Y42.zip`, `hardware/cards/register/eagle/deprecated/v1.0/fab/jlcpcb-order-2000765A-Y6.rar` named in this document are kept in the private repository and not in this copy (`KEPT-PRIVATE.md` at the copy's root says why and where to get other people's work).*

@@ -3,7 +3,7 @@
 A battery-backed real-time clock for the YACC1: the time and date for programs, Kermit's timeouts in real seconds
 whatever the CPU clock, and file dates on the Y1/OS disk so that `make` can rebuild what is out of date. **Drawn on
 the I/O card V1.2** (2026-11-18: a DS12885 on ports P6/P7, `hardware/cards/io/kicad/v1.2`, section 5.1; designed and
-routed, not ordered, not built) and **modelled in both emulators** (`software/rtcmodel.h`, `Y1IO_CARD=v1.2`,
+routed; ordered 2026-12-02 at JLCPCB, order Y67-2000765A, 5 pcs; not built yet) and **modelled in both emulators** (`software/rtcmodel.h`, `Y1IO_CARD=v1.2`,
 2026-11-20, section 6). The machine's I/O card V1.1 has no clock. Sections 2 to 5 are the plan of 2026-11-03 and
 2026-11-12 that led to the drawing; section 5.1 is the card as drawn.
 
@@ -132,11 +132,11 @@ This replaces the small card of section 5 as the plan when the I/O card is revis
 the quickest way to prove the software first, on the same ports.
 
 **Drawn 2026-11-18, on the I/O card V1.2** (`hardware/cards/io/kicad/v1.2`, `docs/cards/io.md` section 8; designed and
-routed, not ordered). As drawn:
+routed; ordered 2026-12-02, not built yet). As drawn:
 
 - **The chip**: a DS12885+ in the 24-pin PDIP, with a 32.768 kHz crystal for a 6 pF load (Y1, beside the chip's pins 2
   and 3: 3 mm of track each, nothing else routed beside or under them) and a CR2032 in a flat holder (BT1, Keystone
-  103) straight on VBAT. Its pins are the data sheet's as System-5's IO panel has them (`~/Developer/elf`
+  103) straight on VBAT. Its pins are the data sheet's as System-5's IO panel has them (System-5's repository,
   `hardware/io-panel/kicad/rev-a`, read from the data sheet on 2026-11-18): MOT low for Intel bus timing, -CS low,
   -RESET high (the data sheet's typical connection: the control registers then keep their state through a power
   failure), SQW open.
@@ -192,7 +192,7 @@ In the order it can be done, all testable on the emulators before the hardware e
    5; date: year - 1980 7 bits, month 4, day 5; little-endian), 0 = no date. Both kernels stamp a file at CLOSE when
    the clock is there; `p8xfs.py put` stamps the host file's time, `ls` shows it. **The C kernel has 69 bytes free**
    (2026-11-03): the stamping needs room found there first. P8X shares the format: **to verify** that P8X/OS ignores
-   bytes 25..31 (`~/Developer/p8x`, read-only).
+   bytes 25..31 (P8X's repository, read-only).
 6. **`make`**: when a target and a prerequisite both have dates, the target is rebuilt if it is older; else today's rule
    (missing, or a prerequisite built in this run). `dir` and `ls` show the dates.
 7. **The compiler's header**: y1cc on the machine writes the real date instead of `0000-00-00 00:00` (the selfhost

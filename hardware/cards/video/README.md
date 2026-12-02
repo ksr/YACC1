@@ -6,9 +6,10 @@ only SV3 5–6), cascaded from -VMA, into the memory card's undecoded $D000 bloc
 and sync on the card; the LM1881 sync-converter Eagle project in `archive/eagle-projects/` is the related
 composite-video experiment.
 
-**KiCad is the master design: the cards on the next order are `kicad/v4.0/` (2026-11-12, generated from `v40_netlist.py`
-by `build.sh`; back on the order since 2026-11-29) and `kicad/v1.4/` (2026-11-30, from `v14_netlist.py` by `gen_v14.py` /
-`build.sh`); `kicad/v4.1/` (2026-11-24, stopped 2026-11-29), `kicad/v1.3/`, `kicad/v1.2/` and `kicad/v1.1/` are designs before them — Fusion 360 abandoned for this card.**
+**KiCad is the master design: `kicad/v1.4/` (2026-11-30, from `v14_netlist.py` by `gen_v14.py` / `build.sh`) was
+ordered 2026-12-02 (JLCPCB Y65-2000765A, 5 pcs; not built yet; the files sent in `kicad/v1.4/order-2026-12-02-rev1.4/`),
+and `kicad/v4.0/` (2026-11-12, generated from `v40_netlist.py` by `build.sh`; back on the order list since 2026-11-29)
+is held, not ordered (Ken, 2026-12-02); `kicad/v4.1/` (2026-11-24, stopped 2026-11-29), `kicad/v1.3/`, `kicad/v1.2/` and `kicad/v1.1/` are designs before them — Fusion 360 abandoned for this card.**
 `eagle/v1.0-fusion-export-2026-09-18/` is the Fusion export of the BUILT card (`Video_1.0.sch/.brd`, exported by Fusion as
 "Blank V3.1.brd" because the design started from the blank template) and `kicad/v1.0-fusion-export-2026-09-18/` its
 generated, proven conversion; both are the record of what was built. One version built, in the machine for bring-up
@@ -18,17 +19,17 @@ R14), E straight from the strobe (the R1/C1 one-shot removed), IC28 a 74163, Q2 
 ordered): 6 or 8 dots a character chosen by one jumper (DOTS, JP2: 80 x 24 or 64 x 24 from a 12 MHz crystal, both fonts
 in one EPROM, the mode readable at `$D801` bit 0, the card ID on bit 2 = 0: latch 3D tied low; the card in the
 machine reads bit 2 = 1 through a jumper on JP1 3-4; `ROM 2026-10-22` picks its geometry from them), on a new 4-layer board (In1 GND plane, In2 VCC plane) routed from
-scratch (`kicad/v1.3/README.md`, `build.sh`). **V1.4** (2026-11-30, not ordered; on the next PCB order): the V1.3 with a PS/2 keyboard, the V4.0's PS/2 section
+scratch (`kicad/v1.3/README.md`, `build.sh`). **V1.4** (2026-11-30; ordered 2026-12-02, JLCPCB Y65-2000765A, 5 pcs, not built yet): the V1.3 with a PS/2 keyboard, the V4.0's PS/2 section
 (ATmega328P, `embedded/video-ps2`) on I/O ports PD / PE, keyboard only, polled (the INT-EN jumper JP3 fitted off). It
 has no JP1 (removed 2026-11-30): the $D801 latch's bit 3 is tied to GND and says a keyboard is there, its free inputs
 (bits 1, 4-7) are tied to VCC, so it reads $F3 (DOTS open) or $F2 (fitted), and `ROM 2026-11-30` (not burned) reads it.
 It has no DB9 either (X2 removed 2026-12-01): its video output is the RCA, J3 `COMPOSITE`. JP2 reads `DOTS: ON=8` /
 `OFF=6`; 220 x 114 mm, 4 layers, routed, the pre-order check without a failure (`kicad/v1.4/README.md`). It is never in the machine with a V4: both answer at
 $D000 and both decode PD / PE. **V4.0** (not ordered; on the next PCB order: the V4.1 took its place 2026-11-24, and
-the V4.0 is back since 2026-11-29): the 6845 on VGA, 80 x 25
+the V4.0 was back since 2026-11-29; **held, not ordered (Ken, 2026-12-02)**; its FTDI silk tidied 2026-12-01): the 6845 on VGA, 80 x 25
 characters of 8 x 16 dots and a 640 x 400 graphics layer behind the window $D800-$DFFF, every register on I/O ports
 PA-PF, two PS/2 ports on an ATmega328P (`embedded/video-ps2`); 250 mm long, 4 layers (`kicad/v4.0/README.md`,
-`docs/cards/video-v4.md`). **V4.1** (2026-11-24, not ordered; stopped 2026-11-29, the V4.0 on the order in its place): the V4.0 with two headers for a second card
+`docs/cards/video-v4.md`). **V4.1** (2026-11-24, not ordered; stopped 2026-11-29, the V4.0 on the order list in its place): the V4.0 with two headers for a second card
 that draws in its graphics RAM and a write-only 6845 (HD68B45SP), 48 ICs, 260 mm long, 6 layers, routed 2026-11-26 with every
 check passing (`kicad/v4.1/README.md`, `docs/cards/video-v4.md` section 14). Two designs between, never built and removed on 2026-11-18 (in the git history): V2.0
 (v1.3 plus a 512 x 192 graphics layer, registers on ports, PS/2) and V3 (the HD63484 ACRTC on VGA).

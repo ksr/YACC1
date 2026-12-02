@@ -540,9 +540,9 @@ read (3.3) — a software rule. The emulator implements exactly this latch (`y1u
 | P3–P7 | `-IO-SEL3..7` on the I/O card's header, unused; reserved to that card |
 | P8 | CompactFlash register-select latch (ATA register 0–7 in bits 0–2, bit 3 = CF reset) |
 | P9 | CompactFlash data. Both on the memory card v2.0's CF section (the CF card v1.0 circuit, `docs/cards/cf.md`), built 2026-11-03; Y1/OS boots from it with the ROM's `O` command; the ROM driver and both emulators use the same ports |
-| PA–PF | free on the machine as built. The video card V4 (designed, not ordered) puts its registers on PA–PF (`docs/cards/video-v4.md`) |
+| PA–PF | free on the machine as built. The video card V4 (designed, held, not ordered) puts its registers on PA–PF (`docs/cards/video-v4.md`) |
 
-The I/O card V1.2 (designed, not ordered, `docs/cards/io.md`) adds a DS12885 clock on P6/P7; both emulators model it
+The I/O card V1.2 (ordered 2026-12-02, not built yet, `docs/cards/io.md`) adds a DS12885 clock on P6/P7; both emulators model it
 when started with `Y1IO_CARD=v1.2` (`software/rtcmodel.h`, 2026-11-20).
 
 ### 9.4 OUT and IN
