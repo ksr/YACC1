@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="480" viewBox="0 0 1240 480" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The jumpers of the video card V1.0">
+<title>The jumpers of the video card V1.0</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="479" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Jumpers: the block, the dot clock and the card's revision</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The settings of the card in the machine. On SV3 a jumper is a 0; on JP1 a jumper is a 1.</text>
+<rect x="24" y="90" width="372" height="360" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="40" y="118" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">SV3 (2 x 4): which 4K block</text>
+<text x="40" y="360" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">A pair with a jumper is a 0, open a 1,</text>
+<text x="40" y="379" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">compared with ADDR15-12.</text>
+<text x="40" y="398" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Only pins 5-6 joined: 1101 = $D,</text>
+<text x="40" y="417" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the card answers at $D000-$DFFF.</text>
+<rect x="434" y="90" width="372" height="360" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="450" y="118" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">SV4 (1 x 3): the dot clock</text>
+<text x="450" y="360" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">1-2: the crystal itself (11.0592 MHz);</text>
+<text x="450" y="379" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">2-3: half of it.</text>
+<text x="450" y="398" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">In the machine: 1-2.</text>
+<rect x="844" y="90" width="372" height="360" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="860" y="118" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">JP1 (2 x 7): the read-back latch</text>
+<text x="860" y="360" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The byte the CPU reads at $D801 (and</text>
+<text x="860" y="379" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">every odd address above). A jumper on</text>
+<text x="860" y="398" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">3-4 makes bit 2 a 1: the ROM loads the</text>
+<text x="860" y="417" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">80 x 24 table of V1.0-V1.2.</text>
+<text x="90" y="160" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">1</text>
+<text x="90" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">2</text>
+<rect x="80" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="80" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="90" y="258" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">ADDR15</text>
+<text x="90" y="280" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<text x="160" y="160" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">3</text>
+<text x="160" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">4</text>
+<rect x="150" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="150" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="160" y="258" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">ADDR14</text>
+<text x="160" y="280" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<text x="230" y="160" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">5</text>
+<text x="230" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">6</text>
+<rect x="220" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="220" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="215" y="165" width="30" height="60" rx="5" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<text x="230" y="258" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">ADDR13</text>
+<text x="230" y="280" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<text x="300" y="160" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">7</text>
+<text x="300" y="238" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal">8</text>
+<rect x="290" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="290" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="300" y="258" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">ADDR12</text>
+<text x="300" y="280" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<text x="80" y="310" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">ADDR15-12 must be 1 1 0 1</text>
+<rect x="520" y="180" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="530" y="230" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">1</text>
+<rect x="550" y="180" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="560" y="230" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">2</text>
+<rect x="580" y="180" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="590" y="230" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">3</text>
+<rect x="515" y="175" width="60" height="30" rx="5" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<rect x="880" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="880" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="890" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">1</text>
+<text x="890" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">2</text>
+<rect x="910" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="910" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="920" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">3</text>
+<text x="920" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">4</text>
+<rect x="940" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="940" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="950" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">5</text>
+<text x="950" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">6</text>
+<rect x="970" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="970" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="980" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">7</text>
+<text x="980" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">8</text>
+<rect x="1000" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="1000" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1010" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">9</text>
+<text x="1010" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">10</text>
+<rect x="1030" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="1030" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1040" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">11</text>
+<text x="1040" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">12</text>
+<rect x="1060" y="170" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="1060" y="200" width="20" height="20" rx="3" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1070" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">13</text>
+<text x="1070" y="238" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">14</text>
+<rect x="905" y="165" width="30" height="60" rx="5" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<text x="880" y="262" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">pin 3 is 5 V; pin 4 is the latch's input for</text>
+<text x="880" y="279" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">bit 2 (the maker calls it 3D): joined, bit 2 = 1</text>
+</svg>

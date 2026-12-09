@@ -1,0 +1,66 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+
+/> echo hello > /r1.txt
+
+/> cat /r1.txt
+
+hello
+/> echo more >>/r1.txt
+
+/> type /fruit.txt >/r2.txt
+
+/> echo third>>/r1.txt
+
+/> cat /r1.txt
+
+hello
+more
+third
+/> wc < /r1.txt
+
+3 3 17
+/> cmp /fruit.txt /r2.txt
+
+/> cd /bin
+
+/bin> pwd > /r3.txt
+
+/bin> cd /
+
+/> type r3.txt
+
+/bin
+/> cp /fruit.txt /r4.txt > /r5.txt
+
+cp: cannot create /r4.txt
+/> save /r6.bin 5000 10 >> /r1.txt
+
+cannot create
+/> echo x > /bin
+
+cannot write the > or pipe file
+/> cat < /nope
+
+cannot read the < file
+/> echo a >
+
+syntax: cmd [< in] [> out | >> out] [| cmd ...] (4 commands at most)
+/> echo a > b c
+
+syntax: cmd [< in] [> out | >> out] [| cmd ...] (4 commands at most)
+/> echo "a > b" 'c|d'
+
+"a > b" 'c|d'
+/> sort /r2.txt > /r2.txt
+
+/> head -3 /r2.txt
+
+apple 3 red
+apple 3 red
+banana 12 yellow
+/> exit
+
+bye
+>

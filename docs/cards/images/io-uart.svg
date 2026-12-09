@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Talking to the 16550 UART through P0 and P1">
+<title>Talking to the 16550 UART through P0 and P1</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="639" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The serial port: eight registers behind one data port</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The register number goes in bits 3-5 of P0, with UART-CS (bit 6). Then P1 reads or writes that register.</text>
+<text x="24" y="104" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="bold">register</text>
+<text x="110" y="104" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="bold">what it is</text>
+<text x="430" y="104" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="bold">P0 byte</text>
+<rect x="24" y="116" width="480" height="34" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="44" y="139" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="110" y="139" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">receive / transmit byte</text>
+<text x="430" y="139" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$40</text>
+<rect x="24" y="156" width="480" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44" y="179" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="110" y="179" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">interrupt enable</text>
+<text x="430" y="179" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$48</text>
+<rect x="24" y="196" width="480" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44" y="219" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">2</text>
+<text x="110" y="219" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">interrupt id / FIFO control</text>
+<text x="430" y="219" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$50</text>
+<rect x="24" y="236" width="480" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44" y="259" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">3</text>
+<text x="110" y="259" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">line control (bit 7: divisor access)</text>
+<text x="430" y="259" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$58</text>
+<rect x="24" y="276" width="480" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44" y="299" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">4</text>
+<text x="110" y="299" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">modem control</text>
+<text x="430" y="299" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$60</text>
+<rect x="24" y="316" width="480" height="34" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="44" y="339" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">5</text>
+<text x="110" y="339" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">line status</text>
+<text x="430" y="339" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$68</text>
+<rect x="24" y="356" width="480" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44" y="379" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">6</text>
+<text x="110" y="379" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">modem status</text>
+<text x="430" y="379" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$70</text>
+<rect x="24" y="396" width="480" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="44" y="419" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">7</text>
+<text x="110" y="419" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">scratch</text>
+<text x="430" y="419" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$78</text>
+<text x="24" y="460" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">With bit 7 of the line control set, registers 0 and 1</text>
+<text x="24" y="478" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">hold the baud-rate divisor instead.</text>
+<text x="540" y="104" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Sending (the monitor's uartout)</text>
+<rect x="540" y="118" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="137" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">PUSH</text>
+<text x="678" y="137" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">keep the byte</text>
+<rect x="540" y="152" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="171" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">OUTI P0,$68</text>
+<text x="678" y="171" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">register 5: line status</text>
+<rect x="540" y="186" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="205" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">INP P1</text>
+<text x="678" y="205" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">read it</text>
+<rect x="540" y="220" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="239" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ANDI $40</text>
+<text x="678" y="239" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">bit 6: transmitter empty?</text>
+<rect x="540" y="254" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="273" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">BRZ back</text>
+<text x="678" y="273" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">not yet: ask again</text>
+<rect x="540" y="288" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="307" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">POP</text>
+<text x="678" y="307" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">the byte again</text>
+<rect x="540" y="322" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="341" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">OUTI P0,$40</text>
+<text x="678" y="341" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">register 0</text>
+<rect x="540" y="356" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="550" y="375" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">OUTA P1</text>
+<text x="678" y="375" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">the byte goes out</text>
+<text x="900" y="104" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Receiving (uartin, its UART part)</text>
+<rect x="900" y="118" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="910" y="137" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">OUTI P0,$68</text>
+<text x="1038" y="137" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">register 5: line status</text>
+<rect x="900" y="152" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="910" y="171" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">INP P1</text>
+<text x="1038" y="171" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">read it</text>
+<rect x="900" y="186" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="910" y="205" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ANDI $01</text>
+<text x="1038" y="205" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">bit 0: a byte arrived?</text>
+<rect x="900" y="220" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="910" y="239" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">BRZ back</text>
+<text x="1038" y="239" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">not yet: ask again</text>
+<rect x="900" y="254" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="910" y="273" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">OUTI P0,$40</text>
+<text x="1038" y="273" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">register 0</text>
+<rect x="900" y="288" width="128" height="28" rx="5" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="910" y="307" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">INP P1</text>
+<text x="1038" y="307" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">the byte, in AC</text>
+<path d="M540,268 C514,268 514,166 540,166" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<path d="M900,234 C874,234 874,132 900,132" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="540" y="420" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Start-up sets the divisor to 3 and the format to 8 data bits, no parity, 1 stop bit:</text>
+<text x="540" y="440" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">1.8432 MHz / 16 / 3 = 38400 baud. (The oscillator's marking is not legible in the photo;</text>
+<text x="540" y="460" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">1.8432 MHz is what the working 38400 baud implies.)</text>
+<rect x="24" y="530" width="170" height="70" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="109" y="558" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC1 UART</text>
+<text x="109" y="580" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">TX and RX, logic levels</text>
+<path d="M194,565 L284,565" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<rect x="284" y="530" width="170" height="70" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="369" y="558" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2 232</text>
+<text x="369" y="580" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">to RS-232 levels</text>
+<path d="M454,565 L544,565" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<rect x="544" y="530" width="170" height="70" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="629" y="558" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">JP1</text>
+<text x="629" y="580" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">straight or crossed</text>
+<path d="M714,565 L804,565" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<rect x="804" y="530" width="170" height="70" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="889" y="558" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">J1 DB9</text>
+<text x="889" y="580" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">pin 2, pin 3; pin 5 ground</text>
+<path d="M974,565 L1064,565" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<rect x="1064" y="530" width="170" height="70" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1149" y="558" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">the Mac</text>
+<text x="1149" y="580" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">a USB serial adapter</text>
+</svg>

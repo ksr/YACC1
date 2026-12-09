@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="STAVR R3 writing $42 to $0013 on the Mem Register card">
+<title>STAVR R3 writing $42 to $0013 on the Mem Register card</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A write: STAVR R3, with R3 = $0013 and the accumulator = $42</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Steps 3-8 of the instruction, as the microcode runs it. One step is two periods of the clock.</text>
+<path d="M194,114 L194,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M354,114 L354,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M514,114 L514,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M674,114 L674,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M834,114 L834,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M994,114 L994,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1154,114 L1154,450" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="274" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">3</text>
+<text x="434" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">4</text>
+<text x="594" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">5</text>
+<text x="754" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">6</text>
+<text x="914" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">7</text>
+<text x="1074" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">8</text>
+<text x="24" y="159" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADDR0-15</text>
+<path d="M194,154 L200,136 L348,136 L354,154 L348,172 L200,172 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M354,154 L360,136 L1148,136 L1154,154 L1148,172 L360,172 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="274" y="159" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">PC</text>
+<text x="754" y="159" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$0013, from R3</text>
+<text x="24" y="217" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-MEM-WR</text>
+<path d="M194,194 L514,194" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M514,230 L674,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M674,194 L1154,194" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M514,194 L514,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M674,194 L674,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="522" y="244" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">from the sequencer</text>
+<text x="24" y="275" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-WR3</text>
+<path d="M194,252 L530,252" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M530,288 L690,288" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M690,252 L1154,252" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M530,252 L530,288" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M690,252 L690,288" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="706" y="302" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">delayed by IC7 and IC5</text>
+<text x="24" y="333" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M194,328 L354,328" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M354,328 L360,310 L828,310 L834,328 L828,346 L360,346 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M834,328 L1154,328" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="594" y="333" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$42, from the accumulator</text>
+<text x="24" y="391" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 3</text>
+<path d="M194,386 L200,368 L684,368 L690,386 L684,404 L200,404 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M690,386 L696,368 L1148,368 L1154,386 L1148,404 L696,404 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="442" y="391" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">what it held before</text>
+<text x="922" y="391" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$42</text>
+<path d="M690,114 L690,450" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="696" y="466" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">-WR3 goes high: IC11 (byte 3) stores the byte</text>
+<text x="24" y="500" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The accumulator drives the data lines in steps 4, 5 and 6: one step before -MEM-WR goes low and one step after it goes high, so the byte is steady when the latch stores it.</text>
+<path d="M24,535 L30,526 L58,526 L64,535 L58,544 L30,544 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="540" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,535 L264,535" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="272" y="540" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">nobody drives the lines</text>
+<path d="M444,526 L458,526 L458,544 L484,544" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="492" y="540" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="How the microcode is laid out in the sequencer memory card's RAM">
+<title>How the microcode is laid out in the sequencer memory card's RAM</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Where a control word lives</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The address is the opcode and the step; the word is eight bytes, one in each RAM chip. Example: BRZ ($A1), step 11.</text>
+<text x="24" y="140" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">address</text>
+<rect x="100" y="110" width="60" height="44" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="130" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A14</text>
+<text x="130" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="164" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="194" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A13</text>
+<text x="194" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="228" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="258" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A12</text>
+<text x="258" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="292" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="322" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A11</text>
+<text x="322" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="356" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="386" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A10</text>
+<text x="386" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="420" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="450" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A9</text>
+<text x="450" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="484" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="514" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A8</text>
+<text x="514" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="548" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="578" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A7</text>
+<text x="578" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="612" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="642" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A6</text>
+<text x="642" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="676" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="706" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A5</text>
+<text x="706" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="740" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="770" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A4</text>
+<text x="770" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="804" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="834" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A3</text>
+<text x="834" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="868" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="898" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A2</text>
+<text x="898" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="932" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="962" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A1</text>
+<text x="962" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="996" y="110" width="60" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1026" y="128" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">A0</text>
+<text x="1026" y="147" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<text x="1060" y="100" font-size="12" fill="#2563eb" text-anchor="end" font-weight="normal">the RAM's pins A0-A13 are the lines CADDR0-13</text>
+<path d="M102,162 L102,172 L158,172 L158,162" fill="none" stroke="#4b5563" stroke-width="2" stroke-linejoin="round"/>
+<text x="130" y="192" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">jumper</text>
+<text x="130" y="208.25" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">on: 0</text>
+<path d="M166,162 L166,172 L670,172 L670,162" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<text x="418" y="192" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">CADDR6-13: the opcode, from the instruction register</text>
+<text x="418" y="208.25" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">$A1 = BRZ</text>
+<path d="M678,162 L678,172 L1054,172 L1054,162" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<text x="866" y="192" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">CADDR0-5: the step, from the step counter</text>
+<text x="866" y="208.25" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="normal">11</text>
+<text x="24" y="270" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">So the record of opcode n starts at n x 64, and its step s is at n x 64 + s:  $A1 x 64 + 11 = $284B.</text>
+<text x="24" y="360" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">the word</text>
+<rect x="100" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="165" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 0</text>
+<text x="165" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC4</text>
+<text x="165" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$03</text>
+<text x="165" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">register</text>
+<text x="165" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">numbers</text>
+<rect x="240" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="305" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 1</text>
+<text x="305" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC3</text>
+<text x="305" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$D4</text>
+<text x="305" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">register</text>
+<text x="305" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">strobes</text>
+<rect x="380" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="445" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 2</text>
+<text x="445" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC2</text>
+<text x="445" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$FF</text>
+<text x="445" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">memory and</text>
+<text x="445" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">I/O strobes</text>
+<rect x="520" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="585" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 3</text>
+<text x="585" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC1</text>
+<text x="585" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$00</text>
+<text x="585" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">address register,</text>
+<text x="585" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">I/O port</text>
+<rect x="660" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="725" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 4</text>
+<text x="725" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC8</text>
+<text x="725" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$A1</text>
+<text x="725" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">ALU code,</text>
+<text x="725" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">-VMA</text>
+<rect x="800" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="865" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 5</text>
+<text x="865" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC7</text>
+<text x="865" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$1E</text>
+<text x="865" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">accumulator,</text>
+<text x="865" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">BR-TEST</text>
+<rect x="940" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="1005" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 6</text>
+<text x="1005" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC6</text>
+<text x="1005" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$03</text>
+<text x="1005" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">interrupts, end</text>
+<text x="1005" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">of the record</text>
+<rect x="1080" y="310" width="130" height="140" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="1145" y="332" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 7</text>
+<text x="1145" y="352" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">in IC5</text>
+<text x="1145" y="384" font-size="20" fill="#15803d" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$D1</text>
+<text x="1145" y="414" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">branch register,</text>
+<text x="1145" y="429.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">operand</text>
+<text x="24" y="490" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">In this word, byte 5 is $1E: its bit 0 is -AC-RD, and it is 0, so the ALU card puts the accumulator on the data bus; its bit 3,</text>
+<text x="24" y="510" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">BR-TEST, is 1, so the logic card takes the ALU card's answer. Byte 4 carries the ALU code in its bits 3-6: 4, "is the byte on the</text>
+<text x="24" y="530" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">data bus zero?". (Byte 4 is $A1, the same as the opcode, only by chance.) The bytes are from the microcode in the machine.</text>
+</svg>

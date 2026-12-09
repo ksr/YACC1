@@ -1,0 +1,69 @@
+NAME
+    md - render a Markdown file on the console
+
+SYNOPSIS
+    md [-p] file.md
+    md
+
+DESCRIPTION
+    Renders a Markdown file as styled, paged console text, so the
+    documents in /docs read well at the machine itself. A name that is
+    not found as given (and does not start with /) is looked for in
+    /docs, so md os.md reads /docs/os.md. With no argument md prints
+    its usage and lists the documents in /docs. "md: not found" when
+    neither exists. md is /bin/md.
+
+    The subset, one classification per source line:
+        # .. ######   headings, bold; levels 1 and 2 also underlined
+        - * +  1.     list items, with a hanging indent
+        >             quotes, behind a "  | " gutter
+        ```           code fences: verbatim, indented, dim
+        | a | b |     tables: columns measured and aligned, the ---
+                      row drawn as dashes
+        --- *** ___   a rule across the screen
+    Everything else is prose, word-wrapped at 78 columns; consecutive
+    lines (and a list item's indented continuation lines) join into
+    one paragraph. Inline **bold** and `code` become attributes, and
+    [text](url) prints as text (url). Anything outside the subset
+    passes through as prose, so rendering never fails.
+
+    Styling is plain ANSI SGR escapes, which any terminal emulator
+    shows. -p leaves every escape out and underlines headings with a
+    row of = or - instead; the layout is otherwise the same.
+
+    Output goes through the --More-- pager (see pager): after 23 lines
+    a key, read without echo: space = the next page, Enter = one more
+    line, q or Q (or Ctrl-D) = quit.
+
+OPTIONS
+    -p    plain: no escape sequences (dumb terminals, tests)
+
+LIMITS
+    Source lines are cut at 238 characters; a table holds 20 rows of
+    178 characters and 10 columns.
+
+EXAMPLES
+    md                   the usage and the list of /docs
+    md os.md             Y1/OS: the shell, the file API, memory
+    md -p /docs/y1cc.md  the C compiler, plain
+    md port.md           the plan behind the /bin commands
+
+FILES
+    /docs/os.md       os/README.md: Y1/OS itself
+    /docs/y1cc.md     the y1cc C compiler
+    /docs/osplan.md   the plan for the disk OS
+    /docs/port.md     the port of the P8X commands
+    /docs/kermit.md   the Mac side of kermit (C-Kermit settings)
+    /docs/mddemo.md   one example of everything md renders
+
+NOTES
+    On the instruction-level emulator a lower-case q is read as end of
+    input, which quits as well.
+    Changed from the P8X version: the shared pager (23 lines, was 22,
+    with a plain prompt), the /docs fallback and list, and paragraphs
+    that join the lines of a hard-wrapped source (the P8X rendered
+    every source line as a paragraph of its own).
+    Ported from P8X os/commands/md.c 2026-09-23.
+
+SEE ALSO
+    more, man, pager, cat

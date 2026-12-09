@@ -1,0 +1,191 @@
+{
+ "signal": [
+  {
+   "name": "uCODE CLK",
+   "wave": "p..................."
+  },
+  {
+   "name": "step",
+   "wave": "====================",
+   "data": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+   ]
+  },
+  {},
+  {
+   "name": "-VMA",
+   "wave": "l...................",
+   "phase": -0.05
+  },
+  {
+   "name": "-MEM-RD",
+   "wave": "l.hl..hl..h.........",
+   "phase": -0.05
+  },
+  {
+   "name": "-MEM-WR",
+   "wave": "h............lh..lh.",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "-REG-FUNC-RD",
+   "wave": "h.lh..lh..lhl.......",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-FUNC-LD",
+   "wave": "h..l..hl..h.........",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-UP",
+   "wave": "h.lh..lh..lh...lh...",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-RD-LO",
+   "wave": "h...............l..h",
+   "phase": -0.05
+  },
+  {
+   "name": "-REG-RD-HI",
+   "wave": "h...........l..h....",
+   "phase": -0.05
+  },
+  {
+   "name": "REG-LD-LO",
+   "wave": "l.......hl..........",
+   "phase": -0.05
+  },
+  {
+   "name": "REG-LD-HI",
+   "wave": "l...hl..............",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "-HL-SWAP",
+   "wave": "h..l..h.....l...h...",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "LD-INS-REG",
+   "wave": "lhl.................",
+   "phase": -0.05
+  },
+  {
+   "name": "UCODE-COUNT-RESET",
+   "wave": "l..................h",
+   "phase": -0.05
+  },
+  {},
+  {
+   "name": "ADDR-REG-ID[3:0]",
+   "wave": "=...........=.......",
+   "phase": -0.05,
+   "data": [
+    "0",
+    "2"
+   ]
+  },
+  {
+   "name": "REG-RD-ID[3:0]",
+   "wave": "=...........=.......",
+   "phase": -0.05,
+   "data": [
+    "0",
+    "2"
+   ]
+  },
+  {
+   "name": "REG-LD-ID[3:0]",
+   "wave": "=..=................",
+   "phase": -0.05,
+   "data": [
+    "0",
+    "2"
+   ]
+  },
+  {},
+  {
+   "name": "ADDRESS BUS",
+   "wave": "=..=...=...==.......",
+   "phase": -0.16999999999999998,
+   "data": [
+    "PC",
+    "PC+1",
+    "PC+2",
+    "PC+3",
+    "R2'"
+   ]
+  },
+  {
+   "name": "DATA BUS",
+   "wave": "=.z=..z=..z.=..z=..z",
+   "phase": -0.47,
+   "data": [
+    "M[PC]",
+    "M[PC+1]",
+    "M[PC+2]",
+    "R2'.hi",
+    "R2'.lo"
+   ]
+  },
+  {
+   "name": "IR",
+   "wave": "==..................",
+   "phase": -0.05,
+   "data": [
+    "IR",
+    "? ($EA)"
+   ]
+  },
+  {
+   "name": "ACC",
+   "wave": "=...................",
+   "phase": -0.05,
+   "data": [
+    "ACC"
+   ]
+  },
+  {
+   "name": "PC (R0)",
+   "wave": "=..=...=...=........",
+   "phase": -0.05,
+   "data": [
+    "PC",
+    "PC+1",
+    "PC+2",
+    "PC+3"
+   ]
+  }
+ ],
+ "head": {
+  "text": "STR Rn  (opcodes $E8-$EF, drawn for R2 = $EA)  -  20 microcode steps",
+  "tick": 0
+ },
+ "config": {
+  "hscale": 2
+ }
+}

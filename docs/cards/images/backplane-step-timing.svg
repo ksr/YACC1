@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="640" viewBox="0 0 1140 640" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Three microcode steps of a memory write on the bus: set-up, strobe, hold">
+<title>Three microcode steps of a memory write on the bus: set-up, strobe, hold</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1139" height="639" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">How the bus is timed: three steps of a write</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">There is no clock on the bus. Each step is two periods of the sequencer's 1 MHz clock; every control line changes at a step boundary.</text>
+<path d="M234,114 L234,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M484,114 L484,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M734,114 L734,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M984,114 L984,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="359" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step n: set-up</text>
+<text x="609" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step n+1: strobe</text>
+<text x="859" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step n+2: hold</text>
+<text x="24" y="160" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">the clock</text>
+<path d="M234,136 L296.5,136" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M296.5,174 L359,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M359,136 L421.5,136" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M421.5,174 L484,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,136 L546.5,136" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M546.5,174 L609,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M609,136 L671.5,136" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M671.5,174 L734,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,136 L796.5,136" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M796.5,174 L859,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M859,136 L921.5,136" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M921.5,174 L984,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M296.5,136 L296.5,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M359,136 L359,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M421.5,136 L421.5,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,136 L484,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M546.5,136 L546.5,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M609,136 L609,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M671.5,136 L671.5,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,136 L734,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M796.5,136 L796.5,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M859,136 L859,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M921.5,136 L921.5,174" fill="none" stroke="#57606a" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="239" y="188" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">on the sequencer logic card only; not on the bus</text>
+<text x="24" y="220" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">control lines</text>
+<path d="M234,215 L240,196 L478,196 L484,215 L478,234 L240,234 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,215 L490,196 L728,196 L734,215 L728,234 L490,234 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,215 L740,196 L978,196 L984,215 L978,234 L740,234 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="359" y="220" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">control word n</text>
+<text x="609" y="220" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">word n+1</text>
+<text x="859" y="220" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">word n+2</text>
+<text x="24" y="280" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADDR0-15</text>
+<path d="M234,275 L240,256 L978,256 L984,275 L978,294 L240,294 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="246.5" y="308" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the address, from an index register card, steady for all three steps</text>
+<text x="24" y="340" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M234,335 L240,316 L978,316 L984,335 L978,354 L240,354 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="246.5" y="368" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the byte, from the card the control word selects (the ALU card for STA)</text>
+<text x="24" y="400" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-MEM-WR</text>
+<path d="M234,376 L484,376" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,414 L734,414" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,376 L984,376" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,376 L484,414" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,376 L734,414" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="246.5" y="428" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">one bit of the control word, drawn alone</text>
+<path d="M734,512 L734,440" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="742" y="530" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">trailing edge: the memory takes the byte here. The</text>
+<text x="742" y="547" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">drivers stay on one more step, because a control</text>
+<text x="742" y="564" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">word that ended the strobe and switched them off</text>
+<text x="742" y="581" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">at once would race the memory.</text>
+<text x="24" y="530" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">Not drawn: a register that takes its data at the</text>
+<text x="24" y="547" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">leading edge of its strobe (the accumulator, -AC-LD)</text>
+<text x="24" y="564" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">needs the data on the bus in the step before.</text>
+<path d="M24,625 L30,616 L58,616 L64,625 L58,634 L30,634 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="630" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,616 L238,616 L238,634 L264,634" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="272" y="630" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

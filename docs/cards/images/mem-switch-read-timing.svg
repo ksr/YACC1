@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="520" viewBox="0 0 1240 520" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A read of the Mem Switch card, in the order things happen">
+<title>A read of the Mem Switch card, in the order things happen</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="519" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">One read, in the order things happen</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Not to scale: the card has no clock; it simply reacts to the bus lines. Each column is one stage of the CPU's read.</text>
+<path d="M194,114 L194,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M434,114 L434,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M674,114 L674,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M914,114 L914,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1154,114 L1154,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="314" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">address set</text>
+<text x="554" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">-MEM-RD goes low</text>
+<text x="794" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">the byte is out</text>
+<text x="1034" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">-MEM-RD goes high</text>
+<text x="24" y="158" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADDR0-15</text>
+<path d="M194,153 L200,136 L224,136 L230,153 L224,170 L200,170 Z" fill="#e5e7eb" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M230,153 L236,136 L1148,136 L1154,153 L1148,170 L236,170 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="698" y="158" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$0005, from the CPU</text>
+<text x="24" y="214" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">match</text>
+<path d="M194,226 L314,226" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M314,192 L1154,192" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M314,192 L314,226" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="326" y="240" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">V1 and IC4 settle: the address is in this card's block</text>
+<text x="24" y="270" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-MEM-RD</text>
+<path d="M194,248 L434,248" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M434,282 L914,282" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M914,248 L1154,248" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M434,248 L434,282" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M914,248 L914,282" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="446" y="296" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">-VMA and -BUS-EN are already low</text>
+<text x="24" y="326" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-SEL5</text>
+<path d="M194,304 L506,304" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M506,338 L962,338" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M962,304 L1154,304" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M506,304 L506,338" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M962,304 L962,338" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="518" y="352" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">three gates later (IC1 twice, then IC2)</text>
+<text x="24" y="382" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M194,377 L506,377" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M506,377 L512,360 L572,360 L578,377 L572,394 L512,394 Z" fill="#e5e7eb" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M578,377 L584,360 L992,360 L998,377 L992,394 L584,394 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M998,377 L1154,377" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="782" y="382" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">byte 5's switch settings</text>
+<text x="794" y="462" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold">the CPU takes the byte in while -MEM-RD is low</text>
+<path d="M24,495 L30,486 L58,486 L64,495 L58,504 L30,504 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="500" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,495 L230,486 L258,486 L264,495 L258,504 L230,504 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="272" y="500" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">changing: not valid yet</text>
+<path d="M444,495 L484,495" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="492" y="500" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">nobody drives the lines</text>
+<path d="M664,486 L678,486 L678,504 L704,504" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="712" y="500" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

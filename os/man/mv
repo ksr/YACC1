@@ -1,0 +1,51 @@
+NAME
+    mv - move or rename files
+
+SYNOPSIS
+    mv src dst
+    mv glob dir
+
+DESCRIPTION
+    Moves or renames src:
+        mv old.txt new.txt   the same directory: the entry is renamed
+                             in place, nothing is copied
+        mv a.txt /t          into an existing directory: /t/a.txt
+        mv a.txt /t/b.txt    another directory: the file is copied
+                             (load and exec kept) and src deleted
+        mv DIR NEWNAME       a directory is renamed in place; it cannot
+                             move to another directory
+    A glob source (* or ? in the last component) moves every matching
+    file into dst, which must be an existing directory. A file of the
+    target name is replaced. mv X X is refused ("mv: same file: X"): it
+    would delete the only copy. mv is /bin/mv.
+
+    Messages: "mv: not found: X", "mv: cannot rename X", "mv: cannot
+    replace X" (the new name is a directory), "mv: cannot copy to X",
+    "mv: a directory moves only within its directory: X",
+    "mv: the target of a glob must be a directory", "mv: no match: X".
+
+LIMITS
+    Inside a > or >> redirect or a pipe (stdout going to a file) the
+    OS refuses a second file open for writing: a move to another
+    directory (a copy) fails with "mv: cannot copy to X"; a rename in
+    place still works (see shell).
+    A glob moves at most 24 files. src and dst are cut at 63
+    characters. The sectors of a file moved to another directory come
+    back with pack.
+
+EXAMPLES
+    mv /f.txt /g.txt          rename
+    mv /g.txt /t              move into /t
+    mv /t/*.txt /             every .TXT file of /t back to /
+    mv /t /tmp                rename a directory
+
+NOTES
+    The shell's built-in ren renames too, but never replaces a file.
+    Changed from the P8X version: a move within one directory renames
+    the entry (P8XFS on the P8X had no rename, so mv always copied and
+    deleted); load and exec are kept; directories can be renamed; a
+    single file can go into a directory.
+    Ported from P8X os/commands/mv.c 2026-09-23.
+
+SEE ALSO
+    ren, cp, del, apath, shell

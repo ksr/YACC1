@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="980" viewBox="0 0 1240 980" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the sequencer logic card v2.1">
+<title>Block diagram of the sequencer logic card v2.1</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="979" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The sequencer logic card v2.1: block diagram</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The bus connector on the left; the sequencer memory card, plugged on through SV1, SV2 and JP1, on the right. Left out: the OUT latch.</text>
+<rect x="24" y="92" width="52" height="820" rx="4" fill="#f3f4f6" stroke="#57606a" stroke-width="1.5"/>
+<text x="56" y="500" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 56 500)">the bus connector (X1, 96 pins)</text>
+<rect x="1010" y="92" width="206" height="360" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1113" y="122" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Sequencer memory</text>
+<text x="1113" y="138.9" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">card</text>
+<text x="1113" y="155.8" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal"></text>
+<text x="1113" y="172.7" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">256 records</text>
+<text x="1113" y="189.6" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">x 64 steps</text>
+<text x="1113" y="206.5" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">x 8 bytes</text>
+<text x="1113" y="223.4" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal"></text>
+<text x="1113" y="240.3" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">the 14-bit address</text>
+<text x="1113" y="257.2" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">picks one word of</text>
+<text x="1113" y="274.1" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">64 control bits</text>
+<rect x="120" y="100" width="170" height="80" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="205" y="128.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">QG1, IC38</text>
+<text x="205" y="144.03" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="normal">1 MHz, 74HC08</text>
+<text x="205" y="159.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">oscillator and clock gate</text>
+<rect x="340" y="100" width="150" height="80" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="415" y="128.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC33, IC34</text>
+<text x="415" y="144.03" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="normal">74HC193 x 2</text>
+<text x="415" y="159.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">step counter</text>
+<path d="M290,140 L340,140" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="560" y="100" width="130" height="80" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="625" y="128.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC35</text>
+<text x="625" y="144.03" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="normal">74HC244</text>
+<text x="625" y="159.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">buffer</text>
+<path d="M490,140 L560,140" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M690,140 L1010,140" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="860" y="132" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold">CADDR0-5: the step number</text>
+<rect x="120" y="214" width="170" height="74" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="205" y="247.49" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">front panel</text>
+<text x="205" y="263.09" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="normal">3 toggles, 2 buttons</text>
+<path d="M205,214 L205,180" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="198" y="197" font-size="10.5" fill="#dc2626" text-anchor="end" font-weight="normal">RUN, FREERUN,</text>
+<text x="198" y="209" font-size="10.5" fill="#dc2626" text-anchor="end" font-weight="normal">step clock</text>
+<path d="M120,268 L76,268" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="82" y="292" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">-RESET</text>
+<rect x="340" y="220" width="150" height="62" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="415" y="247.49" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC23B</text>
+<text x="415" y="263.09" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">halt latch</text>
+<path d="M290,262 L340,262" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="296" y="278" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">HALT, CONT</text>
+<path d="M340,236 L305,236 L305,166 L290,166" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<path d="M76,357 L140,357" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="80" y="349" font-size="11" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<rect x="140" y="320" width="150" height="74" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="215" y="345.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2 / IC1</text>
+<text x="215" y="361.03" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">74HC244 x 2</text>
+<text x="215" y="376.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">the byte, or $FF</text>
+<rect x="340" y="320" width="150" height="74" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="415" y="345.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8, IC9</text>
+<text x="415" y="361.03" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">74HC175 x 2</text>
+<text x="415" y="376.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">instruction register</text>
+<path d="M290,357 L340,357" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<rect x="560" y="320" width="130" height="74" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="625" y="345.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC15</text>
+<text x="625" y="361.03" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">74HC244</text>
+<text x="625" y="376.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">buffer</text>
+<path d="M490,357 L560,357" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M690,357 L1010,357" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="900" y="349" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold">CADDR6-13: the opcode</text>
+<rect x="850" y="226" width="100" height="56" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="900" y="250.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC36</text>
+<text x="900" y="265.16" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">74HC04</text>
+<path d="M1010,254 L950,254" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="1016" y="246" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold">READY</text>
+<path d="M850,254 L800,254 L800,520" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="808" y="470" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">-BUS-EN</text>
+<text x="808" y="486" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">(also bus pin C28)</text>
+<path d="M800,296 L625,296 L625,180" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<path d="M625,296 L625,320" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="800" cy="296" r="3.5" fill="#dc2626"/>
+<circle cx="625" cy="296" r="3.5" fill="#dc2626"/>
+<text x="660" y="290" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">high: buffers off</text>
+<rect x="440" y="520" width="520" height="92" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="700" y="554.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC7, IC12, IC14, IC16, IC17, IC19, IC20, IC28</text>
+<text x="700" y="570.03" font-size="13" fill="#be185d" text-anchor="middle" font-weight="normal">74HC374 x 8</text>
+<text x="700" y="585.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">the pipeline: holds one control word</text>
+<path d="M1113,452 L1113,566 L960,566" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="1121" y="510" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">64 bits</text>
+<path d="M600,180 L600,200 L530,200 L530,520" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="536" y="460" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold">CNT-CLK</text>
+<text x="536" y="474" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">(count bit 0)</text>
+<path d="M505,520 L505,195 L470,195 L470,180" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="498" y="306" font-size="10.5" fill="#dc2626" text-anchor="end" font-weight="normal">UCODE-COUNT-RESET: clears the counter</text>
+<path d="M465,520 L465,394" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="458" y="430" font-size="10.5" fill="#dc2626" text-anchor="end" font-weight="normal">LD-INS-REG</text>
+<path d="M440,596 L76,596" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="82" y="588" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">31 control lines straight to the bus</text>
+<rect x="140" y="420" width="150" height="60" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="215" y="446.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC22, IC23A</text>
+<text x="215" y="461.16" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">interrupt latches</text>
+<path d="M76,450 L140,450" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="80" y="442" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-INT</text>
+<path d="M215,420 L215,394" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="222" y="412" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">DO-INT</text>
+<path d="M440,556 L250,556 L250,480" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="258" y="548" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">INT-EN, INT-START</text>
+<rect x="300" y="660" width="170" height="80" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="385" y="689.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC13, IC21; IC3, IC10</text>
+<text x="385" y="703.72" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">74HC374 x 4</text>
+<text x="385" y="718.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">branch and interrupt registers</text>
+<path d="M76,680 L300,680" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="82" y="674" font-size="11" fill="#15803d" text-anchor="start" font-weight="normal">DATA0-7: one byte at a time</text>
+<path d="M300,722 L76,722" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="82" y="716" font-size="11" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-15: the whole address</text>
+<path d="M500,612 L500,700 L470,700" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="474" y="716" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">load, drive</text>
+<rect x="300" y="770" width="260" height="80" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="430" y="799.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC6; IC4, IC5, IC18, IC11</text>
+<text x="430" y="813.72" font-size="12" fill="#4d7c0f" text-anchor="middle" font-weight="normal">74HC374; 74HC244 x 4</text>
+<text x="430" y="828.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">operand byte and register selects</text>
+<path d="M540,612 L540,770" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="548" y="640" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">register numbers,</text>
+<text x="548" y="654" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">OPERAND-CLK, -2-BYTE-</text>
+<text x="548" y="668" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">OPERAND-SEL</text>
+<path d="M76,788 L300,788" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="82" y="782" font-size="11" fill="#15803d" text-anchor="start" font-weight="normal">DATA0-7: the operand byte</text>
+<path d="M300,832 L76,832" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="82" y="826" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold">REG-RD-ID, REG-LD-ID, ADDR-REG-ID</text>
+<rect x="660" y="770" width="260" height="80" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="790" y="806.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC24-IC27, IC30, IC31, IC37</text>
+<text x="790" y="821.16" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">branch latch and PC-load gate</text>
+<path d="M560,812 L660,812" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="566" y="804" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">REG-LD-ID</text>
+<path d="M790,612 L790,770" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="798" y="690" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">BR-TEST, REG-LD-LO,</text>
+<text x="798" y="704" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">REG-LD-HI, UCODE-COUNT-RESET</text>
+<path d="M76,872 L700,872 L700,850" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="82" y="866" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">BR-COND (from the ALU)</text>
+<path d="M860,850 L860,896 L76,896" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="82" y="890" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold">-REG-LD-LO, -REG-LD-HI (through the PC-load gate)</text>
+<path d="M24,946 L50,946" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="56" y="950" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">address (here CADDR)</text>
+<path d="M210,946 L236,946" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<text x="242" y="950" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">data</text>
+<path d="M290.4,946 L316.4,946" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="322.4" y="950" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">control</text>
+<rect x="24" y="959" width="22" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="52" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">clock and counter</text>
+<rect x="186.2" y="959" width="22" height="16" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="214.2" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">instruction register</text>
+<rect x="368.2" y="959" width="22" height="16" rx="3" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="396.2" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">pipeline</text>
+<rect x="471" y="959" width="22" height="16" rx="3" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="499" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">operand and register selects</text>
+<rect x="705.8" y="959" width="22" height="16" rx="3" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="733.8" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">branch and interrupt registers</text>
+<rect x="953.8" y="959" width="22" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="981.8" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">front panel</text>
+<rect x="1076.4" y="959" width="22" height="16" rx="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1104.4" y="972" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">latches and gates</text>
+</svg>

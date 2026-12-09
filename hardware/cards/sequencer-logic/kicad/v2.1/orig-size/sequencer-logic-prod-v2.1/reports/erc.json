@@ -1,0 +1,1903 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-23T17:40:53",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945",
+            "violations": [
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC11 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.32117,
+                                "y": 2.42352
+                            },
+                            "uuid": "5edf0523-8b5f-0836-7b02-3856d1940e25"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC11 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.32117,
+                                "y": 2.82992
+                            },
+                            "uuid": "c051c45c-4790-2cd1-2101-360e8e23fa35"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC12 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.34657,
+                                "y": 2.65212
+                            },
+                            "uuid": "742d2cb1-a2eb-d113-be6e-ba61fcb8b789"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC11 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.47357,
+                                "y": 1.76312
+                            },
+                            "uuid": "0cf123da-a6e6-412d-98c8-b35aaf3c49cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC12 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.75297,
+                                "y": 1.07732
+                            },
+                            "uuid": "fd7d5647-9d97-43a5-a097-bacebe0344b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC23 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.80377,
+                                "y": 1.50912
+                            },
+                            "uuid": "70c90fc5-a02d-5376-3ac1-4b2440f04108"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC9 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.85457,
+                                "y": 1.8899
+                            },
+                            "uuid": "2408adaf-b93f-2816-585f-5c59b7a68db2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC9 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.85457,
+                                "y": 2.6773
+                            },
+                            "uuid": "915589aa-3cd0-43aa-76f1-af1843d3b93a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC8 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.87997,
+                                "y": 2.1947
+                            },
+                            "uuid": "f980cb7c-1859-5270-9e4d-214b2df372d5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC8 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.87997,
+                                "y": 2.4487
+                            },
+                            "uuid": "6a581c8e-4563-df9a-0a82-cbd189d7ae7f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC35 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.00697,
+                                "y": 1.28052
+                            },
+                            "uuid": "ebff77e5-dc94-60ae-1a13-032ca4917fdd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC4 Hidden pin 8 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.31177,
+                                "y": 1.94081
+                            },
+                            "uuid": "4e0110d9-492b-3f15-cb73-3db854cd6f75"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC3 Hidden pin 8 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.31177,
+                                "y": 2.70281
+                            },
+                            "uuid": "53a98ddb-f313-b440-0e4d-7a1def4a6b18"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC22 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.46417,
+                                "y": 1.40752
+                            },
+                            "uuid": "07ec22f4-ece1-4a48-f833-f2becbf8f763"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC1 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.64197,
+                                "y": 1.8899
+                            },
+                            "uuid": "fd4c51de-dfe2-6322-a217-4ba6b4bce65c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC1 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.66737,
+                                "y": 2.6519
+                            },
+                            "uuid": "c276387e-656b-6071-f3ad-1093aec62e55"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1270 mm",
+                            "pos": {
+                                "x": 2.7686,
+                                "y": 1.8415
+                            },
+                            "uuid": "61d4935c-615a-d80a-4318-9f21f9f4b7e1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1270 mm",
+                            "pos": {
+                                "x": 2.7686,
+                                "y": 1.9177
+                            },
+                            "uuid": "5f9267ef-69e9-0fa7-db0d-5280b27bb89f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1016 mm",
+                            "pos": {
+                                "x": 2.794,
+                                "y": 2.6035
+                            },
+                            "uuid": "9f57f7f8-4a04-4bde-85bf-fd255e73df53"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1016 mm",
+                            "pos": {
+                                "x": 2.794,
+                                "y": 2.6797
+                            },
+                            "uuid": "773abd54-9ffc-5fbe-44eb-6824d25ca6af"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC30 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.22617,
+                                "y": 1.28052
+                            },
+                            "uuid": "542c3c14-4353-ce69-97c5-b0cc871e6b77"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC30 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.42937,
+                                "y": 1.28052
+                            },
+                            "uuid": "f7e753ee-42bb-2f92-ae77-1c955a07a03c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC10 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.45477,
+                                "y": 1.71232
+                            },
+                            "uuid": "a3eca884-952b-9989-4d86-376b2f5ae308"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC7 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.45477,
+                                "y": 2.06792
+                            },
+                            "uuid": "ecb646c7-8ea6-476f-8e5e-0b2a65cc1357"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC7 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.45477,
+                                "y": 2.22032
+                            },
+                            "uuid": "50fd8c1c-880b-65ac-b947-5b818688c462"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC10 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.45477,
+                                "y": 2.39812
+                            },
+                            "uuid": "dd6a867f-95c0-8dba-c7ea-6a60cf58d417"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC29 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.45477,
+                                "y": 2.60132
+                            },
+                            "uuid": "65573e84-637b-a101-e025-f25ffef73ecd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC11 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.63257,
+                                "y": 1.28052
+                            },
+                            "uuid": "cda9c683-97af-bb2e-401c-fe03322e5db3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC36 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.68337,
+                                "y": 1.89012
+                            },
+                            "uuid": "d945a7ae-95a5-fffb-9cf4-c33f72d926d3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC10 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.73417,
+                                "y": 2.14412
+                            },
+                            "uuid": "103d9579-e990-1ac4-dbad-bd89ba609f4d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC23 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.93737,
+                                "y": 1.22972
+                            },
+                            "uuid": "6ba65335-868d-a425-f8d2-385384b9bc83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC7 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 3.96277,
+                                "y": 1.94092
+                            },
+                            "uuid": "bab06956-28fb-413b-2437-53a5590ec3da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC6 Hidden pin 8 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 4.16597,
+                                "y": 2.22021
+                            },
+                            "uuid": "d635c62d-9e70-fbb8-71f8-a12f77ac9ed2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC5 Hidden pin 8 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 4.16597,
+                                "y": 2.55041
+                            },
+                            "uuid": "54165c0f-5eda-4102-6fba-9827103aea68"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC35 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 4.19137,
+                                "y": 1.25512
+                            },
+                            "uuid": "b0b580d4-7178-5271-b564-57b519e06699"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC7 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 4.21677,
+                                "y": 1.96632
+                            },
+                            "uuid": "e74964a6-aa33-7f68-1ba5-1fddc3f9cf4f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC2 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 4.49617,
+                                "y": 2.1693
+                            },
+                            "uuid": "0990a06f-8245-0219-d647-08a39b4591e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC2 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 4.52157,
+                                "y": 2.4995
+                            },
+                            "uuid": "560554d0-9155-0297-53e3-5c2f451d0904"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1778 mm",
+                            "pos": {
+                                "x": 4.6482,
+                                "y": 2.5019
+                            },
+                            "uuid": "01b030df-c47c-1093-6df8-5451dc4f5da6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC20 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.79107,
+                                "y": 0.7469
+                            },
+                            "uuid": "58aaa05a-3970-be67-ef94-8de299d014bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC19 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.79107,
+                                "y": 1.1533
+                            },
+                            "uuid": "3a85ec1e-db10-d989-8d3c-c1dfe54736ae"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC18 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.79107,
+                                "y": 1.5597
+                            },
+                            "uuid": "542b98e1-8f46-f285-97e9-10d2947ca5cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC17 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.79107,
+                                "y": 1.9407
+                            },
+                            "uuid": "ce16c648-a810-7230-1d97-35e4f222b0a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1778 mm",
+                            "pos": {
+                                "x": 1.9177,
+                                "y": 0.6223
+                            },
+                            "uuid": "9aa76589-3b82-053b-02fd-a2806a9ee06e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1778 mm",
+                            "pos": {
+                                "x": 1.9177,
+                                "y": 1.9685
+                            },
+                            "uuid": "84383e12-8153-c94e-0274-fa9fbff459af"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC16 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.78167,
+                                "y": 0.7469
+                            },
+                            "uuid": "c7e222e6-f302-3862-a707-5a5f553dc9ce"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC15 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.78167,
+                                "y": 1.1533
+                            },
+                            "uuid": "c3c9ed2c-3635-21f1-6bed-abea91d9843f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC14 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.78167,
+                                "y": 1.5597
+                            },
+                            "uuid": "29f3b1e1-9405-1848-9ee0-5332ea89fa57"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC13 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.78167,
+                                "y": 1.9407
+                            },
+                            "uuid": "c4effa53-a9a9-44ac-f61a-6c16bb7884f3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC11 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.25767,
+                                "y": 0.81062
+                            },
+                            "uuid": "892f7bfe-ba75-0c74-0ba7-aa3b99027fb0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC11 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.30847,
+                                "y": 1.01382
+                            },
+                            "uuid": "a00c47fc-5771-2e8b-22bd-7f73e5367530"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC24 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.35927,
+                                "y": 1.16622
+                            },
+                            "uuid": "66f90ee8-5b7e-603c-34f0-eb4d3ec0ad60"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC22 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.66407,
+                                "y": 0.96302
+                            },
+                            "uuid": "98dde595-a3e3-f255-d70c-d5fbbaedc76d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC21 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 0.45502
+                            },
+                            "uuid": "df47578f-64cf-7ee6-01a6-81c566d2644b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC21 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 0.63282
+                            },
+                            "uuid": "dbf2a2e8-5a3e-fc23-c774-e5eedf7ea4fa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC21 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.71487,
+                                "y": 1.19162
+                            },
+                            "uuid": "bb7c7b27-b9d4-9813-0231-30ec550603e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC21 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.71487,
+                                "y": 1.36942
+                            },
+                            "uuid": "23eafcd1-55b3-dc7c-5172-0fa3b6b8e191"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC12 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.01967,
+                                "y": 1.16622
+                            },
+                            "uuid": "d2d7b7cc-cc51-c855-543e-fe02008575da"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC35 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.69887,
+                                "y": 0.32802
+                            },
+                            "uuid": "345145d5-16b4-37ad-1f8a-3cf378da88f1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC24 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.69887,
+                                "y": 0.50582
+                            },
+                            "uuid": "65f88d9e-a08f-1be3-c2a4-a467c33b66df"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC29 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.69887,
+                                "y": 0.68362
+                            },
+                            "uuid": "0c9c87af-18fa-6bb8-08c9-bb894c4b0506"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC10 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.97827,
+                                "y": 0.73442
+                            },
+                            "uuid": "c728b80b-66e9-d2a7-0aac-8405a7358625"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC24 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.97827,
+                                "y": 0.91222
+                            },
+                            "uuid": "6ddd91f5-730f-17ed-7dc6-c1db6d42c75a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC35 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.07987,
+                                "y": 0.40422
+                            },
+                            "uuid": "5cc1edcf-5a6b-e79e-54d5-8802c88bb786"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC29 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.07987,
+                                "y": 1.29322
+                            },
+                            "uuid": "5545360e-b164-4dc9-cb95-098d5151c3bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC12 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.07987,
+                                "y": 1.49642
+                            },
+                            "uuid": "3d0476e9-dd4b-36fb-2bfe-eac6d0fbda9c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC30 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.20687,
+                                "y": 0.73442
+                            },
+                            "uuid": "a646df97-ed72-b56c-7022-4fcda1218e92"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC30 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.20687,
+                                "y": 0.91222
+                            },
+                            "uuid": "fa5399ed-cf9c-5f60-d677-b0b00e4f7b66"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC30 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.3338699999999999,
+                                "y": 0.60742
+                            },
+                            "uuid": "1e195346-6f94-625f-1a8e-ccd9821087cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC36 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.3338699999999999,
+                                "y": 1.29322
+                            },
+                            "uuid": "e446e6ed-90c4-d0f9-df9b-8e203e431d38"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC36 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.3338699999999999,
+                                "y": 1.49642
+                            },
+                            "uuid": "c1edf8f2-a3a4-f401-7ac4-1d5c00d9fe9c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC29 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.58787,
+                                "y": 0.88682
+                            },
+                            "uuid": "fa98fcb8-3c42-65e6-196a-2d64d2318da5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC24 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.86727,
+                                "y": 0.86142
+                            },
+                            "uuid": "163e9de8-df58-e6a1-03cf-2d40e61660bb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC28 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.45147,
+                                "y": 0.3532
+                            },
+                            "uuid": "4e6c099e-8eb3-b467-0a40-25bbf812b297"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC25 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.45147,
+                                "y": 0.7342
+                            },
+                            "uuid": "1c9df7f6-9a84-285a-330c-c7c12f840cb8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC27 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.45147,
+                                "y": 1.0898
+                            },
+                            "uuid": "8f8dede6-7036-56d8-ec05-db6d0c65a037"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC26 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.45147,
+                                "y": 1.4708
+                            },
+                            "uuid": "e68ee5fd-8578-6cbe-3f12-06760f9c198f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC23 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 0.63282
+                            },
+                            "uuid": "ba2a1870-9cc8-0f52-fdf6-e0bd654978c4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC23 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 0.86142
+                            },
+                            "uuid": "cdf140c0-a600-c693-ed09-785e3949e83e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC31 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 1.06462
+                            },
+                            "uuid": "f1b1357d-acb9-673f-1c69-781fe6685946"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC31 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 1.29322
+                            },
+                            "uuid": "4e137fb7-4881-f7b3-eb15-b8da8c9ceb84"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC31 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 1.49642
+                            },
+                            "uuid": "04615c69-759c-5409-904e-8157d62f67df"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC31 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.68947,
+                                "y": 1.72502
+                            },
+                            "uuid": "f8e03235-50a6-96cb-8346-4aee0402211b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC36 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.27367,
+                                "y": 1.90282
+                            },
+                            "uuid": "1790de30-8517-4c1c-9aa9-b2f8947867b0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC36 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.27367,
+                                "y": 2.08062
+                            },
+                            "uuid": "d9e7e1e4-6e2e-9e2c-2d09-8dc8d4229b86"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC34 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 0.90207,
+                                "y": 1.1406
+                            },
+                            "uuid": "96ce2431-d9b1-c38d-5724-1abf64225f5b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC36 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.10527,
+                                "y": 1.52182
+                            },
+                            "uuid": "bdf6bbb3-c2f3-d1c1-1c4e-96c734b18188"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC39 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.41007,
+                                "y": 0.531
+                            },
+                            "uuid": "b6f05601-f811-5b93-2f54-9ad35870f52b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC37 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.41007,
+                                "y": 0.785
+                            },
+                            "uuid": "1c14cf0e-ed15-56da-bfbe-4d903bf399bb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC33 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.46087,
+                                "y": 1.0644
+                            },
+                            "uuid": "4c2ac4a9-c7c8-64aa-4d57-0d4624705d4a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC33 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.46087,
+                                "y": 1.3184
+                            },
+                            "uuid": "10508d0f-4cdd-74d8-5920-b5fa2e50e191"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.2032 mm",
+                            "pos": {
+                                "x": 1.5367,
+                                "y": 0.4826
+                            },
+                            "uuid": "e4836183-6d80-3a16-b587-b9342f45e6a2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.2032 mm",
+                            "pos": {
+                                "x": 1.5367,
+                                "y": 0.5334
+                            },
+                            "uuid": "1a17ca0d-0da1-3ffd-fa58-7e82db176435"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.2032 mm",
+                            "pos": {
+                                "x": 1.5367,
+                                "y": 0.5588
+                            },
+                            "uuid": "127c777b-a90d-131e-bfcd-0da79638406a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1524 mm",
+                            "pos": {
+                                "x": 1.5875,
+                                "y": 1.016
+                            },
+                            "uuid": "5f588506-42d2-ccfd-befa-b02609461b7d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1524 mm",
+                            "pos": {
+                                "x": 1.5875,
+                                "y": 1.0922
+                            },
+                            "uuid": "9ce1b667-edcb-3c66-5e60-9ec1e512e228"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1524 mm",
+                            "pos": {
+                                "x": 1.5875,
+                                "y": 1.27
+                            },
+                            "uuid": "b026ad32-ad2b-cac9-9d89-d05c9019ba7a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.1524 mm",
+                            "pos": {
+                                "x": 1.5875,
+                                "y": 1.3462
+                            },
+                            "uuid": "e2985fc1-4d62-edf4-7c91-062d214cdcb9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC39 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.14667,
+                                "y": 0.531
+                            },
+                            "uuid": "2c04c9ff-1213-8c4d-0a6e-5c612dec7599"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC32 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.14667,
+                                "y": 1.0644
+                            },
+                            "uuid": "05742824-a8b4-0256-3e30-336ca2782343"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC32 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 2.14667,
+                                "y": 1.3184
+                            },
+                            "uuid": "50f8691d-e524-00b7-6ce8-ac93358e9564"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC30 Hidden pin 7 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.47357,
+                                "y": 0.73442
+                            },
+                            "uuid": "990371ba-78ef-6fd1-c5ce-34dcccff900e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol IC37 Hidden pin 10 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 1.49897,
+                                "y": 0.912
+                            },
+                            "uuid": "cf4674ff-aaa1-6bb7-59e5-e7a92b8710f7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR0'",
+                            "pos": {
+                                "x": 0.4064,
+                                "y": 1.2827
+                            },
+                            "uuid": "366b5fda-1ecd-76a4-6079-a937966bbb16"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR1'",
+                            "pos": {
+                                "x": 0.4318,
+                                "y": 1.2827
+                            },
+                            "uuid": "59ae6e62-aa69-d758-c80f-c5dd91954c12"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR2'",
+                            "pos": {
+                                "x": 0.4572,
+                                "y": 1.2827
+                            },
+                            "uuid": "4b03c0b2-ad59-ea37-f719-949e3e73c927"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR3'",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 1.2827
+                            },
+                            "uuid": "4ce88493-c175-0ec4-91bf-fb24c4ac86a0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR4'",
+                            "pos": {
+                                "x": 0.508,
+                                "y": 1.2827
+                            },
+                            "uuid": "de44d51e-a27e-d707-6b10-a621f1abf8dd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR5'",
+                            "pos": {
+                                "x": 0.5334,
+                                "y": 1.2827
+                            },
+                            "uuid": "e1b8dfd5-152a-4424-852b-b90dcaf58a57"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR6'",
+                            "pos": {
+                                "x": 0.5588,
+                                "y": 1.2827
+                            },
+                            "uuid": "63467c00-5d70-0fc4-fdb5-28bb32e0e73e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR7'",
+                            "pos": {
+                                "x": 0.5842,
+                                "y": 1.2827
+                            },
+                            "uuid": "a3456c7d-fb83-a3af-7241-0ae3c3207e71"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR8'",
+                            "pos": {
+                                "x": 0.6096,
+                                "y": 1.2827
+                            },
+                            "uuid": "1fcaf3d3-4d0c-69a2-207b-ff54f002e177"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR9'",
+                            "pos": {
+                                "x": 0.635,
+                                "y": 1.2827
+                            },
+                            "uuid": "f7f89320-1592-5a04-cdd1-18613ffac54f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR10'",
+                            "pos": {
+                                "x": 0.6604,
+                                "y": 1.2827
+                            },
+                            "uuid": "59242db3-ce00-be30-abae-3273bca77c2d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR11'",
+                            "pos": {
+                                "x": 0.6858,
+                                "y": 1.2827
+                            },
+                            "uuid": "db197d4f-ec04-affb-e325-a62f7ea443b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR12'",
+                            "pos": {
+                                "x": 0.7112,
+                                "y": 1.2827
+                            },
+                            "uuid": "5ac1a364-5e07-ea83-69fd-277403c924b4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR13'",
+                            "pos": {
+                                "x": 0.7366,
+                                "y": 1.2827
+                            },
+                            "uuid": "7f14c034-861a-e9a9-811e-e17824b45361"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR14'",
+                            "pos": {
+                                "x": 0.762,
+                                "y": 1.2827
+                            },
+                            "uuid": "1203edf0-2565-6ecc-ab92-842978decc4b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'ADDR15'",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.2827
+                            },
+                            "uuid": "edc8718e-4fe2-a3dd-0839-69a44a659ff5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'IN'",
+                            "pos": {
+                                "x": 2.4638,
+                                "y": 1.2827
+                            },
+                            "uuid": "04e70024-3a53-0603-1284-6e6971b4a5a4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label '-RUN'",
+                            "pos": {
+                                "x": 2.54,
+                                "y": 1.2827
+                            },
+                            "uuid": "e331b849-9b65-6233-af42-80584dde5605"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
+        },
+        {
+            "path": "/Sheet 1/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/86719a98-b1ab-3e8e-7fb2-efbaea80db2d",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 2/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/c34dc65f-9688-8f4d-c863-dffa0151d191",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 3/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/dc05fdb9-1965-ae17-bdfb-7fac1e9271ed",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 4/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/5c7f3f02-d709-7ab0-2570-2a2afaf52c49",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 5/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/ed789d39-2adf-74de-8bd8-c4df6c65aa24",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 6/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/cc2ceb4b-5916-6b83-cd1e-fd060a2171c0",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 7/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/a4431bb0-18aa-f68f-27bd-d427326cdbdc",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 8/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/69c4790c-5228-5494-b4c7-6afd1c3c0e8d",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 9/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/aa2eef2b-bf48-41d6-c40d-d94a559bbb7f",
+            "violations": []
+        },
+        {
+            "path": "/Sheet 10/",
+            "uuid_path": "/9262d55c-b2cf-22ab-70ce-4a318e710945/0603e725-342d-4eca-ab52-40f987ed7579",
+            "violations": []
+        }
+    ],
+    "source": "sequencer-logic-v2.1-orig-size-sequencer-logic-prod-v2.1.kicad_sch"
+}

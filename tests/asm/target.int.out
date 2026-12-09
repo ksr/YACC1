@@ -1,0 +1,66 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+/> 
+/s> 
+hello: 146 bytes, 18 labels, load 5000 exec 5000
+/s> 
+hello from /bin/hello
+args: one two
+/s> 
+hello.img: 146 bytes, 18 labels, load 5000 exec 5000
+/s> 
+echox: 67 bytes, 9 labels, load 5000 exec 5000
+/s> 
+echo, assembled on the machine
+/s> 
+cat: 2346 bytes, 211 labels, load 5000 exec 5000
+/s> 
+apple 3 red
+pear 5 green
+apple 3 red
+banana 12 yellow
+banana 12 yellow
+cherry 40 red
+fig 7 purple
+/s> 
+mon.img: 4093 bytes, 290 labels, load f000 exec f000
+/s> 
+isa.img: 790 bytes, 40 labels, load 3000 exec f000
+/s> 
+q.img: 210 bytes, 11 labels, load 3000 exec 3000
+/s> 
+quirks: 210 bytes, 11 labels, load 3000 exec 3000
+/s> 
+cc4: 5738 bytes, 446 labels, load 5000 exec 5000
+/s> 
+asm: 5: undefined label: NOTHERE
+          LDAI nothere
+asm: 1 error, no err
+/s> 
+asm: cannot open nosuch.asm
+/s> 
+usage: asm [-h] SRC [OUT]
+/s> 
+   2346  cat  @5000
+  28917  cat.asm  @B000
+   5738  cc4  @5000
+  67629  cc4.asm  @B000
+     67  echox  @5000
+   1112  echox.asm  @B000
+    202  err.asm  @B000
+    146  hello  @5000
+   1754  hello.asm  @B000
+    424  hello.img  @5000
+  12969  isa.asm  @B000
+   2216  isa.img  @3000
+  11294  mon.img  @F000
+  50467  monitor.asm  @B000
+    624  q.img  @3000
+    549  quirks  @3000
+   3325  quirks.asm  @B000
+    227  quirks1.inc  @B000
+    139  quirks2.inc  @B000
+/s> 
+bye
+>

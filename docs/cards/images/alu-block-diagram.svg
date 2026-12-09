@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="900" viewBox="0 0 1300 900" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the ALU card V3.2">
+<title>Block diagram of the ALU card V3.2</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-6d28d9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1299" height="899" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the ALU card</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Green: data (BDATA, the card's own data bus). Violet: the accumulator's value. Black: a block's result. Red: control.</text>
+<rect x="24" y="100" width="70" height="770" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="64" y="480" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 64 480)">the bus</text>
+<rect x="120" y="106" width="170" height="74" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="205" y="132.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC10, IC11</text>
+<text x="205" y="146.72" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="normal">74HC245</text>
+<text x="205" y="161.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">DATA0-15 to BDATA0-15</text>
+<path d="M94,132 L120,132" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="97" y="124" font-size="10.5" fill="#15803d" text-anchor="start" font-weight="normal">DATA</text>
+<path d="M94,168 L120,168" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="124" y="198" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">on: -ALU-FUNC and -BUS-EN low</text>
+<text x="124" y="211.65" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">direction: -AC-RD</text>
+<path d="M290,140 L1270,140" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<text x="1265" y="128" font-size="13" fill="#15803d" text-anchor="end" font-weight="bold">BDATA0-15</text>
+<path d="M290,236 L1124,236" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="318" y="230" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">IC8 switches on one block</text>
+<path d="M558,268 L1250,268" fill="none" stroke="#6d28d9" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="340" y="300" width="118" height="74" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="399" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC13</text>
+<text x="399" y="348.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">DATA: pass</text>
+<path d="M356,236 L356,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="356" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M399,140 L399,300" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="399" cy="140" r="3.5" fill="#15803d"/>
+<path d="M399,374 L399,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="468" y="300" width="118" height="74" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="527" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC33-IC37</text>
+<text x="527" y="348.16" font-size="12" fill="#c2410c" text-anchor="middle" font-weight="normal">ADD / SUB</text>
+<path d="M484,236 L484,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="484" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M527,140 L527,300" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="527" cy="140" r="3.5" fill="#15803d"/>
+<path d="M568,268 L568,300" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-6d28d9)"/>
+<circle cx="568" cy="268" r="3.5" fill="#6d28d9"/>
+<path d="M527,374 L527,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="596" y="300" width="118" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="655" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC18-IC20</text>
+<text x="655" y="348.16" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">AND</text>
+<path d="M612,236 L612,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="612" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M655,140 L655,300" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="655" cy="140" r="3.5" fill="#15803d"/>
+<path d="M696,268 L696,300" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-6d28d9)"/>
+<circle cx="696" cy="268" r="3.5" fill="#6d28d9"/>
+<path d="M655,374 L655,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="724" y="300" width="118" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="783" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC21-IC23</text>
+<text x="783" y="348.16" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">OR</text>
+<path d="M740,236 L740,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="740" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M783,140 L783,300" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="783" cy="140" r="3.5" fill="#15803d"/>
+<path d="M824,268 L824,300" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-6d28d9)"/>
+<circle cx="824" cy="268" r="3.5" fill="#6d28d9"/>
+<path d="M783,374 L783,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="852" y="300" width="118" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="911" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC14, 15, 17</text>
+<text x="911" y="348.16" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">XOR</text>
+<path d="M868,236 L868,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="868" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M911,140 L911,300" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="911" cy="140" r="3.5" fill="#15803d"/>
+<path d="M952,268 L952,300" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-6d28d9)"/>
+<circle cx="952" cy="268" r="3.5" fill="#6d28d9"/>
+<path d="M911,374 L911,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="980" y="300" width="118" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="1039" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC16</text>
+<text x="1039" y="348.16" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">ZERO: 0</text>
+<path d="M996,236 L996,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="996" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M1039,374 L1039,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1108" y="300" width="118" height="74" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="1167" y="333.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC28-IC32</text>
+<text x="1167" y="348.16" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">SHIFT</text>
+<path d="M1124,236 L1124,300" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="1124" cy="236" r="3.5" fill="#dc2626"/>
+<path d="M1208,268 L1208,300" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-6d28d9)"/>
+<circle cx="1208" cy="268" r="3.5" fill="#6d28d9"/>
+<path d="M1167,374 L1167,420" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<path d="M399,420 L1167,420" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round"/>
+<text x="596" y="442" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">INV-IN0-7: the chosen block's result</text>
+<text x="1226" y="392" font-size="11" fill="#dc2626" text-anchor="end" font-weight="bold">-SR-LD</text>
+<rect x="120" y="236" width="170" height="70" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="205" y="260.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8 74HC138</text>
+<text x="205" y="274.72" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">picks one block</text>
+<text x="205" y="289.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">by ALU0-2</text>
+<path d="M94,290 L120,290" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="97" y="282" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">ALU0-3</text>
+<path d="M290,260 L290,236" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="120" y="330" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">ALU0-3 also go to the shift</text>
+<text x="120" y="343.65" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">register, the carry logic and</text>
+<text x="120" y="357.3" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">the condition selector</text>
+<rect x="600" y="470" width="260" height="64" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="730" y="498.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC3 / IC2</text>
+<text x="730" y="513.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">straight / inverted</text>
+<path d="M730,420 L730,470" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<circle cx="730" cy="420" r="3.5" fill="#1f2328"/>
+<path d="M94,510 L600,510" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="502" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal">-AC-LD-INV: load it inverted</text>
+<rect x="600" y="580" width="260" height="70" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="730" y="611.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC5 74HC374</text>
+<text x="730" y="626.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">THE ACCUMULATOR (AC)</text>
+<path d="M730,534 L730,580" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M94,615 L600,615" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="607" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal">-AC-LD: takes its byte as -AC-LD falls</text>
+<path d="M860,615 L1250,615 L1250,268" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/>
+<text x="1240" y="600" font-size="12" fill="#6d28d9" text-anchor="end" font-weight="normal">ACO-DATA0-7: the accumulator's value, back to the blocks</text>
+<path d="M680,650 L680,700 L420,700" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-6d28d9)"/>
+<rect x="250" y="672" width="170" height="60" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="335" y="698.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC12 74HC244</text>
+<text x="335" y="713.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">AC onto BDATA</text>
+<path d="M305,672 L305,140" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="305" cy="140" r="3.5" fill="#15803d"/>
+<path d="M94,720 L250,720" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="750" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal">-AC-RD: drive the bus</text>
+<rect x="960" y="680" width="290" height="84" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1105" y="711.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC9A: the carry</text>
+<text x="1105" y="725.72" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">C/SHIFT</text>
+<text x="1105" y="740.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">clocked with AC on add, subtract, shift</text>
+<text x="960" y="660" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">in: the adder's carry or borrow, OR the</text>
+<text x="960" y="674" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">shift-out bit (IC9B)</text>
+<rect x="480" y="800" width="380" height="64" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="670" y="828.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC24, IC25, V1, V2, IC26, IC27</text>
+<text x="670" y="843.16" font-size="12" fill="#4d7c0f" text-anchor="middle" font-weight="normal">compare BDATA with AC, test for zero, pick an answer</text>
+<path d="M480,832 L94,832" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="824" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">BR-COND, out</text>
+<path d="M94,856 L480,856" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="876" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal">IN (the I/O card's switch), in</text>
+<path d="M1270,140 L1270,884 L700,884 L700,864" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="1260" y="878" font-size="11" fill="#15803d" text-anchor="end" font-weight="normal">BDATA, to the comparators and zero tests</text>
+<path d="M1105,764 L1105,832 L860,832" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="1115" y="800" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">the carry, answer 7</text>
+</svg>

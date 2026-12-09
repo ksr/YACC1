@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Where the bus tester sits: in place of the CPU">
+<title>Where the bus tester sits: in place of the CPU</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1179" height="519" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The bus tester takes the control unit's place</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The sequencer logic card comes out; the tester drives the bus from the Mac, one command at a time.</text>
+<rect x="40" y="110" width="200" height="120" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="140" y="150" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">the Mac</text>
+<text x="140" y="176" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">a Python script sends</text>
+<text x="140" y="194" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">commands, reads replies</text>
+<path d="M240,170 L340,170" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<text x="290" y="150" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">USB serial</text>
+<text x="290" y="165" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">19200 baud</text>
+<rect x="340" y="110" width="142" height="220" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="4"/>
+<text x="411" y="136" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Bus tester</text>
+<text x="411" y="158" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">this card</text>
+<text x="354" y="190" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">drives or reads</text>
+<text x="354" y="208" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">every line</text>
+<path d="M374,330 L374,402" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M410,330 L410,420" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M446,330 L446,438" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<rect x="494" y="110" width="142" height="220" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="565" y="136" font-size="14" fill="#57606a" text-anchor="middle" font-weight="bold">Sequencer logic</text>
+<text x="565" y="158" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-style="italic">taken out</text>
+<text x="508" y="190" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">with the sequencer</text>
+<text x="508" y="208" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">memory on it; it</text>
+<text x="508" y="226" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">drives 17 lines</text>
+<text x="508" y="244" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">whatever -BUS-EN</text>
+<text x="508" y="262" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">says</text>
+<rect x="648" y="110" width="142" height="220" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="719" y="136" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Memory</text>
+<text x="719" y="158" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">card under test</text>
+<text x="662" y="190" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">RAM, ROM,</text>
+<text x="662" y="208" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">CompactFlash</text>
+<path d="M682,397 L682,330" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M718,415 L718,330" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M754,433 L754,330" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="802" y="110" width="142" height="220" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="873" y="136" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">I/O, video</text>
+<text x="873" y="158" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">cards under test</text>
+<text x="816" y="190" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">any card that</text>
+<text x="816" y="208" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">answers on the bus</text>
+<path d="M836,397 L836,330" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M872,415 L872,330" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M908,433 L908,330" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="956" y="110" width="142" height="220" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1027" y="136" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">ALU, registers</text>
+<text x="1027" y="158" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">may stay in</text>
+<text x="970" y="190" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the tester names</text>
+<text x="970" y="208" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">register 8, which</text>
+<text x="970" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">no card holds</text>
+<path d="M990,397 L990,330" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M1026,415 L1026,330" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M1062,433 L1062,330" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="330" y="390" width="790" height="60" rx="4" fill="#fafafa" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M340,402 L1110,402" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<path d="M340,420 L1110,420" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M340,438 L1110,438" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<text x="330" y="478" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The bus: address (blue), data (green), control (red). With the CPU's control unit out, the tester sets each line itself.</text>
+<text x="330" y="498" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">Data goes both ways; the tester also reads three control lines (BR-COND, -INT, IN).</text>
+</svg>

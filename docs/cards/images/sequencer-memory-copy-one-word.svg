@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="How the loader writes one control word into the RAM">
+<title>How the loader writes one control word into the RAM</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="469" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Copying one word: BRZ ($A1), step 11</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Five I2C messages and one strobe. The loader does this 16,384 times in the 16 s copy.</text>
+<rect x="24" y="100" width="186" height="180" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="48" cy="126" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="48" y="131" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="70" y="131" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">IC10</text>
+<text x="70" y="152" font-size="12" fill="#a16207" text-anchor="start" font-weight="normal">address</text>
+<text x="38" y="188" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">GPA = $4B,</text>
+<text x="38" y="207" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">GPB = $28: the</text>
+<text x="38" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">address $284B on</text>
+<text x="38" y="245" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">CADDR0-13</text>
+<path d="M210,215 L224,215" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="224" y="100" width="186" height="180" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="248" cy="126" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="248" y="131" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="270" y="131" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">IC14</text>
+<text x="270" y="152" font-size="12" fill="#a16207" text-anchor="start" font-weight="normal">bytes 0, 1</text>
+<text x="238" y="188" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$03 and $D4 on</text>
+<text x="238" y="207" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the pins of</text>
+<text x="238" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC4 and IC3</text>
+<path d="M410,215 L424,215" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="424" y="100" width="186" height="180" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="448" cy="126" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="448" y="131" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="470" y="131" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">IC13</text>
+<text x="470" y="152" font-size="12" fill="#a16207" text-anchor="start" font-weight="normal">bytes 2, 3</text>
+<text x="438" y="188" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$FF and $00 on</text>
+<text x="438" y="207" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the pins of</text>
+<text x="438" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC2 and IC1</text>
+<path d="M610,215 L624,215" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="624" y="100" width="186" height="180" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="648" cy="126" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="648" y="131" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="670" y="131" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">IC11</text>
+<text x="670" y="152" font-size="12" fill="#a16207" text-anchor="start" font-weight="normal">bytes 4, 5</text>
+<text x="638" y="188" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$A1 and $1E on</text>
+<text x="638" y="207" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the pins of</text>
+<text x="638" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC8 and IC7</text>
+<path d="M810,215 L824,215" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="824" y="100" width="186" height="180" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<circle cx="848" cy="126" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="848" y="131" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="870" y="131" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">IC12</text>
+<text x="870" y="152" font-size="12" fill="#a16207" text-anchor="start" font-weight="normal">bytes 6, 7</text>
+<text x="838" y="188" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$03 and $D1 on</text>
+<text x="838" y="207" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the pins of</text>
+<text x="838" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC6 and IC5</text>
+<path d="M1010,215 L1024,215" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="1024" y="100" width="186" height="180" rx="8" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<circle cx="1048" cy="126" r="13" fill="#4d7c0f" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="1048" y="131" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<text x="1070" y="131" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">-WE</text>
+<text x="1070" y="152" font-size="12" fill="#4d7c0f" text-anchor="start" font-weight="normal">low, then high</text>
+<text x="1038" y="188" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the ATmega's own</text>
+<text x="1038" y="207" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">pin: all eight</text>
+<text x="1038" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">chips store</text>
+<text x="1038" y="245" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">their byte</text>
+<text x="24" y="330" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Messages 1-5 set the address and the eight bytes; they stay on the pins. The RAM's -OE is high all through the copy,</text>
+<text x="24" y="351" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">so its own outputs are off and only the expanders drive the data pins. The 62256 stores its byte at the rising edge of -WE.</text>
+<text x="24" y="372" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="24" y="393" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Before the first word of a record, the loader reads the whole record, 512 bytes, from the EEPROM.</text>
+</svg>

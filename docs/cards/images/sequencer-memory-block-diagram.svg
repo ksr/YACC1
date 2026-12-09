@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the sequencer memory card V2.1">
+<title>Block diagram of the sequencer memory card V2.1</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="879" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the sequencer memory card</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Blue: the microcode address. Green: the control words. Red: control. Dark: the loader's I2C bus, serial line and switch wires.</text>
+<rect x="30" y="100" width="80" height="720" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="76" y="460" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 76 460)">SV1, SV2, JP1: to the sequencer logic card</text>
+<rect x="300" y="100" width="520" height="250" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="560" y="124" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">The microcode RAM: eight 62256, one for each byte of the word</text>
+<rect x="320" y="140" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="375" y="174" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8</text>
+<text x="375" y="196" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 4</text>
+<rect x="444" y="140" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="499" y="174" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC7</text>
+<text x="499" y="196" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 5</text>
+<rect x="568" y="140" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="623" y="174" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC6</text>
+<text x="623" y="196" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 6</text>
+<rect x="692" y="140" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="747" y="174" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC5</text>
+<text x="747" y="196" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 7</text>
+<rect x="320" y="238" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="375" y="272" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC4</text>
+<text x="375" y="294" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 0</text>
+<rect x="444" y="238" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="499" y="272" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC3</text>
+<text x="499" y="294" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 1</text>
+<rect x="568" y="238" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="623" y="272" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2</text>
+<text x="623" y="294" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 2</text>
+<rect x="692" y="238" width="110" height="84" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="747" y="272" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC1</text>
+<text x="747" y="294" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="normal">byte 3</text>
+<path d="M110,160 L300,160" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="124" y="150" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal">CADDR0-13, in</text>
+<text x="124" y="186" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">opcode and step,</text>
+<text x="124" y="200.95" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">from the logic card</text>
+<path d="M300,318 L110,318" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="124" y="308" font-size="12" fill="#15803d" text-anchor="start" font-weight="normal">64 control bits, out</text>
+<text x="124" y="340" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">to the logic card's</text>
+<text x="124" y="354.95" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">pipeline</text>
+<rect x="150" y="220" width="116" height="56" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="208" y="244.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">CADDR14</text>
+<text x="208" y="259.16" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">jumper, R5</text>
+<path d="M266,248 L300,248" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M880,650 L880,220 L820,220" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="890" y="196" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">-CS, -OE, -WE: the RAM's</text>
+<text x="890" y="211.6" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">control pins, from the loader</text>
+<rect x="160" y="430" width="120" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="220" y="455.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC10</text>
+<text x="220" y="471.03" font-size="13" fill="#a16207" text-anchor="middle" font-weight="normal">MCP23017</text>
+<text x="220" y="486.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">address</text>
+<path d="M220,430 L220,400 L286,400 L286,160" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="286" cy="160" r="3.5" fill="#2563eb"/>
+<path d="M330,400 L790,400" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M560,400 L560,350" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="560" cy="400" r="3.5" fill="#15803d"/>
+<rect x="330" y="430" width="110" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="385" y="455.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC14</text>
+<text x="385" y="471.03" font-size="13" fill="#a16207" text-anchor="middle" font-weight="normal">MCP23017</text>
+<text x="385" y="486.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">bytes 0, 1</text>
+<path d="M385,430 L385,400" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="385" cy="400" r="3.5" fill="#15803d"/>
+<rect x="450" y="430" width="110" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="505" y="455.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC13</text>
+<text x="505" y="471.03" font-size="13" fill="#a16207" text-anchor="middle" font-weight="normal">MCP23017</text>
+<text x="505" y="486.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">bytes 2, 3</text>
+<path d="M505,430 L505,400" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="505" cy="400" r="3.5" fill="#15803d"/>
+<rect x="570" y="430" width="110" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="625" y="455.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC11</text>
+<text x="625" y="471.03" font-size="13" fill="#a16207" text-anchor="middle" font-weight="normal">MCP23017</text>
+<text x="625" y="486.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">bytes 4, 5</text>
+<path d="M625,430 L625,400" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="625" cy="400" r="3.5" fill="#15803d"/>
+<rect x="690" y="430" width="110" height="74" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="745" y="455.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC12</text>
+<text x="745" y="471.03" font-size="13" fill="#a16207" text-anchor="middle" font-weight="normal">MCP23017</text>
+<text x="745" y="486.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">bytes 6, 7</text>
+<path d="M745,430 L745,400" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="745" cy="400" r="3.5" fill="#15803d"/>
+<text x="910" y="420" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Five port expanders, 80 pins</text>
+<text x="910" y="435.6" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">(78 used). The loader can</text>
+<text x="910" y="451.2" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">make each pin drive or</text>
+<text x="910" y="466.8" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">release its line.</text>
+<text x="910" y="482.4" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">IC10 sets the address,</text>
+<text x="910" y="498" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">the other four the word.</text>
+<path d="M200,560 L790,560" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M220,560 L220,504" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="220" cy="560" r="3.5" fill="#1f2328"/>
+<path d="M385,560 L385,504" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="385" cy="560" r="3.5" fill="#1f2328"/>
+<path d="M505,560 L505,504" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="505" cy="560" r="3.5" fill="#1f2328"/>
+<path d="M625,560 L625,504" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="625" cy="560" r="3.5" fill="#1f2328"/>
+<path d="M745,560 L745,504" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="745" cy="560" r="3.5" fill="#1f2328"/>
+<text x="384" y="592" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">I2C: SDA, SCL</text>
+<rect x="150" y="610" width="220" height="96" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="260" y="646.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC9: the EEPROM adaptor</text>
+<text x="260" y="662.03" font-size="13" fill="#be185d" text-anchor="middle" font-weight="normal">two 24LC512, 64 KB each:</text>
+<text x="260" y="677.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">keep the microcode, power off</text>
+<path d="M260,610 L260,560" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="260" cy="560" r="3.5" fill="#1f2328"/>
+<rect x="520" y="610" width="260" height="96" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="650" y="646.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC15 ATmega328P</text>
+<text x="650" y="662.03" font-size="13" fill="#4d7c0f" text-anchor="middle" font-weight="normal">16 MHz, Arduino bootloader</text>
+<text x="650" y="677.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">the loader</text>
+<path d="M650,610 L650,560" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="650" cy="560" r="3.5" fill="#1f2328"/>
+<path d="M780,650 L880,650" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="950" y="580" width="260" height="220" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="1080" y="604" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Switches, LEDs, serial</text>
+<text x="966" y="630" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">UCODE: DOWNLOAD / WRITE MEM</text>
+<text x="966" y="650" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">START</text>
+<text x="966" y="670" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">LEDs: LOADING, READY, FAULT,</text>
+<text x="966" y="690" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">PWR</text>
+<text x="966" y="710" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">JP3: the serial cable</text>
+<text x="966" y="730" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">to the Mac</text>
+<text x="966" y="750" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">LOCAL-CPU-RESET button,</text>
+<text x="966" y="770" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">DTR-RESET jumper</text>
+<path d="M780,690 L950,690" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<path d="M600,706 L600,750 L110,750" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="130" y="742" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">BUS-READY, out: high when the microcode is in and checked</text>
+<path d="M110,800 L820,800" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M700,800 L700,706" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="700" cy="800" r="3.5" fill="#dc2626"/>
+<path d="M820,800 L820,520 L780,520 L780,504" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="828" y="536" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal">to all five</text>
+<path d="M950,780 L820,780" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="820" cy="780" r="3.5" fill="#dc2626"/>
+<text x="130" y="792" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">-MEM-CPU-RESET (JP1): resets the loader and the five expanders</text>
+<text x="130" y="830" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">It is pulled low by the LOCAL-CPU-RESET button, by the Mac through the DTR-RESET jumper, and (only if the</text>
+<text x="130" y="848" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">logic card's JP2 were fitted, which it must not be) by the logic card.</text>
+</svg>

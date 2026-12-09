@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Loading the high byte of R4: MVIW's steps 3 to 6">
+<title>Loading the high byte of R4: MVIW's steps 3 to 6</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1179" height="639" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A load follows the bus while the strobe is low, and keeps what was there at its end</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">MVIW R4's steps 3-6. One microcode step = 2 µs at 1 MHz. A name starting with - is active when low.</text>
+<path d="M224,104 L224,530" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M444,104 L444,530" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M664,104 L664,530" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M884,104 L884,530" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1104,104 L1104,530" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="334" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">memory read (step 3)</text>
+<text x="554" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">set-up (step 4)</text>
+<text x="774" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">strobe (step 5)</text>
+<text x="994" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">hold (step 6)</text>
+<text x="24" y="149" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M224,144 L230,126 L1098,126 L1104,144 L1098,162 L230,162 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="664" y="149" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$20, from memory (-MEM-RD low in all four steps)</text>
+<text x="24" y="207" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-HL-SWAP</text>
+<path d="M224,184 L444,184" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M444,220 L1104,220" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M444,184 L444,220" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="265" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-REG-FUNC-LD</text>
+<path d="M224,242 L444,242" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M444,278 L1104,278" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M444,242 L444,278" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="323" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADATA8-15</text>
+<path d="M224,318 L230,300 L446.8,300 L452.8,318 L446.8,336 L230,336 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M452.8,318 L458.8,300 L1098,300 L1104,318 L1098,336 L458.8,336 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="334" y="323" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$FF, pull-ups</text>
+<text x="778.4" y="323" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$20, through IC37</text>
+<text x="24" y="381" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-REG-LD-HI</text>
+<path d="M224,358 L664,358" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M664,394 L884,394" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M884,358 L1104,358" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M664,358 L664,394" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M884,358 L884,394" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="439" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R4 bits 8-15</text>
+<path d="M224,434 L230,416 L666.8,416 L672.8,434 L666.8,452 L230,452 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M672.8,434 L678.8,416 L1098,416 L1104,434 L1098,452 L678.8,452 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="444" y="439" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">old value</text>
+<text x="778.4" y="439" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">follows: $20</text>
+<text x="994" y="439" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$20, kept</text>
+<path d="M884,556 L884,470" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="874" y="574" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">The strobe's trailing (rising) edge: the counters keep the value on ADATA now.</text>
+<text x="24" y="600" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">-REG-FUNC-LD is low with REG-LD-ID = 4: card 1 is picked to load, register 0 (R4).</text>
+<path d="M24,624 L30,615 L58,615 L64,624 L58,633 L30,633 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="629" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,615 L238,615 L238,633 L264,633" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="272" y="629" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

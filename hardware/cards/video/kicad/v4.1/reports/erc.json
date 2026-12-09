@@ -1,0 +1,82 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-26T17:10:39",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc",
+            "violations": []
+        },
+        {
+            "path": "/Bus and ports/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/b107d6cf-75aa-5765-a93f-b68b84914da8",
+            "violations": []
+        },
+        {
+            "path": "/CRTC and clock/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/1c03e5f2-4066-545f-9e61-3fff1660a0a6",
+            "violations": []
+        },
+        {
+            "path": "/Text/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/a5d38417-83cf-51fc-9f50-1f9cdae519c5",
+            "violations": []
+        },
+        {
+            "path": "/Graphics RAM/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/cbc51709-4be9-5744-a865-a2e84f38113a",
+            "violations": []
+        },
+        {
+            "path": "/Slots/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/8163d850-9837-5351-b9df-6d2c592a9573",
+            "violations": []
+        },
+        {
+            "path": "/Second card/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/65e32b23-e1d2-5797-b5ad-7687ab34e662",
+            "violations": []
+        },
+        {
+            "path": "/Dots and syncs/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/9fb8dbec-17e8-57fd-be6f-90b3a2009a50",
+            "violations": []
+        },
+        {
+            "path": "/PS2/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/59ecfc7a-c9c7-5a83-b084-30bbb9fce5f5",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/fa740d2a-607e-5a07-a304-b6fecd8836dc/f19cdde4-42cd-547a-b72e-0424e1096dbe",
+            "violations": []
+        }
+    ],
+    "source": "video-v4.1.kicad_sch"
+}

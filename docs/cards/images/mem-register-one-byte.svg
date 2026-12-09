@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One byte of the Mem Register card: a 74LS374">
+<title>One byte of the Mem Register card: a 74LS374</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="0.5" y="0.5" width="1099" height="469" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">One byte: a latch whose inputs and outputs share the data lines</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Its inputs only listen. Its outputs are off unless the byte is read, so they never drive the lines while the CPU does.</text>
+<rect x="400" y="120" width="260" height="250" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="530" y="150" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">74LS374</text>
+<text x="530" y="170" font-size="12.5" fill="#57606a" text-anchor="middle" font-weight="normal">eight flip-flops</text>
+<text x="414" y="230" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">D0-D7</text>
+<text x="646" y="230" font-size="13" fill="#1f2328" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">Q0-Q7</text>
+<text x="414" y="320" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">CLK</text>
+<text x="646" y="320" font-size="13" fill="#1f2328" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">-OC</text>
+<path d="M120,225 L400,225" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<path d="M660,225 L770,225 L770,100 L120,100 L120,215" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="120" cy="225" r="3.5" fill="#15803d"/>
+<path d="M40,225 L120,225" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="40" y="215" font-size="13" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<text x="780" y="230" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">three-state outputs:</text>
+<text x="780" y="246" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">off unless -OC is low</text>
+<path d="M180,315 L400,315" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="180" y="305" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold">-WRn from IC5/IC6</text>
+<path d="M860,315 L660,315" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="860" y="305" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="bold">-RDn from IC2/IC3</text>
+<text x="40" y="410" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Write: -WRn goes low with -MEM-WR and back high when -MEM-WR ends. On that rising edge the eight</text>
+<text x="40" y="430" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">flip-flops store what is on DATA0-7, and keep it. Read: -RDn low turns the outputs on, and the byte</text>
+<text x="40" y="450" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">goes out on the same lines. At any other time the outputs are off and the latch only listens.</text>
+</svg>

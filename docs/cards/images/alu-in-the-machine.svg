@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The YACC1's cards on the bus">
+<title>The YACC1's cards on the bus</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1099" height="659" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Where the card sits in the machine</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Seven cards plug into one bus (the index registers are two); the CPU is four of them. Each acts on what it sees.</text>
+<rect x="40" y="76" width="160" height="92" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="120" y="100" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Sequencer memory</text>
+<text x="52" y="120" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">holds the microcode;</text>
+<text x="52" y="138" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">it has no bus connector</text>
+<rect x="81" y="168" width="18" height="82" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.2"/>
+<rect x="141" y="168" width="18" height="82" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.2"/>
+<text x="210" y="214" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">plugs onto the sequencer logic card through three headers: SV1, SV2 and JP1</text>
+<rect x="30" y="470" width="1040" height="62" rx="4" fill="#fafafa" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M40,482 L1060,482" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+<path d="M40,500 L1060,500" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M40,518 L1060,518" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+<rect x="40" y="250" width="160" height="200" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="120" y="274" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Sequencer logic</text>
+<text x="52" y="302" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">the CPU clock, the</text>
+<text x="52" y="321" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">run, step and halt</text>
+<text x="52" y="340" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">switches, and the step</text>
+<text x="52" y="359" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">counter; drives most</text>
+<text x="52" y="378" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">control lines</text>
+<path d="M80,495 L80,450" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M120,513 L120,450" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<rect x="212" y="250" width="160" height="200" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="292" y="274" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Index registers</text>
+<text x="224" y="302" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">two cards, R0-R7;</text>
+<text x="224" y="321" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">R0 is the program</text>
+<text x="224" y="340" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">counter. The register</text>
+<text x="224" y="359" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">that the microcode</text>
+<text x="224" y="378" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">picks drives the</text>
+<text x="224" y="397" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">address lines</text>
+<path d="M252,450 L252,477" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M292,495 L292,450" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M332,518 L332,450" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="384" y="250" width="160" height="200" rx="6" fill="#ffffff" stroke="#1f2328" stroke-width="4"/>
+<text x="464" y="274" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">ALU</text>
+<rect x="420" y="237" width="88" height="22" rx="11" fill="#1f2328" stroke="#1f2328" stroke-width="1.5"/>
+<text x="464" y="253" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">this card</text>
+<text x="396" y="302" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">the accumulator,</text>
+<text x="396" y="321" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">the arithmetic and</text>
+<text x="396" y="340" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">logic, and the branch</text>
+<text x="396" y="359" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">test (BR-COND)</text>
+<path d="M424,495 L424,450" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M464,513 L464,450" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<rect x="556" y="250" width="160" height="200" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="636" y="274" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Memory</text>
+<text x="568" y="302" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">RAM and ROM,</text>
+<text x="568" y="321" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">the registers TMP0</text>
+<text x="568" y="340" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">and TMP1, and the</text>
+<text x="568" y="359" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">CompactFlash disk</text>
+<path d="M596,482 L596,450" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M636,495 L636,450" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M676,518 L676,450" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="728" y="250" width="160" height="200" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="808" y="274" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">I/O</text>
+<text x="740" y="302" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">the serial console</text>
+<text x="740" y="321" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">(a UART), switches,</text>
+<text x="740" y="340" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">LEDs, two hex digits</text>
+<text x="740" y="359" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">and an LCD</text>
+<path d="M768,495 L768,450" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M808,513 L808,450" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<rect x="900" y="250" width="160" height="200" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="980" y="274" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Video</text>
+<text x="912" y="302" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">uses the addresses</text>
+<text x="912" y="321" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">$D000-$DFFF for its</text>
+<text x="912" y="340" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">screen memory and</text>
+<text x="912" y="359" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">its 6845 display chip</text>
+<path d="M940,482 L940,450" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M980,495 L980,450" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M1020,518 L1020,450" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="40" y="556" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">The bus: a backplane of 96-pin DIN 41612 connectors, three rows of 32 pins called A, B and C.</text>
+<text x="40" y="576" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">There is no clock on the bus: the only CPU clock is on the sequencer logic card. The other cards act when a</text>
+<text x="40" y="594" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">control line changes. Of the 16 data lines, memory and the I/O ports use DATA0-7; DATA8-15 carry the high byte</text>
+<text x="40" y="612" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">when a register moves 16 bits in one step.</text>
+<path d="M40,638 L66,638" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<text x="72" y="642" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">address ADDR0-15</text>
+<path d="M204,638 L230,638" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round"/>
+<text x="236" y="642" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">data DATA0-15</text>
+<path d="M347.375,638 L373.375,638" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<text x="379.375" y="642" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">control: strobes and enables</text>
+<text x="640" y="642" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold">Arrow into a card: it listens. Arrow out of a card: it drives.</text>
+</svg>

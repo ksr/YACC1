@@ -1,0 +1,17 @@
+disasm
+disasm /dis
+disasm /dis C009 6
+disasm -s /dis > /d.asm
+cat /d.asm
+asm /d.asm /d2
+cmp /dis /d2
+dir /d2
+load /dis
+disasm -m C000 7
+disasm -m c02b 3
+disasm /dis | wc
+disasm /nope
+disasm -m 12345
+disasm /dis 4000
+disasm -x
+exit

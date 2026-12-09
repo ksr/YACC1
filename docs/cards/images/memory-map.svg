@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="740" viewBox="0 0 880 740" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The 64K memory map of the YACC1, with the memory card's jumpers as set in the machine">
+<title>The 64K memory map of the YACC1, with the memory card's jumpers as set in the machine</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="879" height="739" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The 64K address space, with the jumpers as set in the machine</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Each 4K block of the upper half is given to the RAM, given to the ROM, or left for another card</text>
+<rect x="170" y="388" width="200" height="292" rx="0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="270" y="526" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="bold">LOW RAM</text>
+<text x="270" y="548" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="normal">IC1  62256  (32K)</text>
+<text x="270" y="568" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">always selected when bit 15 = 0</text>
+<rect x="170" y="351.5" width="200" height="36.5" rx="0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="270" y="368.75" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">HIGH RAM</text>
+<text x="270" y="383.75" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC2 bytes $0000-$0FFF</text>
+<rect x="170" y="315" width="200" height="36.5" rx="0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="270" y="332.25" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">HIGH RAM</text>
+<text x="270" y="347.25" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC2 bytes $1000-$1FFF</text>
+<rect x="170" y="278.5" width="200" height="36.5" rx="0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="270" y="295.75" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">HIGH RAM</text>
+<text x="270" y="310.75" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC2 bytes $2000-$2FFF</text>
+<rect x="170" y="242" width="200" height="36.5" rx="0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="270" y="259.25" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">HIGH RAM</text>
+<text x="270" y="274.25" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC2 bytes $3000-$3FFF</text>
+<rect x="170" y="205.5" width="200" height="36.5" rx="0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="270" y="222.75" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">HIGH RAM</text>
+<text x="270" y="237.75" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC2 bytes $4000-$4FFF</text>
+<rect x="170" y="169" width="200" height="36.5" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="270" y="186.25" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">not on this card</text>
+<text x="270" y="201.25" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">the video card answers here</text>
+<rect x="170" y="132.5" width="200" height="36.5" rx="0" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="270" y="149.75" font-size="13" fill="#a16207" text-anchor="middle" font-weight="bold">ROM: BASIC</text>
+<text x="270" y="164.75" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC13 bytes $0000-$0FFF</text>
+<rect x="170" y="96" width="200" height="36.5" rx="0" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="270" y="113.25" font-size="13" fill="#a16207" text-anchor="middle" font-weight="bold">ROM: the monitor</text>
+<text x="270" y="128.25" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">IC13 bytes $1000-$1FFF</text>
+<rect x="170" y="96" width="200" height="584" rx="0" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M160,388 L380,388" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="156" y="685" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$0000</text>
+<text x="156" y="393" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$8000</text>
+<text x="156" y="356.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$9000</text>
+<text x="156" y="320" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$A000</text>
+<text x="156" y="283.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$B000</text>
+<text x="156" y="247" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$C000</text>
+<text x="156" y="210.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$D000</text>
+<text x="156" y="174" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$E000</text>
+<text x="156" y="137.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$F000</text>
+<text x="156" y="101" font-size="13" fill="#1f2328" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$FFFF</text>
+<text x="156" y="539" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">addresses</text>
+<text x="156" y="553" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">mark the start</text>
+<text x="156" y="567" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">of each block</text>
+<text x="410" y="82" font-size="13" fill="#6d28d9" text-anchor="start" font-weight="bold">U$1 jumper</text>
+<text x="410" y="374.75" font-size="13" fill="#0f766e" text-anchor="start" font-weight="bold">to RAM</text>
+<text x="410" y="338.25" font-size="13" fill="#0f766e" text-anchor="start" font-weight="bold">to RAM</text>
+<text x="410" y="301.75" font-size="13" fill="#0f766e" text-anchor="start" font-weight="bold">to RAM</text>
+<text x="410" y="265.25" font-size="13" fill="#0f766e" text-anchor="start" font-weight="bold">to RAM</text>
+<text x="410" y="228.75" font-size="13" fill="#0f766e" text-anchor="start" font-weight="bold">to RAM</text>
+<text x="410" y="192.25" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">not fitted</text>
+<text x="410" y="155.75" font-size="13" fill="#a16207" text-anchor="start" font-weight="bold">to ROM</text>
+<text x="410" y="119.25" font-size="13" fill="#a16207" text-anchor="start" font-weight="bold">to ROM</text>
+<text x="410" y="530" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">no jumper</text>
+<text x="410" y="546" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">position exists</text>
+<text x="530" y="82" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">In the machine</text>
+<text x="530" y="112" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">the monitor: the start-up program</text>
+<text x="530" y="127.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">and the routines programs call</text>
+<text x="530" y="154.5" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">ROM BASIC</text>
+<text x="530" y="185" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">the video card's screen RAM</text>
+<text x="530" y="200.6" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">and its 6845 display chip</text>
+<path d="M520,209.5 L526,209.5 L526,384 L520,384" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="534" y="278.75" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">20K for programs and data</text>
+<text x="534" y="294.35" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">(IC2 is 32K; its last 12K</text>
+<text x="534" y="309.95" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">are never selected)</text>
+<path d="M370,652.625 L520,652.625" fill="none" stroke="#57606a" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="530" y="666.625" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">$0C00-$0FFF  the monitor's stack and variables</text>
+<path d="M370,643.5 L520,643.5" fill="none" stroke="#57606a" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="530" y="637.5" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">$1000  Y1/OS, the disk operating system</text>
+<path d="M370,497.5 L520,497.5" fill="none" stroke="#57606a" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="530" y="501.5" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">$5000  programs (up to $CFFF)</text>
+<text x="530" y="461" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">(the Memory map page has the details)</text>
+<rect x="24" y="711" width="22" height="16" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="52" y="724" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">RAM</text>
+<rect x="95.45" y="711" width="22" height="16" rx="3" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="123.45" y="724" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">ROM (28C64)</text>
+<rect x="224.1" y="711" width="22" height="16" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="252.1" y="724" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">answered by another card</text>
+</svg>

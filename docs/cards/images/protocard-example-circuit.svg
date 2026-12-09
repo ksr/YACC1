@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="470" viewBox="0 0 1180 470" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="An example: an output port at PA built on the protocard">
+<title>An example: an output port at PA built on the protocard</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1179" height="469" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">An example: eight LEDs on port PA, with two chips</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Not a card of the machine: a first circuit to build on the protocard. OUTA PA shows the accumulator on the LEDs.</text>
+<rect x="330" y="110" width="240" height="150" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="450" y="173.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">74LS138</text>
+<text x="450" y="189.03" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="normal">3-to-8 decoder</text>
+<text x="450" y="204.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">-Y2 low: a write to PA</text>
+<path d="M170,130 L330,130" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="160" y="134" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR0  (C7)</text>
+<text x="338" y="134" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">A  pin 1</text>
+<path d="M170,152 L330,152" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="160" y="156" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR1  (C8)</text>
+<text x="338" y="156" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">B  pin 2</text>
+<path d="M170,174 L330,174" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="160" y="178" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR2  (C9)</text>
+<text x="338" y="178" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">C  pin 3</text>
+<path d="M170,196 L330,196" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="160" y="200" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR3  (C10)</text>
+<text x="338" y="200" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">G1  pin 6</text>
+<path d="M170,218 L330,218" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="160" y="222" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">-IO-WR  (B26)</text>
+<text x="338" y="222" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">-G2A  pin 4</text>
+<path d="M170,240 L330,240" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="160" y="244" font-size="12" fill="#1f2328" text-anchor="end" font-weight="bold" font-family="Menlo, Consolas, monospace">GND</text>
+<text x="338" y="244" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">-G2B  pin 5</text>
+<rect x="680" y="110" width="220" height="150" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="790" y="173.43" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">74HCT374</text>
+<text x="790" y="189.03" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="normal">8-bit register</text>
+<text x="790" y="204.63" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">-OC (pin 1) to GND</text>
+<path d="M570,200 L680,200" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="576" y="192" font-size="11" fill="#1f2328" text-anchor="start" font-weight="bold">-Y2 (13) to CLK (11)</text>
+<path d="M90,300 L790,300 L790,260" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="90" y="292" font-size="12" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7  (A19-A26)</text>
+<text x="800" y="285" font-size="11.5" fill="#15803d" text-anchor="start" font-weight="normal">to D0-D7</text>
+<circle cx="940" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="966" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="992" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="1018" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="1044" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="1070" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="1096" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="1122" cy="185" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<path d="M900,185 L928,185" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="925" y="150" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">8 LEDs to GND, each</text>
+<text x="925" y="166" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">through 1k: lit = 1</text>
+<text x="90" y="350" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The 138's enables are all on during a write to any port P8-PF: G1 is IO-ADDR3 (high), -G2A is -IO-WR (low), -G2B is</text>
+<text x="90" y="370" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">tied low; IO-ADDR0-2 = 010 selects output -Y2, so only a write to PA pulls -Y2 low. It rises again when -IO-WR ends;</text>
+<text x="90" y="390" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">that rising edge clocks the 374, which holds the byte on the LEDs until the next OUTA PA.</text>
+<text x="90" y="410" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Power both chips from the header rows: VCC and GND are in pins 2 and 1 of every row.</text>
+</svg>

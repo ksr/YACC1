@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="SHL: the accumulator shifted one place towards bit 7, through the shift register">
+<title>SHL: the accumulator shifted one place towards bit 7, through the shift register</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="539" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Shifting: SHL with $96 in the accumulator</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Three moves, from the microcode loaded in the machine: load the shift register, shift it once, read it back.</text>
+<text x="238" y="128" font-size="13" fill="#1f2328" text-anchor="end" font-weight="bold">AC</text>
+<rect x="250" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="273" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="273" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 7</text>
+<rect x="302" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="325" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="325" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 6</text>
+<rect x="354" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="377" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="377" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 5</text>
+<rect x="406" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="429" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="429" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 4</text>
+<rect x="458" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="481" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="481" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 3</text>
+<rect x="510" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="533" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="533" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 2</text>
+<rect x="562" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="585" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="585" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 1</text>
+<rect x="614" y="100" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="637" y="128" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="637" y="94" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">bit 0</text>
+<text x="786" y="128" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">before: AC = $96</text>
+<text x="238" y="218" font-size="13" fill="#1f2328" text-anchor="end" font-weight="bold">shift reg.</text>
+<rect x="250" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="273" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="302" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="325" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="354" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="377" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="406" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="429" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="458" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="481" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="510" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="533" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="562" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="585" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="614" y="190" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="637" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="706" y="190" width="60" height="42" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="736" y="218" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="736" y="184" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">shift-out</text>
+<text x="786" y="218" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="238" y="308" font-size="13" fill="#1f2328" text-anchor="end" font-weight="bold">shift reg.</text>
+<rect x="250" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="273" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="302" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="325" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="354" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="377" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="406" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="429" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="458" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="481" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="510" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="533" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="562" y="280" width="46" height="42" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="585" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="614" y="280" width="46" height="42" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="637" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="706" y="280" width="60" height="42" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="736" y="308" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="736" y="274" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">shift-out</text>
+<text x="786" y="308" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="786" y="206" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">steps 3-5: code 3 and -SR-LD: the register</text>
+<text x="786" y="223" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">loads from AC; the shift-out bit takes 0</text>
+<text x="786" y="296" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">steps 6-8: code 1 and -SR-LD: each bit</text>
+<text x="786" y="313" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">moves one place up; 0 comes in at bit 0;</text>
+<text x="786" y="330" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">bit 7 goes to the shift-out bit</text>
+<text x="238" y="428" font-size="13" fill="#1f2328" text-anchor="end" font-weight="bold">AC</text>
+<rect x="250" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="273" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="302" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="325" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="354" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="377" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="406" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="429" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="458" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="481" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="510" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="533" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="562" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="585" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="614" y="400" width="46" height="42" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="637" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="706" y="400" width="60" height="42" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="736" y="428" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="736" y="394" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">carry</text>
+<text x="786" y="416" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">steps 9-12: code 5 (SHIFT) and -AC-LD:</text>
+<text x="786" y="433" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the accumulator takes the register,</text>
+<text x="786" y="450" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">and the carry takes the shift-out bit</text>
+<path d="M325,232 L273,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M377,232 L325,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M429,232 L377,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M481,232 L429,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M533,232 L481,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M585,232 L533,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M637,232 L585,280" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M273,232 L273,256 L686,256 L686,301 L706,301" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="692" y="250" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">bit 7 out</text>
+<path d="M637,262 L637,280" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="643" y="274" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">0 in</text>
+<text x="637" y="338" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal">the new bit</text>
+<path d="M458,322 L458,400" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M756,322 L756,400" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="24" y="500" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Result: AC = $2C (twice $96, without its top bit), carry = 1.</text>
+</svg>

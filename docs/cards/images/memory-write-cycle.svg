@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A memory write cycle on the YACC1 bus, three microcode steps">
+<title>A memory write cycle on the YACC1 bus, three microcode steps</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1059" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A memory write: set-up, strobe, hold</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">One microcode step = two clock periods = 2 µs at 1 MHz. A name starting with - is active when low.</text>
+<path d="M214,104 L214,460" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M474,104 L474,460" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M734,104 L734,460" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M994,104 L994,460" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="344" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">set-up step</text>
+<text x="604" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">strobe step</text>
+<text x="864" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">hold step</text>
+<text x="24" y="146" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADDR0-15</text>
+<path d="M214,141 L220,126 L988,126 L994,141 L988,156 L220,156 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="198" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">chip select</text>
+<path d="M214,178 L245.2,178" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M245.2,208 L994,208" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M245.2,178 L245.2,208" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="253" y="222" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">made on this card from the address</text>
+<text x="24" y="250" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M214,245 L220,230 L234,230 L240,245 L234,260 L220,260 Z" fill="#e5e7eb" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M240,245 L246,230 L988,230 L994,245 L988,260 L246,260 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="253" y="274" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the source (a register or the accumulator) drives it from the set-up step on</text>
+<text x="24" y="302" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-MEM-WR</text>
+<path d="M214,282 L474,282" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,312 L734,312" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,282 L994,282" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,282 L474,312" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,282 L734,312" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="354" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">chip -WE</text>
+<path d="M214,334 L479.2,334" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M479.2,364 L739.2,364" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M739.2,334 L994,334" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M479.2,334 L479.2,364" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M739.2,334 L739.2,364" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="487" y="378" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">-MEM-WR through IC6's two inverters</text>
+<text x="24" y="406" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-MEM-RD</text>
+<path d="M214,386 L994,386" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="253" y="430" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">high all the time: IC5 passes the bus to the chips</text>
+<path d="M739.2,470 L739.2,426" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="747.2" y="486" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">the RAM takes the byte here:</text>
+<text x="747.2" y="502.9" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">the rising edge of -WE</text>
+<path d="M24,536 L30,527 L58,527 L64,536 L58,545 L30,545 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="541" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,536 L230,527 L258,527 L264,536 L258,545 L230,545 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="272" y="541" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">changing: not valid yet</text>
+<path d="M444,527 L458,527 L458,545 L484,545" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="492" y="541" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

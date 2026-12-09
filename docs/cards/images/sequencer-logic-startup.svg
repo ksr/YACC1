@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="400" viewBox="0 0 1240 400" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Starting the YACC1">
+<title>Starting the YACC1</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="399" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Starting the machine</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">From power-on to the first instruction. The times are from the sequencer memory card's loader.</text>
+<rect x="24" y="78" width="190" height="280" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+<circle cx="46" cy="104" r="13" fill="#4b5563" stroke="#4b5563" stroke-width="1.5"/>
+<text x="46" y="109" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="66" y="109" font-size="14.5" fill="#4b5563" text-anchor="start" font-weight="bold">Power on</text>
+<text x="38" y="144" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The loader on the</text>
+<text x="38" y="163" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">sequencer memory</text>
+<text x="38" y="182" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">card starts. READY</text>
+<text x="38" y="201" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">is low, -BUS-EN high:</text>
+<text x="38" y="220" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">this card's drivers</text>
+<text x="38" y="239" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">are off.</text>
+<path d="M214,218 L228,218" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="228" y="78" width="190" height="280" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+<circle cx="250" cy="104" r="13" fill="#4b5563" stroke="#4b5563" stroke-width="1.5"/>
+<text x="250" y="109" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="270" y="109" font-size="14.5" fill="#4b5563" text-anchor="start" font-weight="bold">Copy and check</text>
+<text x="242" y="144" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The loader copies the</text>
+<text x="242" y="163" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">microcode from its</text>
+<text x="242" y="182" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">EEPROM into its RAM</text>
+<text x="242" y="201" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">and checks it: about</text>
+<text x="242" y="220" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">54 s. The LOADING</text>
+<text x="242" y="239" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">LED flickers.</text>
+<path d="M418,218 L432,218" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="432" y="78" width="190" height="280" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<circle cx="454" cy="104" r="13" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<text x="454" y="109" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="474" y="109" font-size="14.5" fill="#c2410c" text-anchor="start" font-weight="bold">READY</text>
+<text x="446" y="144" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The READY LED lights.</text>
+<text x="446" y="163" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">-BUS-EN goes low:</text>
+<text x="446" y="182" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the pipeline drives</text>
+<text x="446" y="201" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the bus.</text>
+<path d="M622,218 L636,218" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="636" y="78" width="190" height="280" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+<circle cx="658" cy="104" r="13" fill="#0f766e" stroke="#0f766e" stroke-width="1.5"/>
+<text x="658" y="109" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="678" y="109" font-size="14.5" fill="#0f766e" text-anchor="start" font-weight="bold">RESET, then RUN</text>
+<text x="650" y="144" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Nothing resets the</text>
+<text x="650" y="163" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">machine by itself:</text>
+<text x="650" y="182" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">with FREERUN set,</text>
+<text x="650" y="201" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">move RUN-RESET to</text>
+<text x="650" y="220" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">RESET, then to RUN.</text>
+<path d="M826,218 L840,218" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="840" y="78" width="190" height="280" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<circle cx="862" cy="104" r="13" fill="#be185d" stroke="#be185d" stroke-width="1.5"/>
+<text x="862" y="109" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="882" y="109" font-size="14.5" fill="#be185d" text-anchor="start" font-weight="bold">Record $00</text>
+<text x="854" y="144" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The instruction</text>
+<text x="854" y="163" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">register holds $00:</text>
+<text x="854" y="182" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">record START runs</text>
+<text x="854" y="201" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">and fetches from</text>
+<text x="854" y="220" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$0000, where the</text>
+<text x="854" y="239" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">memory card shows</text>
+<text x="854" y="258" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">its ROM.</text>
+<path d="M1030,218 L1044,218" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="1044" y="78" width="190" height="280" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<circle cx="1066" cy="104" r="13" fill="#6d28d9" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="1066" y="109" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<text x="1086" y="109" font-size="14.5" fill="#6d28d9" text-anchor="start" font-weight="bold">The monitor</text>
+<text x="1058" y="144" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The ROM's first</text>
+<text x="1058" y="163" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">instruction jumps to</text>
+<text x="1058" y="182" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the monitor, which</text>
+<text x="1058" y="201" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">prints its banner on</text>
+<text x="1058" y="220" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the console.</text>
+<text x="24" y="386" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">If the check finds a difference, the FAULT LED blinks and READY never comes: the machine cannot start on a bad copy.</text>
+</svg>

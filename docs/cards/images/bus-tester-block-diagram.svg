@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="680" viewBox="0 0 1240 680" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the bus tester V1.1">
+<title>Block diagram of the bus tester V1.1</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="679" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the bus tester</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">One microcontroller; six port expanders on a two-wire I2C link. 84 of their 96 pins are bus pins; IC6's other twelve are local.</text>
+<rect x="40" y="120" width="220" height="110" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="150" y="165.21" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">IC10 ATmega328</text>
+<text x="150" y="178.41" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="normal">the microcontroller</text>
+<text x="150" y="191.61" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">runs the sketch loaded (bus-driver for tests)</text>
+<rect x="40" y="270" width="220" height="70" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="150" y="298" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">JP1: FTDI cable</text>
+<text x="150" y="318" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">to the Mac, 19200 baud</text>
+<path d="M150,270 L150,230" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<text x="40" y="380" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">Also on the ATmega: the crystal (16 MHz),</text>
+<text x="40" y="398" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">CPU-RESET (resets this card, not the bus),</text>
+<text x="40" y="416" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">five error LEDs, two switches (S-A, S-B)</text>
+<text x="40" y="434" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">and the BUS-RESET button (not read).</text>
+<path d="M260,175 L330,175" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round"/>
+<path d="M330,136 L330,505 L260,505" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="338" y="655" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">I2C: two wires (SCL, SDA) shared by IC1-IC7; R10 and R12 pull them up</text>
+<path d="M330,136 L380,136" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<rect x="380" y="100" width="230" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="495" y="132.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC1 MCP23017</text>
+<text x="495" y="147.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">I2C address 0x20</text>
+<path d="M610,161 L900,161" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)" marker-start="url(#arr-2563eb)"/>
+<text x="622" y="116" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold">pins A3-A18</text>
+<text x="622" y="131" font-size="11" fill="#2563eb" text-anchor="start" font-weight="normal">ADDR0-15</text>
+<path d="M330,218 L380,218" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<rect x="380" y="182" width="230" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="495" y="214.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2 MCP23017</text>
+<text x="495" y="229.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">I2C address 0x21</text>
+<path d="M610,243 L900,243" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="622" y="198" font-size="11.5" fill="#15803d" text-anchor="start" font-weight="bold">pins A19-A30, B3-B6</text>
+<text x="622" y="213" font-size="11" fill="#15803d" text-anchor="start" font-weight="normal">DATA0-15</text>
+<path d="M330,300 L380,300" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<rect x="380" y="264" width="230" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="495" y="296.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC3 MCP23017</text>
+<text x="495" y="311.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">I2C address 0x22</text>
+<path d="M610,325 L900,325" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<text x="622" y="280" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="bold">pins B7-B22</text>
+<text x="622" y="295" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">register controls</text>
+<path d="M330,382 L380,382" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<rect x="380" y="346" width="230" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="495" y="378.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC4 MCP23017</text>
+<text x="495" y="393.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">I2C address 0x23</text>
+<path d="M610,407 L900,407" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<text x="622" y="362" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="bold">pins B23-B30, C3-C10</text>
+<text x="622" y="377" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">memory, I/O, TMP strobes;</text>
+<text x="622" y="390" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">register and port numbers</text>
+<path d="M330,464 L380,464" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<rect x="380" y="428" width="230" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="495" y="460.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC5 MCP23017</text>
+<text x="495" y="475.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">I2C address 0x24</text>
+<path d="M610,489 L900,489" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<text x="622" y="444" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="bold">pins C11-C26</text>
+<text x="622" y="459" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">ALU lines, -VMA, -INT, -INTA,</text>
+<text x="622" y="472" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">BR-COND, IN, -IO-ADDR-LD</text>
+<path d="M330,546 L380,546" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<rect x="380" y="510" width="230" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="495" y="542.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC6 MCP23017</text>
+<text x="495" y="557.16" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">I2C address 0x25</text>
+<path d="M610,571 L900,571" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<text x="622" y="526" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="bold">pins C27-C30</text>
+<text x="622" y="541" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">OUT, -BUS-EN, -RUN, -RESET;</text>
+<text x="622" y="554" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">and the local byte</text>
+<rect x="900" y="100" width="80" height="482" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="940" y="341" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 940 341)">the bus connector</text>
+<rect x="1010" y="120" width="210" height="76" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="1115" y="147.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">RN3, RN4: address</text>
+<text x="1115" y="161.565" font-size="11.5" fill="#a16207" text-anchor="middle" font-weight="normal">RN1, RN2: data (their</text>
+<text x="1115" y="175.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">sockets empty in the photo)</text>
+<path d="M1010,158 L980,158" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="40" y="560" width="220" height="80" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="150" y="590.21" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8 374, IC9 244</text>
+<text x="150" y="603.41" font-size="11" fill="#c2410c" text-anchor="middle" font-weight="normal">the local byte: S0-S7, L0-L7,</text>
+<text x="150" y="616.61" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">and the IN switch and OUT LED</text>
+<path d="M495,582 L495,600 L260,600" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<text x="505" y="620" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">IC6's other twelve pins: the local byte (not the bus)</text>
+<rect x="40" y="470" width="220" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="150" y="494.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC7 EEPROM</text>
+<text x="150" y="508.565" font-size="11.5" fill="#be185d" text-anchor="middle" font-weight="normal">on the I2C link (0x57);</text>
+<text x="150" y="522.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">not used by the sketch</text>
+</svg>

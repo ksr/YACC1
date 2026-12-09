@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The timing of STA $D000 on the video card, steps 13 to 17">
+<title>The timing of STA $D000 on the video card, steps 13 to 17</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1099" height="659" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A write to the screen: STA $D000, steps 13-17</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">From the microcode loaded in the machine (19 steps, 0-18). One step = 2 µs at 1 MHz.</text>
+<path d="M224,104 L224,558" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M384,104 L384,558" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M544,104 L544,558" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M704,104 L704,558" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M864,104 L864,558" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1024,104 L1024,558" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="304" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 13</text>
+<text x="464" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 14</text>
+<text x="624" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 15</text>
+<text x="784" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 16</text>
+<text x="944" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 17</text>
+<text x="24" y="149" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADDR0-15</text>
+<path d="M224,144 L230,126 L378,126 L384,144 L378,162 L230,162 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M384,144 L390,126 L1018,126 L1024,144 L1018,162 L390,162 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="304" y="149" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">the PC</text>
+<text x="704" y="149" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$D000, from R2</text>
+<text x="24" y="207" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">BOARDSEL</text>
+<path d="M224,220 L396.8,220" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M396.8,184 L1024,184" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M396.8,184 L396.8,220" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="408" y="234" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">IC18: block $D matches SV3</text>
+<text x="24" y="265" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-VMA</text>
+<path d="M224,278 L1024,278" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="464" y="292" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">low: the address is valid</text>
+<text x="24" y="323" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">RAM CPU -CE</text>
+<path d="M224,300 L408,300" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M408,336 L1024,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M408,300 L408,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="416" y="350" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">ADDR11 = 0: the RAM half</text>
+<text x="24" y="381" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M224,376 L384,376" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M384,376 L390,358 L858,358 L864,376 L858,394 L390,394 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M864,376 L1024,376" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="624" y="381" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$48, the accumulator</text>
+<text x="24" y="439" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-MEM-WR</text>
+<path d="M224,416 L544,416" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M544,452 L704,452" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M704,416 L1024,416" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M544,416 L544,452" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M704,416 L704,452" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="497" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">RAM at $D000</text>
+<path d="M224,492 L230,474 L701.2,474 L707.2,492 L701.2,510 L230,510 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M707.2,492 L713.2,474 L1018,474 L1024,492 L1018,510 L713.2,510 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="464" y="497" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">the old byte</text>
+<text x="864" y="497" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">$48: H</text>
+<path d="M704,570 L704,498" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="694" y="586" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">The trailing (rising) edge of -MEM-WR: the RAM takes</text>
+<text x="694" y="602.9" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">the byte, which stays on the bus a step longer.</text>
+<path d="M24,643 L30,634 L58,634 L64,643 L58,652 L30,652 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="648" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,643 L264,643" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="272" y="648" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">nobody drives the lines</text>
+<path d="M444,634 L458,634 L458,652 L484,652" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="492" y="648" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The video card's 4K block at $D000">
+<title>The video card's 4K block at $D000</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="599" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The card in the memory map: $D000-$DFFF</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The memory card leaves the block free; SV3 sets the card to answer there. The screen is ordinary memory to the CPU.</text>
+<rect x="60" y="100" width="300" height="260" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="210" y="130" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$D000-$D7FF</text>
+<text x="210" y="152" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal">the screen RAM (2K)</text>
+<text x="80" y="192" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">80 x 24 = 1,920 bytes are shown;</text>
+<text x="80" y="212" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">one byte a character;</text>
+<text x="80" y="232" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">bit 7 set: inverse video;</text>
+<text x="80" y="252" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$D780-$D7FF (128 bytes): not shown</text>
+<rect x="60" y="370" width="300" height="124" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="210" y="396" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$D800-$DFFF</text>
+<text x="80" y="422" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$D800</text>
+<text x="146" y="422" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">6845 address register</text>
+<text x="80" y="441" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$D802</text>
+<text x="146" y="441" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">6845 data register</text>
+<text x="80" y="460" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">odd</text>
+<text x="146" y="460" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the latch ($D801): JP1's byte</text>
+<text x="80" y="479" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">even addresses above repeat $D800, $D802</text>
+<text x="60" y="524" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold">Never write an odd address from $D801 up:</text>
+<text x="60" y="542" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="normal">the latch drives the bus even then.</text>
+<text x="480" y="104" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">The screen: the byte at $D000 + 80 x text row + column</text>
+<rect x="480" y="120" width="672" height="360" rx="4" fill="#111827" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="480" y="120" width="8.4" height="15" rx="1" fill="none" stroke="#93c5fd" stroke-width="1"/>
+<text x="484.2" y="131.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">H</text>
+<rect x="488.4" y="120" width="8.4" height="15" rx="1" fill="none" stroke="#93c5fd" stroke-width="1"/>
+<text x="492.6" y="131.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">E</text>
+<rect x="496.8" y="120" width="8.4" height="15" rx="1" fill="none" stroke="#93c5fd" stroke-width="1"/>
+<text x="501" y="131.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">L</text>
+<rect x="505.2" y="120" width="8.4" height="15" rx="1" fill="none" stroke="#93c5fd" stroke-width="1"/>
+<text x="509.4" y="131.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">L</text>
+<rect x="513.6" y="120" width="8.4" height="15" rx="1" fill="none" stroke="#93c5fd" stroke-width="1"/>
+<text x="517.8" y="131.5" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">O</text>
+<rect x="1143.6" y="465" width="8.4" height="15" rx="1" fill="none" stroke="#93c5fd" stroke-width="1"/>
+<text x="480" y="502" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">row 0, columns 0-4: $D000-$D004 hold H E L L O in ASCII ($48 $45 $4C $4C $4F)</text>
+<text x="480" y="522" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">row 23, column 79: $D000 + 80 x 23 + 79 = $D77F, the last byte shown</text>
+<text x="480" y="550" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">64 shapes: bits 0-5 pick one (A, $41, is shape $01). The driver stores lower case as upper case. Bit 6 is not used.</text>
+</svg>

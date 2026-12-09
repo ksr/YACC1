@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A control word read from the sequencer memory card while the machine runs">
+<title>A control word read from the sequencer memory card while the machine runs</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="0.5" y="0.5" width="1059" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Running: one word for each step</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Clock periods of 1 µs. A name starting with - is active when low.</text>
+<path d="M224,124 L224,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M484,124 L484,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M744,124 L744,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1004,124 L1004,440" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="354" y="116" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">0 to 1 µs</text>
+<text x="614" y="116" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">1 to 2 µs</text>
+<text x="874" y="116" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">2 to 3 µs</text>
+<path d="M224,100 L224,92 L744,92 L744,100" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="484" y="86" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">one step on CADDR: two clock periods</text>
+<text x="24" y="176" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">CNT-CLK</text>
+<path d="M224,196 L484,196" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,146 L744,146" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M744,196 L1004,196" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,146 L484,196" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M744,146 L744,196" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="231.8" y="210" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the counter's lowest bit</text>
+<text x="24" y="248" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">CADDR0-13</text>
+<path d="M224,243 L230,218 L238.8,218 L244.8,243 L238.8,268 L230,268 Z" fill="#e5e7eb" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M244.8,243 L250.8,218 L738,218 L744,243 L738,268 L250.8,268 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M744,243 L750,218 L758.8,218 L764.8,243 L758.8,268 L750,268 Z" fill="#e5e7eb" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M764.8,243 L770.8,218 L998,218 L1004,243 L998,268 L770.8,268 Z" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="250" y="282" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the step number changes: a new address</text>
+<text x="24" y="320" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">RAM data</text>
+<path d="M224,315 L230,290 L259.6,290 L265.6,315 L259.6,340 L230,340 Z" fill="#e5e7eb" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M265.6,315 L271.6,290 L738,290 L744,315 L738,340 L271.6,340 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M744,315 L750,290 L779.6,290 L785.6,315 L779.6,340 L750,340 Z" fill="#e5e7eb" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M785.6,315 L791.6,290 L998,290 L1004,315 L998,340 L791.6,340 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="270.8" y="354" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the new word, at most 55 ns after the address</text>
+<text x="24" y="392" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">control lines</text>
+<path d="M224,387 L230,362 L478,362 L484,387 L478,412 L230,412 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M484,387 L490,362 L998,362 L1004,387 L998,412 L490,412 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="491.8" y="426" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the pipeline's copy of the word, on the bus</text>
+<path d="M484,440 L484,196" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="492" y="470" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">CNT-CLK rises: the logic card's pipeline takes the word.</text>
+<text x="492" y="486.9" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">The RAM had a whole clock period, 1 µs, to answer; it needs at most 55 ns.</text>
+<path d="M24,540 L30,531 L58,531 L64,540 L58,549 L30,549 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="545" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,540 L230,531 L258,531 L264,540 L258,549 L230,549 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="272" y="545" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">changing: not valid yet</text>
+<path d="M444,531 L458,531 L458,549 L484,549" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="492" y="545" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

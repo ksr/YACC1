@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="690" viewBox="0 0 1240 690" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the CompactFlash interface">
+<title>Block diagram of the CompactFlash interface</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="689" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the CompactFlash interface: five chips</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">On the memory card v2.0 (IC30-IC34). Green is data, red control, blue the register number DA0-2. A name starting with - is active low.</text>
+<rect x="24" y="84" width="70" height="540" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="64" y="360" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 64 360)">the bus</text>
+<rect x="165" y="110" width="195" height="75" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="262.5" y="136.82" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC30 74LS138</text>
+<text x="262.5" y="151.22" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">port decoder</text>
+<text x="262.5" y="165.62" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">P8, P9 (IO-ADDR3 high)</text>
+<path d="M94,147 L165,147" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="98" y="139" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">IO-ADDR0-3</text>
+<rect x="150" y="215" width="220" height="100" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="260" y="254.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC31 74LS32</text>
+<text x="260" y="268.72" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">strobe gates</text>
+<text x="260" y="283.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">a port select OR a strobe</text>
+<path d="M250,185 L250,215" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="244" y="205" font-size="10.5" fill="#dc2626" text-anchor="end" font-weight="normal">-P8SEL, -P9SEL</text>
+<path d="M94,255 L150,255" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="98" y="247" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">-IO-RD</text>
+<path d="M94,290 L150,290" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="98" y="282" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">-IO-WR</text>
+<rect x="470" y="110" width="230" height="85" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="585" y="141.82" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC32 74LS175</text>
+<text x="585" y="156.22" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">the register latch (P8)</text>
+<text x="585" y="170.62" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">bits 0-2: register; bit 3: reset</text>
+<path d="M94,92 L585,92 L585,110" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="126" y="86" font-size="11" fill="#15803d" text-anchor="start" font-weight="normal">DATA0-3 into the latch</text>
+<path d="M370,230 L400,230 L400,150 L470,150" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="396" y="205" font-size="10.5" fill="#dc2626" text-anchor="end" font-weight="normal">clock: write P8</text>
+<path d="M370,270 L840,270" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="740" y="262" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold">-IOR, -IOW</text>
+<circle cx="450" cy="270" r="3.5" fill="#dc2626"/>
+<path d="M450,270 L450,350 L470,350" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="720" cy="270" r="3.5" fill="#dc2626"/>
+<path d="M720,270 L720,505 L700,505" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="726" y="488" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-IOR: DIR</text>
+<rect x="470" y="310" width="230" height="100" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="585" y="349.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC33 74LS08</text>
+<text x="585" y="363.72" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">AND gates</text>
+<text x="585" y="378.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">enable, reset, ACT LED</text>
+<path d="M520,195 L520,310" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="526" y="222" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-SRST: bit 3,</text>
+<text x="526" y="235" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">inverted output</text>
+<path d="M94,445 L430,445 L430,175 L470,175" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="430" cy="390" r="3.5" fill="#dc2626"/>
+<path d="M430,390 L470,390" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="100" y="437" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold">-RESET</text>
+<text x="437" y="168" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">clear</text>
+<path d="M700,340 L840,340" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="735" y="333" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-CFRESET</text>
+<path d="M650,410 L650,432" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="605" y="432" width="92" height="30" rx="5" fill="#fef9c3" stroke="#c2410c" stroke-width="1.5"/>
+<text x="651" y="452" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">ACT LED</text>
+<rect x="470" y="490" width="230" height="95" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="585" y="526.82" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC34 74LS245</text>
+<text x="585" y="541.22" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="normal">data buffer</text>
+<text x="585" y="555.62" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">on only during a P9 access</text>
+<path d="M540,410 L540,490" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="548" y="446" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-CFOE:</text>
+<text x="548" y="460" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">enable</text>
+<path d="M94,545 L470,545" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="110" y="537" font-size="12" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<path d="M700,545 L840,545" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="740" y="537" font-size="11" fill="#15803d" text-anchor="start" font-weight="bold">CF D0-7</text>
+<path d="M700,150 L840,150" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="740" y="142" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold">DA0-2</text>
+<rect x="840" y="110" width="200" height="475" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="940" y="134" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">J2: 40-pin IDE</text>
+<text x="940" y="152" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">header</text>
+<text x="852" y="375" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">-CS0 to ground, -CS1 to</text>
+<text x="852" y="391" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">+5 V: the card takes</text>
+<text x="852" y="407" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">every strobe it gets.</text>
+<text x="852" y="423" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">CSEL to ground: master.</text>
+<text x="852" y="439" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">RN9: 10k pull-ups, D0-7.</text>
+<text x="852" y="455" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">R10-R13: 10k pull-ups on</text>
+<text x="852" y="471" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">IORDY, -PDIAG, -DASP,</text>
+<text x="852" y="487" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">-DMACK. JP2: +5 V to</text>
+<text x="852" y="503" font-size="11" fill="#1f2328" text-anchor="start" font-weight="normal">pin 20 (left open).</text>
+<path d="M1040,330 L1080,330" fill="none" stroke="#1f2328" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-1f2328)" marker-start="url(#arr-1f2328)"/>
+<text x="1060" y="320" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="normal">ribbon</text>
+<rect x="1080" y="230" width="140" height="200" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1150" y="270" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">CF-to-IDE</text>
+<text x="1150" y="290" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">adapter</text>
+<text x="1150" y="310" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">(HX-2118P)</text>
+<text x="1150" y="330" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">holding the</text>
+<text x="1150" y="350" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">CompactFlash</text>
+<text x="1150" y="370" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">card</text>
+<text x="1150" y="455" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">+5 V from J3</text>
+<text x="24" y="650" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">IC30's outputs Y2-Y7 (ports 10-15) go nowhere; the fourth gate of IC31 and of IC33 is unused, its inputs tied to ground.</text>
+</svg>

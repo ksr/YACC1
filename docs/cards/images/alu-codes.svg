@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="620" viewBox="0 0 1300 620" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The ALU card's eight codes: the function, the condition, and the shift register's move">
+<title>The ALU card's eight codes: the function, the condition, and the shift register's move</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1299" height="619" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">One code, three meanings</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">ALU0-2 pick all three at once. Each takes effect only with its own strobe: -AC-LD, BR-TEST (the sequencer's) or -SR-LD.</text>
+<text x="24" y="96" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">code</text>
+<text x="100" y="96" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">function (with -AC-LD)</text>
+<text x="470" y="96" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">condition (with BR-TEST)</text>
+<text x="780" y="96" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">shift register (with -SR-LD)</text>
+<text x="1050" y="96" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">jumps and branches</text>
+<circle cx="48" cy="134" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="140" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<rect x="100" y="112" width="350" height="44" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="114" y="140" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">DATA</text>
+<text x="200" y="140" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">pass the operand</text>
+<rect x="470" y="112" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="140" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">always true</text>
+<rect x="780" y="112" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="140" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">hold</text>
+<text x="1050" y="140" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BR, BRDEV, BRVR, JSR, RET</text>
+<circle cx="48" cy="188" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="194" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="100" y="166" width="350" height="44" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="114" y="194" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">SUB</text>
+<text x="200" y="194" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">AC - operand</text>
+<rect x="470" y="166" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="194" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">operand &lt; AC</text>
+<rect x="780" y="166" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="194" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">shift towards bit 7</text>
+<text x="1050" y="194" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BRGT</text>
+<circle cx="48" cy="242" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="248" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="100" y="220" width="350" height="44" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="114" y="248" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">AND</text>
+<text x="200" y="248" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">AC AND operand</text>
+<rect x="470" y="220" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="248" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">operand = AC</text>
+<rect x="780" y="220" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="248" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">shift towards bit 0</text>
+<text x="1050" y="248" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BREQ, BRNEQ</text>
+<circle cx="48" cy="296" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="302" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="100" y="274" width="350" height="44" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="114" y="302" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">OR</text>
+<text x="200" y="302" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">AC OR operand</text>
+<rect x="470" y="274" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="302" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">operand &gt; AC</text>
+<rect x="780" y="274" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="302" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">load from AC</text>
+<text x="1050" y="302" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BRLT</text>
+<circle cx="48" cy="350" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="356" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="100" y="328" width="350" height="44" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="114" y="356" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">XOR</text>
+<text x="200" y="356" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">AC XOR operand</text>
+<rect x="470" y="328" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="356" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">low byte = 0</text>
+<rect x="780" y="328" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="356" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">hold</text>
+<text x="1050" y="356" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BRZ, BRNZ</text>
+<circle cx="48" cy="404" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="410" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="100" y="382" width="350" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="114" y="410" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">SHIFT</text>
+<text x="200" y="410" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">the shift register</text>
+<rect x="470" y="382" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="410" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">the IN line</text>
+<rect x="780" y="382" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="410" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">shift towards bit 7</text>
+<text x="1050" y="410" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BRINH, BRINL</text>
+<circle cx="48" cy="458" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="464" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="100" y="436" width="350" height="44" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="114" y="464" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">ZERO</text>
+<text x="200" y="464" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">0</text>
+<rect x="470" y="436" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="464" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">all 16 bits = 0</text>
+<rect x="780" y="436" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="464" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">shift towards bit 0</text>
+<text x="1050" y="464" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BR16Z, BR16NZ</text>
+<circle cx="48" cy="512" r="17" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="48" y="518" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">7</text>
+<rect x="100" y="490" width="350" height="44" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="114" y="518" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">ADD</text>
+<text x="200" y="518" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">AC + operand</text>
+<rect x="470" y="490" width="290" height="44" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="484" y="518" font-size="14" fill="#1f2328" text-anchor="start" font-weight="normal">the carry is 1</text>
+<rect x="780" y="490" width="250" height="44" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="794" y="518" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">load from AC</text>
+<text x="1050" y="518" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BRC</text>
+<text x="24" y="552" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">The shift register's move comes from ALU0-1 only. ALU3, a fourth bit, adds the carry into an add (ADDIC, ADDTC) and,</text>
+<text x="24" y="571" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">with ALU2, picks the bit that enters a shift. -AC-LD-INV turns the condition round: BRNZ is BRZ with it low.</text>
+</svg>

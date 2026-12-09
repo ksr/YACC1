@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="An interrupt through the sequencer: record $FF">
+<title>An interrupt through the sequencer: record $FF</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="469" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">An interrupt: record $FF</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Taken at the next fetch while a request is waiting and interrupts are enabled. 26 steps in the microcode the machine runs.</text>
+<rect x="24" y="74" width="228" height="300" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<circle cx="46" cy="100" r="13" fill="#6d28d9" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="46" y="105" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="66" y="106" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Fetch, changed</text>
+<text x="38" y="132" font-size="12" fill="#57606a" text-anchor="start" font-weight="bold">steps 0-2</text>
+<text x="38" y="164" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The fetch runs as</text>
+<text x="38" y="183" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">always, but IC1 puts</text>
+<text x="38" y="202" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$FF into the</text>
+<text x="38" y="221" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">instruction register,</text>
+<text x="38" y="240" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">not the byte read.</text>
+<path d="M253,224 L265,224" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="266" y="74" width="228" height="300" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+<circle cx="288" cy="100" r="13" fill="#4b5563" stroke="#4b5563" stroke-width="1.5"/>
+<text x="288" y="105" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="308" y="106" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Acknowledge</text>
+<text x="280" y="132" font-size="12" fill="#57606a" text-anchor="start" font-weight="bold">step 3</text>
+<text x="280" y="164" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">INT-START clears the</text>
+<text x="280" y="183" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">request and the</text>
+<text x="280" y="202" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">enable: no second</text>
+<text x="280" y="221" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">interrupt until IRET.</text>
+<path d="M495,224 L507,224" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="508" y="74" width="228" height="300" rx="10" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/>
+<circle cx="530" cy="100" r="13" fill="#4d7c0f" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="530" y="105" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="550" y="106" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Undo the count</text>
+<text x="522" y="132" font-size="12" fill="#57606a" text-anchor="start" font-weight="bold">steps 5-6</text>
+<text x="522" y="164" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">-REG-DN, register 0:</text>
+<text x="522" y="183" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the PC counts back to</text>
+<text x="522" y="202" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the byte that was not</text>
+<text x="522" y="221" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">taken, so it is fetched</text>
+<text x="522" y="240" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">again later.</text>
+<path d="M737,224 L749,224" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="750" y="74" width="228" height="300" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+<circle cx="772" cy="100" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="772" y="105" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="792" y="106" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Save the PC</text>
+<text x="764" y="132" font-size="12" fill="#57606a" text-anchor="start" font-weight="bold">steps 7-19</text>
+<text x="764" y="164" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The PC's high byte,</text>
+<text x="764" y="183" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">then its low byte, is</text>
+<text x="764" y="202" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">written at the address</text>
+<text x="764" y="221" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">in R1, the stack</text>
+<text x="764" y="240" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">pointer; R1 counts</text>
+<text x="764" y="259" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">down after each.</text>
+<path d="M979,224 L991,224" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="992" y="74" width="228" height="300" rx="10" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+<circle cx="1014" cy="100" r="13" fill="#a16207" stroke="#a16207" stroke-width="1.5"/>
+<text x="1014" y="105" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="1034" y="106" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Jump</text>
+<text x="1006" y="132" font-size="12" fill="#57606a" text-anchor="start" font-weight="bold">steps 21-25</text>
+<text x="1006" y="164" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">-INT-JMP: the</text>
+<text x="1006" y="183" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">interrupt address</text>
+<text x="1006" y="202" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">(set by IADDR) on</text>
+<text x="1006" y="221" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">DATA0-15; ALU code 0</text>
+<text x="1006" y="240" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">and BR-TEST open the</text>
+<text x="1006" y="259" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">gate; R0 loads it.</text>
+<text x="24" y="404" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The routine at the interrupt address ends with IRET, which takes the PC back from the stack and enables interrupts</text>
+<text x="24" y="422" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">again. The steps between the strobes hold the lines steady.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="What the I/O card V1.2 changes">
+<title>What the I/O card V1.2 changes</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">V1.2: a data buffer and a clock</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Designed 2026-11-18, ordered 2026-12-02, not built yet. To software it is the V1.1 card, plus the clock on P6 and P7.</text>
+<rect x="24" y="90" width="582" height="440" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="40" y="118" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">V1.1 (in the machine)</text>
+<rect x="44" y="140" width="50" height="360" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="69" y="320" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 69 320)">the bus</text>
+<rect x="634" y="90" width="582" height="440" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="650" y="118" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">V1.2</text>
+<rect x="654" y="140" width="50" height="360" rx="6" fill="#f6f8fa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="679" y="320" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 679 320)">the bus</text>
+<path d="M94,180 L590,180" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="104" y="172" font-size="12" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<rect x="110" y="220" width="86" height="50" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="153" y="250" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">UART</text>
+<path d="M153,180 L153,220" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="206" y="220" width="86" height="50" rx="5" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="249" y="250" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">switches</text>
+<path d="M249,180 L249,220" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="302" y="220" width="86" height="50" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="345" y="250" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">LEDs</text>
+<path d="M345,180 L345,220" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="398" y="220" width="86" height="50" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="441" y="250" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">TIL311</text>
+<path d="M441,180 L441,220" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="494" y="220" width="86" height="50" rx="5" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="537" y="250" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">LCD</text>
+<path d="M537,180 L537,220" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<text x="110" y="320" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Six chips on each data line (the control latch too).</text>
+<text x="110" y="340" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The INT header sits before IC8's gate:</text>
+<text x="110" y="360" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">left open, the gate pulls -INT low.</text>
+<rect x="730" y="150" width="130" height="70" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="795" y="181.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC12 74LS245</text>
+<text x="795" y="196.16" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">data buffer</text>
+<path d="M860,185 L1200,185" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="870" y="176" font-size="12" fill="#15803d" text-anchor="start" font-weight="bold">ID0-7, the card's own lines</text>
+<rect x="880" y="230" width="78" height="50" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="919" y="260" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">UART</text>
+<path d="M919,185 L919,230" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="962" y="230" width="78" height="50" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1001" y="260" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">panel</text>
+<path d="M1001,185 L1001,230" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1044" y="230" width="78" height="50" rx="5" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="1083" y="260" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">LCD</text>
+<path d="M1083,185 L1083,230" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1126" y="230" width="78" height="50" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="1165" y="260" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">clock</text>
+<path d="M1165,185 L1165,230" fill="none" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+<path d="M704,185 L730,185" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="724" y="320" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">One chip on each bus data line: the buffer.</text>
+<text x="724" y="340" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC15, a DS12885 clock with a CR2032 cell, on P6 and P7.</text>
+<text x="724" y="360" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The INT jumper after the gate: open, -INT is free.</text>
+<text x="724" y="380" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">JP10: decode always, or only while -BUS-EN is low.</text>
+<text x="724" y="400" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The DB9 at the front edge; 218 mm, four layers.</text>
+</svg>

@@ -1,0 +1,83 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+/> 
+/> 
+/> 
+/> 
+/> 
+/> 
+/> 
+e1
+e2
+fruit.txt
+h
+s/
+  f2.txt
+/> 
+      0  e1
+      0  e2
+     98  fruit.txt  @B000
+    146  h  @5000
+         s/
+
+/t/s:
+     94  f2.txt  @B000
+/> 
+    146  h  @5000
+     98  fruit.txt  @B000
+      0  e1
+      0  e2
+         s/
+/> 
+     98  fruit.txt  @B000
+/> 
+/t/fruit.txt
+/t/s/f2.txt
+/> 
+/t/e2
+/t/s/f2.txt
+/> 
+/t/s/f2.txt:kiwi 9 brown
+/> 
+fruit.txt:banana 12 yellow
+fruit.txt:banana 12 yellow
+fruit2.txt:banana 12 yellow
+/> 
+/> 
+cp: cannot copy a directory into itself
+/> 
+/> 
+/> 
+/> 
+/> 
+/> 
+mv: a directory moves only within its directory: /u
+/> 
+del: not a file: /u/none
+/> 
+e3
+s/
+  f2.txt
+  fruit.txt
+  fruit2.txt
+  h
+  f1.txt
+/> 
+/u/s> 
+hello from /bin/hello
+args: x y
+/u/s> 
+/> 
+      0  e3
+         s/
+
+/u/s:
+     98  f1.txt  @B000
+     94  f2.txt  @B000
+     98  fruit.txt  @B000
+     94  fruit2.txt  @B000
+    146  h  @5000
+/> 
+bye
+>

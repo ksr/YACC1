@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One line and one frame on the video card V1.0">
+<title>One line and one frame on the video card V1.0</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="639" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Clocks and timing: 15.75 kHz lines, 60.1 Hz frames</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">11.0592 MHz crystal, 6 dots a character: the ROM's table for the 6845 makes the line and frame rates of television.</text>
+<rect x="24" y="96" width="260" height="86" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="154" y="122" font-size="13.5" fill="#1f2328" text-anchor="middle" font-weight="bold">Q2 + IC20, SV4 on 1-2</text>
+<text x="154" y="144" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">11.0592 MHz (not halved by IC21)</text>
+<text x="154" y="166" font-size="12.5" fill="#57606a" text-anchor="middle" font-weight="normal">dots: 90 ns each</text>
+<path d="M284,139 L324,139" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="324" y="96" width="260" height="86" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="454" y="122" font-size="13.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC28 74LS163</text>
+<text x="454" y="144" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">counts 0-5</text>
+<text x="454" y="166" font-size="12.5" fill="#57606a" text-anchor="middle" font-weight="normal">1.8432 MHz characters</text>
+<path d="M584,139 L624,139" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="624" y="96" width="260" height="86" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="754" y="122" font-size="13.5" fill="#1f2328" text-anchor="middle" font-weight="bold">6845, R0 = 116</text>
+<text x="754" y="144" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">117 characters a line</text>
+<text x="754" y="166" font-size="12.5" fill="#57606a" text-anchor="middle" font-weight="normal">63.5 µs: 15.75 kHz</text>
+<path d="M884,139 L924,139" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="924" y="96" width="260" height="86" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1054" y="122" font-size="13.5" fill="#1f2328" text-anchor="middle" font-weight="bold">6845, R4-R9</text>
+<text x="1054" y="144" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="normal">262 lines a frame</text>
+<text x="1054" y="166" font-size="12.5" fill="#57606a" text-anchor="middle" font-weight="normal">16.6 ms: 60.1 Hz</text>
+<rect x="120" y="240" width="631.8" height="314.4" rx="2" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="120" y="240" width="432" height="230.4" rx="2" fill="#111827" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="336" y="360.2" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">80 x 24 characters: 43.4 µs of each line, 192 lines</text>
+<rect x="627.6" y="240" width="48.6" height="314.4" rx="1" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+<text x="651.9" y="572.4" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold">HS</text>
+<rect x="120" y="499.2" width="631.8" height="19.2" rx="1" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+<text x="759.8" y="513.2" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">VS</text>
+<text x="120" y="232" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">one frame, to scale: across, the 117 character times of a line; down, the 262 lines</text>
+<text x="120" y="594.4" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Grey: blanked (dark on the screen). The monitor starts a line just after HS and a frame just after VS,</text>
+<text x="120" y="611.4" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">so the grey right of HS is the left margin and the grey below VS the top. Left and right: 14 character times each.</text>
+<text x="820" y="250" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">The ROM's 6845 table (R0-R11)</text>
+<text x="820" y="590" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">R0, R4, R9 hold the count minus one; R1, R6 the count.</text>
+<text x="820" y="276" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R0</text>
+<text x="866" y="276" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">116</text>
+<text x="912" y="276" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">a line is 117 characters</text>
+<text x="820" y="300" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R1</text>
+<text x="866" y="300" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">80</text>
+<text x="912" y="300" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">80 shown</text>
+<text x="820" y="324" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R2</text>
+<text x="866" y="324" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">94</text>
+<text x="912" y="324" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">HS starts at 94</text>
+<text x="820" y="348" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R3</text>
+<text x="866" y="348" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">9</text>
+<text x="912" y="348" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">HS is 9 wide</text>
+<text x="820" y="372" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R4</text>
+<text x="866" y="372" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">31</text>
+<text x="912" y="372" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">32 character rows a frame</text>
+<text x="820" y="396" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R5</text>
+<text x="866" y="396" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">6</text>
+<text x="912" y="396" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">and 6 more lines</text>
+<text x="820" y="420" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R6</text>
+<text x="866" y="420" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">24</text>
+<text x="912" y="420" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">24 rows shown</text>
+<text x="820" y="444" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R7</text>
+<text x="866" y="444" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">27</text>
+<text x="912" y="444" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">VS at row 27</text>
+<text x="820" y="468" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R8</text>
+<text x="866" y="468" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<text x="912" y="468" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">not interlaced</text>
+<text x="820" y="492" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R9</text>
+<text x="866" y="492" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">7</text>
+<text x="912" y="492" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">8 lines a row</text>
+<text x="820" y="516" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R10</text>
+<text x="866" y="516" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">$67</text>
+<text x="912" y="516" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">cursor: blinks, from line 7</text>
+<text x="820" y="540" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R11</text>
+<text x="866" y="540" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">7</text>
+<text x="912" y="540" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">cursor to line 7</text>
+</svg>

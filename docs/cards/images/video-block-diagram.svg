@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the video card V1.0">
+<title>Block diagram of the video card V1.0</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="879" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the video card</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Blue is address, green data, red control; dashed red is a clock. Left: the CPU's side. Right: the display's side, which never waits for the CPU.</text>
+<rect x="24" y="100" width="70" height="750" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="64" y="475" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 64 475)">the bus</text>
+<rect x="130" y="110" width="230" height="96" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="245" y="147.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC18 74LS85, SV3</text>
+<text x="245" y="161.72" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">board select</text>
+<text x="245" y="176.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">ADDR12-15 = the jumpers, and -VMA</text>
+<path d="M94,150 L130,150" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="98" y="141" font-size="10" fill="#2563eb" text-anchor="start" font-weight="normal">ADDR12-15</text>
+<rect x="130" y="250" width="230" height="96" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="245" y="287.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC1, IC19, IC26, IC27</text>
+<text x="245" y="301.72" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">the gates</text>
+<text x="245" y="316.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">ADDR11, ADDR0: which part answers</text>
+<path d="M245,206 L245,250" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="253" y="232" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">BOARDSEL</text>
+<path d="M94,300 L130,300" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="98" y="291" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal">strobes</text>
+<rect x="420" y="110" width="250" height="330" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="545" y="136" font-size="13.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC15 IDT7134</text>
+<text x="545" y="156" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">dual-port RAM</text>
+<rect x="436" y="176" width="100" height="248" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<rect x="554" y="176" width="100" height="248" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="486" y="200" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">CPU port</text>
+<text x="486" y="217" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal"></text>
+<text x="486" y="234" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">2K of the 4K:</text>
+<text x="486" y="251" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">$D000-$D7FF</text>
+<text x="486" y="268" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">(its A11 is</text>
+<text x="486" y="285" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">tied low)</text>
+<text x="486" y="302" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal"></text>
+<text x="486" y="319" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">read and</text>
+<text x="486" y="336" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">write</text>
+<text x="604" y="200" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">display</text>
+<text x="604" y="217" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">port</text>
+<text x="604" y="234" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal"></text>
+<text x="604" y="251" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">all 4K;</text>
+<text x="604" y="268" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">read only,</text>
+<text x="604" y="285" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="normal">always on</text>
+<path d="M94,380 L436,380" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="110" y="372" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold">ADDR0-10</text>
+<path d="M94,410 L436,410" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="110" y="402" font-size="11.5" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<path d="M360,300 L390,300 L390,230 L436,230" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="396" y="222" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-CE</text>
+<rect x="420" y="500" width="250" height="150" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="545" y="526" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC17 6845 (an SY6545 fitted)</text>
+<text x="545" y="546" font-size="12" fill="#c2410c" text-anchor="middle" font-weight="normal">the CRT controller</text>
+<text x="436" y="574" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">counts characters and lines;</text>
+<text x="436" y="591" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">makes the RAM address, the glyph</text>
+<text x="436" y="608" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">row, sync and display enable</text>
+<path d="M94,600 L420,600" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="110" y="592" font-size="11" fill="#15803d" text-anchor="start" font-weight="normal">DATA0-7: its registers</text>
+<path d="M360,320 L400,320 L400,560 L420,560" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="408" y="456" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-CS, E, RS = ADDR1,</text>
+<text x="408" y="470" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-RESET</text>
+<path d="M604,500 L604,424" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="612" y="470" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold">MA0-11</text>
+<rect x="130" y="690" width="230" height="90" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="245" y="725.21" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2 74HC373, JP1</text>
+<text x="245" y="738.41" font-size="11" fill="#c2410c" text-anchor="middle" font-weight="normal">the read-back latch</text>
+<text x="245" y="751.61" font-size="9" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">odd upper-half addresses: the card's version (JP1)</text>
+<path d="M94,735 L130,735" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round" marker-start="url(#arr-15803d)"/>
+<path d="M340,346 L340,690" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="348" y="520" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-OE</text>
+<rect x="730" y="110" width="200" height="90" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="830" y="151.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC23 74LS174</text>
+<text x="830" y="166.16" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">the character code</text>
+<rect x="730" y="250" width="200" height="90" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="830" y="291.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC25 2732</text>
+<text x="830" y="306.16" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">the character shapes</text>
+<rect x="730" y="390" width="200" height="90" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="830" y="431.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC24 74LS166</text>
+<text x="830" y="446.16" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">shift out, dot by dot</text>
+<rect x="1000" y="390" width="200" height="90" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="1100" y="431.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC26, IC22, IC19</text>
+<text x="1100" y="446.16" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">inverse; blank the edges</text>
+<rect x="1000" y="530" width="200" height="90" rx="6" fill="#eedfd0" stroke="#78350f" stroke-width="1.5"/>
+<text x="1100" y="571.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC27 7416</text>
+<text x="1100" y="586.16" font-size="12" fill="#78350f" text-anchor="middle" font-weight="normal">video and sync drivers</text>
+<rect x="1000" y="670" width="200" height="90" rx="6" fill="#eedfd0" stroke="#78350f" stroke-width="1.5"/>
+<text x="1100" y="711.76" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">RCA (DB9 not fitted)</text>
+<text x="1100" y="726.16" font-size="12" fill="#78350f" text-anchor="middle" font-weight="normal">to the monitor</text>
+<path d="M670,150 L730,150" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="676" y="142" font-size="10.5" fill="#15803d" text-anchor="start" font-weight="normal">VDATA</text>
+<path d="M830,200 L830,250" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<path d="M830,340 L830,390" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="838" y="370" font-size="10.5" fill="#15803d" text-anchor="start" font-weight="normal">5 dots</text>
+<path d="M930,435 L1000,435" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<path d="M1100,480 L1100,530" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<path d="M1100,620 L1100,670" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<path d="M670,520 L712,520 L712,300 L730,300" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="675" y="466" font-size="10.5" fill="#2563eb" text-anchor="start" font-weight="normal">RA0-2:</text>
+<text x="675" y="480" font-size="10.5" fill="#2563eb" text-anchor="start" font-weight="normal">glyph</text>
+<text x="675" y="494" font-size="10.5" fill="#2563eb" text-anchor="start" font-weight="normal">row</text>
+<path d="M670,620 L960,620 L960,460 L1000,460" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="690" y="612" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">DE (display on), CURSOR</text>
+<path d="M670,640 L980,640 L980,575 L1000,575" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="700" y="656" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">HS, VS</text>
+<rect x="730" y="720" width="220" height="110" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="840" y="764.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">Q2 11.0592 MHz crystal</text>
+<text x="840" y="778.72" font-size="12" fill="#a16207" text-anchor="middle" font-weight="normal">IC20 oscillator, IC21 / 2 (SV4)</text>
+<text x="840" y="793.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">IC28 74LS163: characters = dots / 6</text>
+<path d="M730,775 L545,775 L545,650" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-dc2626)"/>
+<text x="553" y="700" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">CRTC clock</text>
+<path d="M950,760 L975,760 L975,170 L930,170" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-dc2626)"/>
+<path d="M975,450 L930,450" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-dc2626)"/>
+<text x="980" y="300" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">character clock</text>
+<text x="980" y="314" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">to IC23 and IC22;</text>
+<text x="980" y="328" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">dot clock to IC24</text>
+<path d="M670,190 L690,190 L690,225 L950,225 L950,420 L1000,420" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="940" y="240" font-size="10.5" fill="#15803d" text-anchor="end" font-weight="normal">VDATA7: inverse</text>
+</svg>

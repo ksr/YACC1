@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="730" viewBox="0 0 1240 730" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="How the sequencer names a register: three fields, and one number worked through">
+<title>How the sequencer names a register: three fields, and one number worked through</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="729" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Naming a register: four bits, three jobs</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The sequencer sends three 4-bit register numbers at once. Bits 2-3 pick the card, bits 0-1 the register on it.</text>
+<rect x="24" y="92" width="1192" height="48" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="38" y="113" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">REG-RD-ID0-3</text>
+<text x="38" y="131" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">with -REG-FUNC-RD</text>
+<text x="300" y="122" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">read it onto the data bus, or count it</text>
+<text x="1200" y="122" font-size="12" fill="#4b5563" text-anchor="end" font-weight="normal">decoder, jumper, decoder: IC32A, J1, IC33A</text>
+<rect x="24" y="148" width="1192" height="48" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="38" y="169" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">REG-LD-ID0-3</text>
+<text x="38" y="187" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">with -REG-FUNC-LD</text>
+<text x="300" y="178" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">load it from the data bus</text>
+<text x="1200" y="178" font-size="12" fill="#4b5563" text-anchor="end" font-weight="normal">decoder, jumper, decoder: IC32B, J2, IC33B</text>
+<rect x="24" y="204" width="1192" height="48" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="38" y="225" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ADDR-REG-ID0-3</text>
+<text x="38" y="243" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">with -VMA</text>
+<text x="300" y="234" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">drive the address bus with it</text>
+<text x="1200" y="234" font-size="12" fill="#4b5563" text-anchor="end" font-weight="normal">decoder, jumper, decoder: IC38B, J3, IC38A</text>
+<text x="24" y="300" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">One field worked through: REG-RD-ID = 6, on card 1 (jumper J1 on position 1)</text>
+<rect x="24" y="340" width="56" height="56" rx="5" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.5"/>
+<text x="52" y="376" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="52" y="332" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">ID3</text>
+<rect x="86" y="340" width="56" height="56" rx="5" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.5"/>
+<text x="114" y="376" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="114" y="332" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">ID2</text>
+<rect x="148" y="340" width="56" height="56" rx="5" fill="#ede9fe" stroke="#1f2328" stroke-width="1.5"/>
+<text x="176" y="376" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="176" y="332" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">ID1</text>
+<rect x="210" y="340" width="56" height="56" rx="5" fill="#ede9fe" stroke="#1f2328" stroke-width="1.5"/>
+<text x="238" y="376" font-size="22" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="238" y="332" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">ID0</text>
+<text x="24" y="568" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">bits 3-2 = 01: card 1</text>
+<text x="24" y="588" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">bits 1-0 = 10: register 2</text>
+<text x="24" y="608" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="bold">so 6 is R6</text>
+<path d="M80,396 L80,490 L300,490 L300,410 L330,410" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="330" y="350" width="170" height="150" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="415" y="413.875" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC32A</text>
+<text x="415" y="428.875" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">74HC139</text>
+<text x="415" y="443.875" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">which card</text>
+<path d="M415,550 L415,500" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="415" y="568" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">on while -REG-FUNC-RD</text>
+<text x="415" y="582.95" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">and -BUS-EN are low (IC31A)</text>
+<text x="492" y="374" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">Y0</text>
+<path d="M500,370 L560,370" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="560" y="363" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="596" y="363" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M610,370 L630,370" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="492" y="408" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">Y1</text>
+<path d="M500,404 L560,404" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+<rect x="560" y="397" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="596" y="397" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M610,404 L630,404" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="492" y="442" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">Y2</text>
+<path d="M500,438 L560,438" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="560" y="431" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="596" y="431" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M610,438 L630,438" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="492" y="476" font-size="11" fill="#57606a" text-anchor="end" font-weight="normal">Y3</text>
+<path d="M500,472 L560,472" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="560" y="465" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="596" y="465" width="14" height="14" rx="2" fill="#d1d5db" stroke="#1f2328" stroke-width="1.5"/>
+<path d="M610,472 L630,472" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="553" y="390" width="64" height="28" rx="4" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M630,370 L630,472" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<text x="585" y="358" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">J1</text>
+<text x="585" y="510" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">the cap joins one</text>
+<text x="585" y="524.95" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">output to -RDSEL</text>
+<path d="M630,420 L700,420" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="640" y="412" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="bold">-RDSEL</text>
+<rect x="700" y="350" width="170" height="150" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="785" y="413.875" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC33A</text>
+<text x="785" y="428.875" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">74HC139</text>
+<text x="785" y="443.875" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">which register</text>
+<path d="M180,396 L180,530 L785,530 L785,500" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="560" y="548" font-size="11.5" fill="#57606a" text-anchor="start" font-weight="normal">bits 1-0</text>
+<path d="M870,370 L960,370" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="878" y="365" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">-R0-RDSEL</text>
+<path d="M870,404 L960,404" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="878" y="399" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">-R1-RDSEL</text>
+<path d="M870,438 L960,438" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="878" y="433" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">-R2-RDSEL</text>
+<path d="M870,472 L960,472" fill="none" stroke="#1f2328" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="878" y="467" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">-R3-RDSEL</text>
+<rect x="960" y="420" width="250" height="50" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="974" y="450" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">register 2 of card 1 = R6</text>
+<text x="24" y="660" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">On card 0 the same number reaches IC32A, but its cap is on position 0: Y0 stays high, so -RDSEL stays high and</text>
+<text x="24" y="679" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC33A picks nothing. Each field has its own pair of decoders and its own jumper, so a card has three jumpers;</text>
+<text x="24" y="698" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">all three are set alike, or the card would answer to one number for reading and another for loading.</text>
+</svg>

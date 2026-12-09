@@ -1,0 +1,376 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-23T17:36:04",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "backplane-v1.1.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed (keepout area of X7)",
+            "items": [
+                {
+                    "description": "NPTH pad of X7",
+                    "pos": {
+                        "x": 172.2802,
+                        "y": 21.8362
+                    },
+                    "uuid": "9dbfb043-8308-422f-ac6b-88f2ad02aa07"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X7)",
+            "items": [
+                {
+                    "description": "NPTH pad of X7",
+                    "pos": {
+                        "x": 172.2802,
+                        "y": 111.8538
+                    },
+                    "uuid": "dde78d2a-61cd-4788-9518-9ccebc14b378"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X6)",
+            "items": [
+                {
+                    "description": "NPTH pad of X6",
+                    "pos": {
+                        "x": 146.8802,
+                        "y": 21.8362
+                    },
+                    "uuid": "dc7d6dfe-dd7c-4e2b-9d38-05359039ac76"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X6)",
+            "items": [
+                {
+                    "description": "NPTH pad of X6",
+                    "pos": {
+                        "x": 146.8802,
+                        "y": 111.8538
+                    },
+                    "uuid": "8169b25f-519e-4e0f-8b72-2c0886f86866"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X1)",
+            "items": [
+                {
+                    "description": "NPTH pad of X1",
+                    "pos": {
+                        "x": 19.8802,
+                        "y": 21.8362
+                    },
+                    "uuid": "32d4b161-d272-43d1-922a-2636a5a9baee"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X1)",
+            "items": [
+                {
+                    "description": "NPTH pad of X1",
+                    "pos": {
+                        "x": 19.8802,
+                        "y": 111.8538
+                    },
+                    "uuid": "c6ad2fa4-7192-4e90-8786-add259005e32"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X5)",
+            "items": [
+                {
+                    "description": "NPTH pad of X5",
+                    "pos": {
+                        "x": 121.4802,
+                        "y": 21.8362
+                    },
+                    "uuid": "6315f297-9713-4fac-a2bc-7f42b077d667"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X5)",
+            "items": [
+                {
+                    "description": "NPTH pad of X5",
+                    "pos": {
+                        "x": 121.4802,
+                        "y": 111.8538
+                    },
+                    "uuid": "a4d51b0e-53c0-460a-b1e3-79645db1b9e3"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X2)",
+            "items": [
+                {
+                    "description": "NPTH pad of X2",
+                    "pos": {
+                        "x": 45.2802,
+                        "y": 21.8362
+                    },
+                    "uuid": "334bca2b-bc87-408c-8150-dc05b1e83fee"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X2)",
+            "items": [
+                {
+                    "description": "NPTH pad of X2",
+                    "pos": {
+                        "x": 45.2802,
+                        "y": 111.8538
+                    },
+                    "uuid": "5b183e4d-58d4-4805-af9e-45c8ff31ae65"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X3)",
+            "items": [
+                {
+                    "description": "NPTH pad of X3",
+                    "pos": {
+                        "x": 70.6802,
+                        "y": 21.8362
+                    },
+                    "uuid": "955c2dfc-543a-4602-8b5e-76542490cae8"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X3)",
+            "items": [
+                {
+                    "description": "NPTH pad of X3",
+                    "pos": {
+                        "x": 70.6802,
+                        "y": 111.8538
+                    },
+                    "uuid": "0969b686-bf9f-4ab9-9ef3-a8deae7a8d18"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X4)",
+            "items": [
+                {
+                    "description": "NPTH pad of X4",
+                    "pos": {
+                        "x": 96.0802,
+                        "y": 21.8362
+                    },
+                    "uuid": "2363993d-e9a6-46b0-8ddc-40d7ab883a19"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area of X4)",
+            "items": [
+                {
+                    "description": "NPTH pad of X4",
+                    "pos": {
+                        "x": 96.0802,
+                        "y": 111.8538
+                    },
+                    "uuid": "468a8e42-654b-4086-9896-fb2ac8fb9992"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 187.805,
+                        "y": 123.995
+                    },
+                    "uuid": "b2a704d6-7f67-4712-a9c6-38c57eb941f0"
+                },
+                {
+                    "description": "Reference field of UNK5V0",
+                    "pos": {
+                        "x": 183.185,
+                        "y": 32.895
+                    },
+                    "uuid": "efd42bb0-b185-494f-b58f-d27294a32fa9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X7",
+                    "pos": {
+                        "x": 172.585,
+                        "y": 66.845
+                    },
+                    "uuid": "0aa9f79e-d665-4a7a-9df3-b6beb53a1d35"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X6",
+                    "pos": {
+                        "x": 147.185,
+                        "y": 66.845
+                    },
+                    "uuid": "627c9d54-d5a5-457b-acfc-465af849247c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X1",
+                    "pos": {
+                        "x": 20.185,
+                        "y": 66.845
+                    },
+                    "uuid": "8dc0eab1-212c-4cfc-9831-3da4529f2f5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X5",
+                    "pos": {
+                        "x": 121.785,
+                        "y": 66.845
+                    },
+                    "uuid": "97d1031b-155e-4a0c-9440-e2d36ed7ce6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X2",
+                    "pos": {
+                        "x": 45.585,
+                        "y": 66.845
+                    },
+                    "uuid": "b40b49a5-8d2d-46bc-9660-c308a1b955ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X3",
+                    "pos": {
+                        "x": 70.985,
+                        "y": 66.845
+                    },
+                    "uuid": "c29f14a3-5291-4f3d-9d43-f5e8973d829d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'FABC96S' does not match copy in library 'backplane-v1.1-eagle'",
+            "items": [
+                {
+                    "description": "Footprint X4",
+                    "pos": {
+                        "x": 96.385,
+                        "y": 66.845
+                    },
+                    "uuid": "ee91c2f5-6cfe-425c-9b86-4eb3b80bcaf1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

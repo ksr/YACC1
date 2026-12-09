@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One bit of a Mem Switch byte">
+<title>One bit of a Mem Switch byte</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="999" height="429" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">One bit: a switch to ground and a pull-up</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Switch ON connects the buffer's input to 0 V. OFF leaves the pull-up to hold it at 5 V.</text>
+<text x="40" y="112" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">switch OFF: the bit reads 1</text>
+<text x="160" y="150" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">+5 V</text>
+<path d="M160,156 L160,176" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="150" y="176" width="20" height="56" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="180" y="208" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">pull-up (RN2-RN17)</text>
+<path d="M160,232 L160,270" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="270" r="3.5" fill="#1f2328"/>
+<path d="M160,270 L310,270" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<path d="M310,250 L310,290 L345,270 Z" fill="#ffedd5" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+<text x="290" y="312" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">one buffer of the 74LS244 (enabled)</text>
+<path d="M345,270 L400,270" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="406" y="275" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA: 1</text>
+<path d="M160,270 L160,300" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="160" cy="300" r="3.5" fill="#1f2328"/>
+<path d="M160,300 L140,334" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="160" cy="340" r="3.5" fill="#1f2328"/>
+<path d="M160,340 L160,356" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<path d="M144,356 L176,356 M150,362 L170,362 M156,368 L164,368" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<text x="186" y="330" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">DIP switch</text>
+<text x="186" y="372" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">0 V</text>
+<text x="520" y="112" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">switch ON: the bit reads 0</text>
+<text x="640" y="150" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">+5 V</text>
+<path d="M640,156 L640,176" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<rect x="630" y="176" width="20" height="56" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="660" y="208" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">pull-up (RN2-RN17)</text>
+<path d="M640,232 L640,270" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="640" cy="270" r="3.5" fill="#1f2328"/>
+<path d="M640,270 L790,270" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<path d="M790,250 L790,290 L825,270 Z" fill="#ffedd5" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+<text x="770" y="312" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">one buffer of the 74LS244 (enabled)</text>
+<path d="M825,270 L880,270" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="886" y="275" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA: 0</text>
+<path d="M640,270 L640,300" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="640" cy="300" r="3.5" fill="#1f2328"/>
+<path d="M640,300 L640,340" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="340" r="3.5" fill="#1f2328"/>
+<path d="M640,340 L640,356" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<path d="M624,356 L656,356 M630,362 L650,362 M636,368 L644,368" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round"/>
+<text x="666" y="330" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">DIP switch</text>
+<text x="666" y="372" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">0 V</text>
+<text x="40" y="410" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">So a byte is entered inverted: every switch that should read 1 is OFF, every 0 is ON (with 74LS244s, as drawn).</text>
+</svg>

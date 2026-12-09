@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Downloading new microcode into the sequencer memory card's EEPROM from the Mac">
+<title>Downloading new microcode into the sequencer memory card's EEPROM from the Mac</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="699" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Downloading new microcode: tools/ucode_send.py</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The Mac and the card talk over the serial cable. Time runs down the picture.</text>
+<rect x="170" y="90" width="260" height="60" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="300" y="116.49" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">the Mac</text>
+<text x="300" y="132.09" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal">tools/ucode_send.py</text>
+<rect x="770" y="90" width="260" height="60" rx="6" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="900" y="116.49" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">the card</text>
+<text x="900" y="132.09" font-size="13" fill="#4d7c0f" text-anchor="middle" font-weight="normal">UCODE switch on DOWNLOAD</text>
+<path d="M300,150 L300,620" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M900,150 L900,620" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M300,190 L900,190" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="600" y="182" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-style="italic">opening the port pulls the cable's DTR line low</text>
+<text x="600" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">the DTR-RESET jumper turns that into a reset of the card</text>
+<text x="920" y="220" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">LOADING on: waiting for START</text>
+<text x="920" y="252" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">press START (by hand)</text>
+<path d="M900,300 L300,300" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="600" y="292" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">&gt;&gt;</text>
+<text x="600" y="318" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">the prompt: "send the next record"</text>
+<text x="920" y="300" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">READY LED flashes; the card</text>
+<text x="920" y="315.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">is not reading meanwhile</text>
+<text x="280" y="330" font-size="12" fill="#1f2328" text-anchor="end" font-weight="normal">waits a moment</text>
+<path d="M300,380 L900,380" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="600" y="372" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">% cc ii d0 d1 ... d511</text>
+<text x="600" y="398" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">one record: a start mark, a checksum the card ignores, the record number, 512 bytes</text>
+<text x="920" y="410" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">writes the 512 bytes into the</text>
+<text x="920" y="425.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">EEPROM at record ii</text>
+<text x="280" y="410" font-size="12" fill="#1f2328" text-anchor="end" font-weight="normal">about 2.5 s a record</text>
+<path d="M900,480 L300,480" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="600" y="472" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">&gt;&gt;</text>
+<text x="600" y="498" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">the next prompt</text>
+<text x="600" y="520" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">... one record after each prompt: only the records that changed since the last download, or all 256 with --all ...</text>
+<path d="M300,570 L900,570" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="600" y="562" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">!</text>
+<text x="600" y="588" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="normal">sent after the last record: "that is all"</text>
+<text x="920" y="600" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">LOADING goes out; the card does</text>
+<text x="920" y="615.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">nothing more until it is reset</text>
+<text x="24" y="650" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Then put UCODE back on WRITE MEM and reset the card: it copies the new microcode into its RAM and checks it</text>
+<text x="24" y="669" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">(the timeline picture). ucode_send.py --boot-check then compares the five records the card prints with the file.</text>
+</svg>

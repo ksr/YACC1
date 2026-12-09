@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="740" viewBox="0 0 1240 740" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The control-store address and the 64-bit control word">
+<title>The control-store address and the 64-bit control word</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="739" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">What the sequencer reads: one control word per step</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The address picks the instruction's record and the step in it; the word says what every line does in that step.</text>
+<text x="24" y="118" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">The address</text>
+<rect x="160" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="178" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">13</text>
+<rect x="200" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="218" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">12</text>
+<rect x="240" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="258" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">11</text>
+<rect x="280" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="298" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">10</text>
+<rect x="320" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="338" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">9</text>
+<rect x="360" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="378" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">8</text>
+<rect x="400" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="418" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">7</text>
+<rect x="440" y="92" width="36" height="36" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="458" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">6</text>
+<rect x="494" y="92" width="36" height="36" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="512" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">5</text>
+<rect x="534" y="92" width="36" height="36" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="552" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">4</text>
+<rect x="574" y="92" width="36" height="36" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="592" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">3</text>
+<rect x="614" y="92" width="36" height="36" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="632" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">2</text>
+<rect x="654" y="92" width="36" height="36" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="672" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">1</text>
+<rect x="694" y="92" width="36" height="36" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="712" y="115" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">0</text>
+<text x="320" y="150" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">CADDR6-13: the opcode, from the instruction register</text>
+<text x="614" y="150" font-size="12" fill="#c2410c" text-anchor="middle" font-weight="normal">CADDR0-5: the step number, from the counter</text>
+<text x="760" y="102" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">256 opcodes x 64 steps = 16,384 words</text>
+<text x="760" y="117.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">of 8 bytes each: 128K in all.</text>
+<text x="760" y="133.2" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">Example: opcode $A1 (BRZ), step 9</text>
+<text x="760" y="148.8" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">is address $A1 x 64 + 9 = $2849.</text>
+<text x="24" y="192" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">The control word: 8 bytes, 64 bits</text>
+<text x="321" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 7</text>
+<text x="443" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 6</text>
+<text x="565" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 5</text>
+<text x="687" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 4</text>
+<text x="809" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 3</text>
+<text x="931" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 2</text>
+<text x="1053" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 1</text>
+<text x="1175" y="208" font-size="11.5" fill="#57606a" text-anchor="middle" font-weight="bold">bit 0</text>
+<text x="24" y="234" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 0</text>
+<text x="24" y="252" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">which registers are read and loaded</text>
+<rect x="262" y="214" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="321" y="242" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-LD-ID1</text>
+<rect x="384" y="214" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="443" y="242" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-LD-ID0</text>
+<rect x="506" y="214" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="565" y="242" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-RD-ID3</text>
+<rect x="628" y="214" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="687" y="242" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-RD-ID2</text>
+<rect x="750" y="214" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="809" y="242" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-RD-ID1</text>
+<rect x="872" y="214" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="931" y="242" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-RD-ID0</text>
+<rect x="994" y="214" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1053" y="242" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-REG-FUNC-LD</text>
+<rect x="1116" y="214" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1175" y="242" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-REG-FUNC-RD</text>
+<text x="24" y="288" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 1</text>
+<text x="24" y="306" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">register strobes: load, read, count</text>
+<rect x="262" y="268" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="321" y="296" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-REG-UP</text>
+<rect x="384" y="268" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="443" y="296" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-REG-DN</text>
+<rect x="506" y="268" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="565" y="296" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-LD-HI</text>
+<rect x="628" y="268" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="687" y="296" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-REG-RD-HI</text>
+<rect x="750" y="268" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="809" y="296" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-LD-LO</text>
+<rect x="872" y="268" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="931" y="296" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-REG-RD-LO</text>
+<rect x="994" y="268" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="1053" y="296" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-LD-ID3</text>
+<rect x="1116" y="268" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="1175" y="296" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">REG-LD-ID2</text>
+<text x="24" y="342" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 2</text>
+<text x="24" y="360" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">memory, I/O and TMP strobes</text>
+<rect x="262" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="321" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-TMP-REG-LD1</text>
+<rect x="384" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="443" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-TMP-REG-RD1</text>
+<rect x="506" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="565" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-TMP-REG-LD0</text>
+<rect x="628" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="687" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-TMP-REG-RD0</text>
+<rect x="750" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="809" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-IO-WR</text>
+<rect x="872" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="931" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-IO-RD</text>
+<rect x="994" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1053" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-MEM-WR</text>
+<rect x="1116" y="322" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1175" y="350" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-MEM-RD</text>
+<text x="24" y="396" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 3</text>
+<text x="24" y="414" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">address register; I/O port number</text>
+<rect x="262" y="376" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="321" y="404" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">IOADDR3</text>
+<rect x="384" y="376" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="443" y="404" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">IOADDR2</text>
+<rect x="506" y="376" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="565" y="404" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">IOADDR1</text>
+<rect x="628" y="376" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="687" y="404" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">IOADDR0</text>
+<rect x="750" y="376" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="809" y="404" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ADDR-REG-ID3</text>
+<rect x="872" y="376" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="931" y="404" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ADDR-REG-ID2</text>
+<rect x="994" y="376" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="1053" y="404" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ADDR-REG-ID1</text>
+<rect x="1116" y="376" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="1175" y="404" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ADDR-REG-ID0</text>
+<text x="24" y="450" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 4</text>
+<text x="24" y="468" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">port latch, valid address, ALU code</text>
+<rect x="262" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="321" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-AC-LD-INV</text>
+<rect x="384" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="443" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ALU3</text>
+<rect x="506" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="565" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ALU2</text>
+<rect x="628" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="687" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ALU1</text>
+<rect x="750" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="809" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">ALU0</text>
+<rect x="872" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="931" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-ALU-FUNC</text>
+<rect x="994" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1053" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-VMA</text>
+<rect x="1116" y="430" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1175" y="458" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-IO-ADDR-LD</text>
+<text x="24" y="504" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 5</text>
+<text x="24" y="522" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">accumulator, branch test, swap, halt, OUT</text>
+<rect x="262" y="484" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="321" y="512" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">OUT-ON</text>
+<rect x="384" y="484" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="443" y="512" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">OUT-OFF</text>
+<rect x="506" y="484" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="565" y="512" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">SOFT-HALT</text>
+<rect x="628" y="484" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="687" y="512" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-HL-SWAP</text>
+<rect x="750" y="484" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="809" y="512" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">BR-TEST</text>
+<rect x="872" y="484" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="931" y="512" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-SR-LD</text>
+<rect x="994" y="484" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1053" y="512" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-AC-LD</text>
+<rect x="1116" y="484" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1175" y="512" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-AC-RD</text>
+<text x="24" y="558" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 6</text>
+<text x="24" y="576" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">interrupt, end of record, operand</text>
+<rect x="262" y="538" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="321" y="566" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">OPERAND-CLK</text>
+<rect x="384" y="538" width="118" height="46" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="443" y="566" font-size="9" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">UCODE-COUNT-RESET</text>
+<rect x="506" y="538" width="118" height="46" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="565" y="566" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">LD-INS-REG</text>
+<rect x="628" y="538" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="687" y="566" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">INT-EN</text>
+<rect x="750" y="538" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="809" y="566" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">INT-START</text>
+<rect x="872" y="538" width="118" height="46" rx="4" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="931" y="566" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">INT-LD-HI</text>
+<rect x="994" y="538" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="1053" y="566" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-SRC-ADDR</text>
+<rect x="1116" y="538" width="118" height="46" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1175" y="566" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-INTA</text>
+<text x="24" y="612" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">byte 7</text>
+<text x="24" y="630" font-size="10.5" fill="#57606a" text-anchor="start" font-weight="normal">branch and interrupt registers, operand</text>
+<rect x="262" y="592" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="321" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-DEST-ADDR</text>
+<rect x="384" y="592" width="118" height="46" rx="4" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="443" y="620" font-size="9" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-2-BYTE-OPERAND-SEL</text>
+<rect x="506" y="592" width="118" height="46" rx="4" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="565" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">INT-LD-LO</text>
+<rect x="628" y="592" width="118" height="46" rx="4" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="687" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-INT-JMP</text>
+<rect x="750" y="592" width="118" height="46" rx="4" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="809" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">BRANCH-LD-HI</text>
+<rect x="872" y="592" width="118" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="931" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">SPARE3</text>
+<rect x="994" y="592" width="118" height="46" rx="4" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="1053" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">BRANCH-LD-LO</text>
+<rect x="1116" y="592" width="118" height="46" rx="4" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="1175" y="620" font-size="10.5" fill="#1f2328" text-anchor="middle" font-weight="normal" font-family="Menlo, Consolas, monospace">-BRANCH-RD</text>
+<rect x="24" y="654" width="22" height="16" rx="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="52" y="668" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">goes straight from the pipeline to the bus (31 bits)</text>
+<rect x="440" y="655" width="22" height="16" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="468" y="668" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">instruction register</text>
+<rect x="622" y="655" width="22" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="650" y="668" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">step counter</text>
+<rect x="751.2" y="655" width="22" height="16" rx="3" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="779.2" y="668" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">operand and selects</text>
+<rect x="926.6" y="655" width="22" height="16" rx="3" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="954.6" y="668" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">branch and interrupt</text>
+<rect x="1108.6" y="655" width="22" height="16" rx="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1136.6" y="668" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">latches and gates</text>
+<text x="24" y="694" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">A coloured bit (33 in all) is used on this card, or passes through its logic on its way to the bus. A name with a leading - is</text>
+<text x="24" y="711" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">active low. REG-LD-LO and REG-LD-HI are active high here; the PC-load gate turns them into the bus strobes -REG-LD-LO and -REG-LD-HI.</text>
+</svg>

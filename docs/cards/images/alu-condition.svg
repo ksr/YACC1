@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="How the ALU card answers the branch question on BR-COND">
+<title>How the ALU card answers the branch question on BR-COND</title>
+<defs><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The branch test: eight answers, one chosen</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">IC26 (a 74HC251, an 8-to-1 selector) picks one input by ALU0-2; an XOR gate turns it round when -AC-LD-INV is low.</text>
+<rect x="250" y="100" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="125" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">0:  always 1 (VCC)</text>
+<text x="240" y="125" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal"></text>
+<path d="M530,119 L640,119" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="150" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="175" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">1:  operand &lt; AC</text>
+<text x="240" y="175" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">IC24, IC25 compare</text>
+<path d="M530,169 L640,169" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="200" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="225" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">2:  operand = AC</text>
+<text x="240" y="225" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">IC24, IC25 compare</text>
+<path d="M530,219 L640,219" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="250" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="275" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">3:  operand &gt; AC</text>
+<text x="240" y="275" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">IC24, IC25 compare</text>
+<path d="M530,269 L640,269" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="300" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="325" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">4:  BDATA0-7 = 0</text>
+<text x="240" y="325" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">V2 (a 4078)</text>
+<path d="M530,319 L640,319" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="350" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="375" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">5:  IN (the input line)</text>
+<text x="240" y="375" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">bus pin C26</text>
+<path d="M530,369 L640,369" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="400" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="425" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">6:  BDATA0-15 = 0</text>
+<text x="240" y="425" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">V1, V2 and IC6</text>
+<path d="M530,419 L640,419" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="250" y="450" width="280" height="38" rx="5" fill="#ecfccb" stroke="#4d7c0f" stroke-width="1.5"/>
+<text x="262" y="475" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="normal">7:  the carry</text>
+<text x="240" y="475" font-size="12" fill="#57606a" text-anchor="end" font-weight="normal">IC9</text>
+<path d="M530,469 L640,469" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="640" y="100" width="120" height="388" rx="8" fill="#ecfccb" stroke="#4d7c0f" stroke-width="2"/>
+<text x="700" y="270" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">IC26</text>
+<text x="700" y="288.2" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">picks</text>
+<text x="700" y="306.4" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">one</text>
+<path d="M700,520 L700,488" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="710" y="520" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal">ALU0-2</text>
+<path d="M760,294 L860,294" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="860" y="260" width="90" height="68" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/>
+<text x="905" y="290" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">IC27</text>
+<text x="905" y="306.9" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">XOR</text>
+<path d="M905,380 L905,328" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="905" y="398" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal">-AC-LD-INV</text>
+<text x="905" y="413.6" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal">(inverted by IC1)</text>
+<path d="M950,294 L1060,294" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="1070" y="290" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal">BR-COND</text>
+<text x="1070" y="306.9" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal">to the sequencer</text>
+<text x="1070" y="323.8" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal">(bus pin C24)</text>
+<text x="800" y="470" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">BRZ: code 4, and -AC-RD: IC12 puts AC on BDATA,</text>
+<text x="800" y="488" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">where V2 tests it for 0 (and IC10 passes it to the bus).</text>
+<text x="800" y="506" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">BRNZ: the same with -AC-LD-INV low.</text>
+</svg>

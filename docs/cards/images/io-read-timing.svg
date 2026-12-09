@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 1140 600" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The timing of a read from the I/O card: INP P1, steps 4 to 7">
+<title>The timing of a read from the I/O card: INP P1, steps 4 to 7</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1139" height="599" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A read: the card has one step to put its byte on the bus</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">INP P1's steps 4-7, with SWITCH-LED set. One microcode step = 2 µs at 1 MHz.</text>
+<path d="M214,104 L214,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M434,104 L434,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M654,104 L654,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M874,104 L874,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1094,104 L1094,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="324" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 4</text>
+<text x="544" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 5</text>
+<text x="764" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 6</text>
+<text x="984" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">step 7</text>
+<text x="24" y="149" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR0-3</text>
+<path d="M214,144 L220,126 L1088,126 L1094,144 L1088,162 L220,162 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="236" y="176" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">1: P1</text>
+<text x="24" y="207" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-IO-RD</text>
+<path d="M214,184 L434,184" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M434,220 L1094,220" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M434,184 L434,220" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="445" y="234" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">low from step 5 to the end of the record</text>
+<text x="24" y="265" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M214,260 L434,260" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M434,260 L440,242 L461,242 L467,260 L461,278 L440,278 Z" fill="#e5e7eb" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M467,260 L473,242 L1088,242 L1094,260 L1088,278 L473,278 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="478" y="292" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the switches, through IC3</text>
+<text x="24" y="323" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-AC-LD</text>
+<path d="M214,300 L654,300" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M654,336 L874,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M874,300 L1094,300" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M654,300 L654,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M874,300 L874,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="885" y="350" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">on the ALU card</text>
+<text x="24" y="381" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">accumulator</text>
+<path d="M214,376 L220,358 L652.4,358 L658.4,376 L652.4,394 L220,394 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M658.4,376 L664.4,358 L1088,358 L1094,376 L1088,394 L664.4,394 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="434" y="381" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">old value</text>
+<text x="874" y="381" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">the switches</text>
+<path d="M434,470 L654,470" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)" marker-start="url(#arr-dc2626)"/>
+<text x="544" y="462" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold">2 µs</text>
+<text x="214" y="520" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">The accumulator takes the byte at the leading edge of -AC-LD, one step after -IO-RD falls.</text>
+<text x="214" y="536.9" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">The switch buffer and the UART need a small part of that step to put their byte on the bus.</text>
+<path d="M24,580 L30,571 L58,571 L64,580 L58,589 L30,589 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="585" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,580 L230,571 L258,571 L264,580 L258,589 L230,589 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="272" y="585" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">changing: not valid yet</text>
+<path d="M444,580 L484,580" fill="none" stroke="#57606a" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="492" y="585" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">nobody drives the lines</text>
+<path d="M664,571 L678,571 L678,589 L704,589" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="712" y="585" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

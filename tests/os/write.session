@@ -1,0 +1,35 @@
+load /bin/hello
+mkdir t
+load /bin/hello
+dir
+cd t
+save h.bin 5000 20
+dir
+mkdir sub
+dir
+rmdir /t
+rmdir sub
+cd ..
+cp /README /t/copy.txt
+cat /t/copy.txt
+ren /t/copy.txt keep.txt
+ren /t/keep.txt keep.txt
+dir /t
+del /t/h.bin
+del /t/h.bin
+dir /t
+rmdir /t
+del /README
+dir
+mkdir /t2
+cp /bin/hello /t2/hello
+cd /t2
+hello x y
+run /t2/hello 1 2 3
+cd /
+save /saved.bin 5000 84
+mkdir /t2
+load /bin/hello
+save /t2/hello 5000 10
+dir /t2
+exit

@@ -1,0 +1,154 @@
+BOOT FROM CF
+Y1/OS v0.2 (2026-09-23)  P8XFS v2
+/> 
+
+/> sh /a.sh
+
+/> echo a1
+a1
+/> cd /bin
+/bin> pwd
+/bin
+/bin> sh /b.sh
+/bin> echo b1
+b1
+/bin> cd /
+/> pwd
+/
+/> echo a2
+a2
+/> sh /c.sh
+
+/> echo c1
+c1
+/> nosuch
+what?
+sh: stopped
+/> sh /d.sh
+
+/> echo d1
+d1
+/> /exe x 3
+exit 3
+sh: stopped
+/> sh /e.sh
+
+/> echo e
+e
+/> sh /e.sh
+/> echo e
+e
+/> sh /e.sh
+/> echo e
+e
+/> sh /e.sh
+/> echo e
+e
+/> sh /e.sh
+sh: too deep
+sh: stopped
+/> shx /f.sh
+
+/> echo f1
+f1
+/> echo f2
+f2
+/> sh /g.sh
+
+/> shx /f.sh
+/> echo f1
+f1
+/> echo f2
+f2
+/> echo g2
+g2
+/> cd /
+
+/> f.sh
+
+/> echo f1
+f1
+/> echo f2
+f2
+/> sh /bin
+
+is a directory
+/> sh /nope
+
+not found
+/> shx /nope.sh
+
+exec failed
+/> sh /h.sh
+
+/> echo h1
+h1
+/>  nosuch
+what?
+/>  /exe x 3
+exit 3
+/> echo h2
+h2
+/> dep 4ffe 01
+
+/> nosuch > /e.out
+
+/> cat /nope > /e2.out
+
+/> dep 4ffe 00
+
+/> type /e.out
+
+what?
+/> type /e2.out
+
+cat: not found: /nope
+/> nosuch
+
+what?
+/> sh /p1.sh
+
+/> echo p1
+p1
+/> shx /p2.sh
+/> echo p2
+p2
+/> shx /p3.sh
+/> echo p3
+p3
+/> shx /p4.sh
+/> echo p4
+p4
+/> shx /p5.sh
+/> echo p5
+p5
+/> shx /p6.sh
+/> echo p6
+p6
+/> shx /f.sh
+/> echo f1
+f1
+/> echo f2
+f2
+/> echo back
+back
+/> sh /q1.sh
+
+/> echo q1
+q1
+/> sh /q2.sh
+/> echo q2
+q2
+/> sh /q3.sh
+/> echo q3
+q3
+/> sh /q4.sh
+/> echo q4
+q4
+/> sh /q5.sh
+sh: too deep
+sh: stopped
+/> exit
+
+bye
+>

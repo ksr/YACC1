@@ -1,0 +1,72 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T08:16:46",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c",
+            "violations": []
+        },
+        {
+            "path": "/Bus/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/3654628e-19f8-50fa-b2ab-1e491e61f797",
+            "violations": []
+        },
+        {
+            "path": "/CRTC and RAM/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/9c749965-4335-5400-89d4-31b17199233d",
+            "violations": []
+        },
+        {
+            "path": "/Clock/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/780e263b-e3b1-5f32-ae5c-35ba0261eda4",
+            "violations": []
+        },
+        {
+            "path": "/Text/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/59e05c98-d9c1-54cf-9f5a-cfb7363fef7b",
+            "violations": []
+        },
+        {
+            "path": "/Video out/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/338b906e-9644-5a7a-9392-31807749bfb1",
+            "violations": []
+        },
+        {
+            "path": "/PS2/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/a3b0e591-3eb3-54c0-87f2-8e0dbffd452c",
+            "violations": []
+        },
+        {
+            "path": "/Power/",
+            "uuid_path": "/e5311174-95c5-5ea3-9814-52cc3572d33c/fe77b925-c6b7-5fef-8c6d-6d5e4f4499e7",
+            "violations": []
+        }
+    ],
+    "source": "video-v1.4.kicad_sch"
+}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="One fetch across the machine">
+<title>One fetch across the machine</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="619" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">One fetch, followed across the machine: steps 0, 1 and 2 of every record</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">What each card does because of the lines this card drives. Example: the PC holds $1000 and the byte there is $A1 (BRZ).</text>
+<text x="262" y="86" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">step 0</text>
+<text x="320" y="86" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">Read</text>
+<text x="588" y="86" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">step 1</text>
+<text x="646" y="86" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">Take the byte</text>
+<text x="914" y="86" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">step 2</text>
+<text x="972" y="86" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">Count</text>
+<text x="24" y="130" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">Sequencer logic</text>
+<text x="24" y="148" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">(this card)</text>
+<rect x="250" y="100" width="318" height="94" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="262" y="122" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">ADDR-REG-ID = 0: R0</text>
+<text x="262" y="139" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">drives the address.</text>
+<text x="262" y="156" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">-MEM-RD low: read.</text>
+<rect x="576" y="100" width="318" height="94" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="588" y="122" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">LD-INS-REG rises: the</text>
+<text x="588" y="139" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">instruction register</text>
+<text x="588" y="156" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">takes $A1. -MEM-RD</text>
+<text x="588" y="173" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">stays low (hold).</text>
+<rect x="902" y="100" width="318" height="94" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="914" y="122" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">-REG-FUNC-RD and</text>
+<text x="914" y="139" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">-REG-UP, register 0:</text>
+<text x="914" y="156" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">count R0 up.</text>
+<text x="24" y="234" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">Index registers</text>
+<rect x="250" y="204" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="262" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">R0 puts $1000 on</text>
+<text x="262" y="243" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">ADDR0-15.</text>
+<rect x="576" y="204" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="588" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">R0 still drives $1000.</text>
+<rect x="902" y="204" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="914" y="226" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">R0 counts to $1001: the</text>
+<text x="914" y="243" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">next byte's address.</text>
+<text x="24" y="338" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">Memory card</text>
+<text x="24" y="356" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">(RAM, ROM)</text>
+<rect x="250" y="308" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="262" y="330" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">puts the byte at $1000,</text>
+<text x="262" y="347" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">$A1, on DATA0-7.</text>
+<rect x="576" y="308" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="588" y="330" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">still drives $A1.</text>
+<rect x="902" y="308" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="914" y="330" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">lets go of the data</text>
+<text x="914" y="347" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">lines.</text>
+<text x="24" y="442" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">Sequencer memory card</text>
+<rect x="250" y="412" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="262" y="434" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">looks up step 1's word</text>
+<text x="262" y="451" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">of the record now in</text>
+<text x="262" y="468" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the instruction register:</text>
+<text x="262" y="485" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the old opcode's.</text>
+<rect x="576" y="412" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="588" y="434" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">looks up step 2's word:</text>
+<text x="588" y="451" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">from now on, the record</text>
+<text x="588" y="468" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">of $A1 (BRZ).</text>
+<rect x="902" y="412" width="318" height="94" rx="6" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="914" y="434" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">looks up step 3's word</text>
+<text x="914" y="451" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">of BRZ.</text>
+<text x="24" y="538" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The instruction register changes at the start of step 1, but the sequencer memory card looked up step 1's word one</text>
+<text x="24" y="556" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">clock period earlier, with the old opcode. So steps 0 and 1 come from the previous instruction's record. The microcode</text>
+<text x="24" y="574" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">is written so that steps 0-2 are the same in every record: it does not matter which record they come from.</text>
+</svg>

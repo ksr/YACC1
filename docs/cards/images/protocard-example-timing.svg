@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="500" viewBox="0 0 1240 500" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="OUTA PA on the bus, from the microcode loaded in the machine">
+<title>OUTA PA on the bus, from the microcode loaded in the machine</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="499" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">OUTA PA: what the example circuit sees</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Steps 3-8 of the instruction, as the machine runs it. One step is two periods of the 1 MHz clock: 2 us.</text>
+<path d="M194,114 L194,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M354,114 L354,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M514,114 L514,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M674,114 L674,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M834,114 L834,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M994,114 L994,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M1154,114 L1154,390" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="274" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">3</text>
+<text x="434" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">4</text>
+<text x="594" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">5</text>
+<text x="754" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">6</text>
+<text x="914" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">7</text>
+<text x="1074" y="106" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">8</text>
+<text x="24" y="159" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR0-3</text>
+<path d="M194,154 L200,136 L1148,136 L1154,154 L1148,172 L200,172 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="674" y="159" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">1010: port PA</text>
+<text x="24" y="217" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-IO-WR</text>
+<path d="M194,194 L674,194" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M674,230 L834,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M834,194 L1154,194" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M674,194 L674,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M834,194 L834,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="275" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-Y2</text>
+<path d="M194,252 L690,252" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M690,288 L850,288" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M850,252 L1154,252" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M690,252 L690,288" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M850,252 L850,288" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="698" y="302" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">one gate later</text>
+<text x="24" y="333" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M194,328 L200,310 L1148,310 L1154,328 L1148,346 L200,346 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="674" y="333" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">the accumulator</text>
+<path d="M850,114 L850,390" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<text x="856" y="408" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold">-Y2 rises: the 374 takes the byte</text>
+<text x="24" y="444" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The port number and the data arrive in step 3, well before -IO-WR falls, and stay until step 8, well after it rises: the byte is steady when the 374 takes it.</text>
+<path d="M24,475 L30,466 L58,466 L64,475 L58,484 L30,484 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="480" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,466 L238,466 L238,484 L264,484" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="272" y="480" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

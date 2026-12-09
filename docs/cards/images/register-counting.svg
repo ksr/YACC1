@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="How a register counts: four chained counters and the strobe's trailing edge">
+<title>How a register counts: four chained counters and the strobe's trailing edge</title>
+<defs><marker id="arr-7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="599" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Counting: DECR on a register that holds $2000</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Each 74HC193 counts four bits. A borrow out of one makes the next count down too.</text>
+<text x="24" y="134" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">before: $2000</text>
+<rect x="300" y="100" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="365" y="136" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">2</text>
+<text x="365" y="94" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC6 bits 12-15</text>
+<rect x="460" y="100" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="525" y="136" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="525" y="94" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC5 bits 8-11</text>
+<rect x="620" y="100" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="685" y="136" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="685" y="94" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC4 bits 4-7</text>
+<rect x="780" y="100" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="845" y="136" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="845" y="94" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC3 bits 0-3</text>
+<path d="M790,170 L750,190" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="738" y="208" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">borrow</text>
+<path d="M630,170 L590,190" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="578" y="208" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">borrow</text>
+<path d="M470,170 L430,190" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="418" y="208" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">borrow</text>
+<text x="24" y="284" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">after one count down: $1FFF</text>
+<rect x="300" y="250" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="365" y="286" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="365" y="244" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC6 bits 12-15</text>
+<rect x="460" y="250" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="525" y="286" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">F</text>
+<text x="525" y="244" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC5 bits 8-11</text>
+<rect x="620" y="250" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="685" y="286" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">F</text>
+<text x="685" y="244" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC4 bits 4-7</text>
+<rect x="780" y="250" width="130" height="56" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="845" y="286" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">F</text>
+<text x="845" y="244" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">IC3 bits 0-3</text>
+<text x="950" y="120" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">IC3 counts down from 0</text>
+<text x="950" y="138" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">to F and sends a borrow</text>
+<text x="950" y="156" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">to IC4, which does the</text>
+<text x="950" y="174" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">same, and so on: the</text>
+<text x="950" y="192" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">borrow ripples up until</text>
+<text x="950" y="210" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">a chip does not wrap.</text>
+<text x="950" y="228" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="950" y="246" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The chips are drawn with</text>
+<text x="950" y="264" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the high digit on the left,</text>
+<text x="950" y="282" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">as the number is written.</text>
+<path d="M194,370 L194,540" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M394,370 L394,540" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M594,370 L594,540" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M794,370 L794,540" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="294" y="362" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">select (step 4)</text>
+<text x="494" y="362" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">strobe (step 5)</text>
+<text x="694" y="362" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">end (step 6)</text>
+<text x="24" y="404" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-REG-FUNC-RD</text>
+<path d="M194,412 L594,412" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,386 L794,386" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,386 L594,412" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="452" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-REG-DN</text>
+<path d="M194,434 L394,434" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M394,460 L594,460" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,434 L794,434" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M394,434 L394,460" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,434 L594,460" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="500" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">IC1 out (DN)</text>
+<path d="M194,482 L394,482" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M394,508 L594,508" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,482 L794,482" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M394,482 L394,508" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,482 L594,508" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M594,556 L594,520" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-7c3aed)"/>
+<text x="602" y="556" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold">count</text>
+<text x="810" y="400" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">DECR R4 in the machine's microcode. IC1's</text>
+<text x="810" y="418" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">OR gate goes low only while the register is</text>
+<text x="810" y="436" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">picked AND the strobe is low; it rises when</text>
+<text x="810" y="454" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">either goes away, and that rising edge is</text>
+<text x="810" y="472" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the count. DECR picks the register a step</text>
+<text x="810" y="490" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">before the strobe, INCR in the same step;</text>
+<text x="810" y="508" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">both release select and strobe together.</text>
+</svg>

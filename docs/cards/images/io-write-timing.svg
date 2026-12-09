@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="600" viewBox="0 0 1060 600" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The timing of a write to the I/O card: OUTA P1, steps 5 to 7">
+<title>The timing of a write to the I/O card: OUTA P1, steps 5 to 7</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1059" height="599" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A write: the device takes the byte as -IO-WR ends</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">OUTA P1's steps 5-7, with SWITCH-LED set in the control latch. One microcode step = 2 µs at 1 MHz.</text>
+<path d="M214,104 L214,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M474,104 L474,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M734,104 L734,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M994,104 L994,500" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="344" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">set-up (step 5)</text>
+<text x="604" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">strobe (step 6)</text>
+<text x="864" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">hold (step 7)</text>
+<text x="24" y="149" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">IO-ADDR0-3</text>
+<path d="M214,144 L220,126 L988,126 L994,144 L988,162 L220,162 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="240" y="176" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">1: P1, the data port</text>
+<text x="24" y="207" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M214,202 L220,184 L988,184 L994,202 L988,220 L220,220 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="240" y="234" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">the accumulator, from the ALU card (steps 3-8)</text>
+<text x="24" y="265" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-IO-WR</text>
+<path d="M214,242 L474,242" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,278 L734,278" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,242 L994,242" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,242 L474,278" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,242 L734,278" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="323" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">IC4 clock</text>
+<path d="M214,300 L474,300" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,336 L734,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,300 L994,300" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,300 L474,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,300 L734,336" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="747" y="350" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal" font-style="italic">IC6A: NAND(IO-WR, P1, SWITCH-LED)</text>
+<text x="24" y="381" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">LEDs</text>
+<path d="M214,376 L220,358 L733.2,358 L739.2,376 L733.2,394 L220,394 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M739.2,376 L745.2,358 L988,358 L994,376 L988,394 L745.2,394 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="474" y="381" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">the last byte</text>
+<text x="864" y="381" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">the new byte</text>
+<path d="M734,510 L734,420" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="724" y="528" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">The trailing (rising) edge: the 74LS273 takes</text>
+<text x="724" y="544.9" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">DATA0-7 here, so the byte must stay a step longer.</text>
+<path d="M24,580 L30,571 L58,571 L64,580 L58,589 L30,589 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="585" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,571 L238,571 L238,589 L264,589" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="272" y="585" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

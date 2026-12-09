@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Who drives the sequencer memory card's RAM pins: while it copies, and while the machine runs">
+<title>Who drives the sequencer memory card's RAM pins: while it copies, and while the machine runs</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="599" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Taking turns on the RAM's pins</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Only one side may drive a line at a time. BUS-READY says whose turn it is.</text>
+<rect x="24" y="70" width="586" height="500" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="44" y="98" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Copying (BUS-READY low)</text>
+<text x="44" y="118" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">after every reset, for about 54 s</text>
+<rect x="44" y="150" width="170" height="220" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="129" y="176" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">the logic card</text>
+<text x="129" y="214" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">address buffers:</text>
+<text x="129" y="229.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">off (-BUS-EN high)</text>
+<text x="129" y="300" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">pipeline:</text>
+<text x="129" y="315.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">off: nothing</text>
+<text x="129" y="331.2" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">reaches the bus</text>
+<rect x="254" y="150" width="140" height="220" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="324" y="186" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="normal">the RAM</text>
+<text x="324" y="204.2" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="normal">IC1-IC8</text>
+<text x="324" y="262" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">writing: -OE high,</text>
+<text x="324" y="276.95" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">-WE pulsed: it</text>
+<text x="324" y="291.9" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">does not drive</text>
+<text x="324" y="306.85" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">checking: -OE low</text>
+<rect x="434" y="150" width="156" height="220" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="512" y="176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">the port</text>
+<text x="512" y="192.9" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">expanders</text>
+<text x="512" y="240" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">IC10 drives</text>
+<text x="512" y="255.6" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">the address</text>
+<text x="512" y="300" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">the other four</text>
+<text x="512" y="315.6" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">drive the word,</text>
+<text x="512" y="331.2" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">or read it back</text>
+<path d="M434,214 L394,214" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M434,314 L394,314" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="44" y="404" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Address pins: IC10 drives them; the logic card's address</text>
+<text x="44" y="423" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">buffers are switched off by -BUS-EN.</text>
+<text x="44" y="442" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Data pins: the four data expanders drive them while -OE</text>
+<text x="44" y="461" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">is high and the RAM's outputs are off. To check the copy,</text>
+<text x="44" y="480" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">they become inputs and -OE goes low. The logic card only</text>
+<text x="44" y="499" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">ever reads these pins; its pipeline is switched off too, so</text>
+<text x="44" y="518" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the words being copied never reach the bus.</text>
+<rect x="634" y="70" width="586" height="500" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="654" y="98" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Running (BUS-READY high)</text>
+<text x="654" y="118" font-size="12.5" fill="#57606a" text-anchor="start" font-weight="normal">after READY</text>
+<rect x="654" y="150" width="170" height="220" rx="8" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="739" y="176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">the logic card</text>
+<text x="739" y="214" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">address buffers:</text>
+<text x="739" y="229.6" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">drive CADDR</text>
+<text x="739" y="300" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">pipeline:</text>
+<text x="739" y="315.6" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal">takes each word</text>
+<text x="739" y="331.2" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="normal"></text>
+<rect x="864" y="150" width="140" height="220" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="934" y="186" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="normal">the RAM</text>
+<text x="934" y="204.2" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="normal">IC1-IC8</text>
+<text x="934" y="262" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">-CS low, -OE low:</text>
+<text x="934" y="276.95" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal">drives its word</text>
+<rect x="1044" y="150" width="156" height="220" rx="8" fill="#ffffff" stroke="#a16207" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1122" y="176" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">the port</text>
+<text x="1122" y="192.9" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">expanders</text>
+<text x="1122" y="240" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">all inputs:</text>
+<text x="1122" y="255.6" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">they drive</text>
+<text x="1122" y="271.2" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">nothing</text>
+<path d="M824,214 L864,214" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M864,314 L824,314" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="654" y="404" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The expanders become inputs, -CS and -OE are held low,</text>
+<text x="654" y="423" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">and BUS-READY goes high. The logic card's -BUS-EN goes</text>
+<text x="654" y="442" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">low: it drives CADDR0-13, and the RAM answers each</text>
+<text x="654" y="461" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">address with its word. The loader only watches now.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="520" viewBox="0 0 1240 520" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The two ports of the CompactFlash interface">
+<title>The two ports of the CompactFlash interface</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="519" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Two ports: choose a register on P8, read or write it on P9</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">In True IDE mode a CompactFlash card is an IDE disk with eight registers, the ATA task file.</text>
+<text x="40" y="98" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">The byte written to P8 (IC32)</text>
+<rect x="40" y="110" width="144" height="60" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="112" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 7-4</text>
+<text x="112" y="156" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">ignored</text>
+<rect x="190" y="110" width="94" height="60" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="237" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 3</text>
+<text x="237" y="156" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">SRST</text>
+<rect x="290" y="110" width="94" height="60" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="337" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 2</text>
+<text x="337" y="156" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">DA2</text>
+<rect x="390" y="110" width="94" height="60" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="437" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 1</text>
+<text x="437" y="156" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">DA1</text>
+<rect x="490" y="110" width="94" height="60" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="537" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 0</text>
+<text x="537" y="156" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">DA0</text>
+<text x="40" y="220" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">DA0-2: the register number, 0-7.</text>
+<text x="40" y="240" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">SRST = 1 holds the card in reset (IC33 makes -CFRESET</text>
+<text x="40" y="260" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">from the latch's inverted output). The ROM never sets it.</text>
+<text x="40" y="280" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">The bus's -RESET clears the latch: register 0, reset off.</text>
+<text x="40" y="340" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Example</text>
+<text x="40" y="366" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">OUTI P8,7</text>
+<text x="140" y="366" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">choose register 7, status</text>
+<text x="40" y="387" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">INP P9</text>
+<text x="140" y="387" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">the status byte into the accumulator</text>
+<text x="40" y="408" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">OUTI P8,0</text>
+<text x="140" y="408" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">choose register 0, data</text>
+<text x="40" y="429" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">INP P9</text>
+<text x="140" y="429" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">one byte of the sector; again for the next</text>
+<text x="640" y="98" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">The register number, and what P9 then reaches</text>
+<rect x="640" y="112" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="135" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">0</text>
+<text x="700" y="135" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">data: 512 bytes of a sector, one byte per access</text>
+<rect x="640" y="152" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="175" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<text x="700" y="175" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">error (read) / features (write)</text>
+<rect x="640" y="192" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="215" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">2</text>
+<text x="700" y="215" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">sector count</text>
+<rect x="640" y="232" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="255" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">3</text>
+<text x="700" y="255" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">LBA bits 0-7</text>
+<rect x="640" y="272" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="295" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">4</text>
+<text x="700" y="295" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">LBA bits 8-15</text>
+<rect x="640" y="312" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="335" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">5</text>
+<text x="700" y="335" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">LBA bits 16-23</text>
+<rect x="640" y="352" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="375" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">6</text>
+<text x="700" y="375" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">drive and head: $E0 = LBA mode, master</text>
+<rect x="640" y="392" width="570" height="34" rx="5" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+<text x="660" y="415" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">7</text>
+<text x="700" y="415" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">status (read) / command (write)</text>
+<text x="640" y="460" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="normal">Status bits: 7 BSY (busy), 6 DRDY (ready), 3 DRQ (data request), 0 ERR (error).</text>
+</svg>

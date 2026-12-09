@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="640" viewBox="0 0 1060 640" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The accumulator load of ADDI, steps 6 to 8">
+<title>The accumulator load of ADDI, steps 6 to 8</title>
+<defs><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1059" height="639" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">The accumulator takes its byte at the falling edge of -AC-LD</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">ADDI's steps 6-8, with $FF in the accumulator. One microcode step = 2 µs at 1 MHz.</text>
+<path d="M214,104 L214,520" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M474,104 L474,520" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M734,104 L734,520" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M994,104 L994,520" fill="none" stroke="#d0d7de" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="344" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">set-up (step 6)</text>
+<text x="604" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">strobe (step 7)</text>
+<text x="864" y="96" font-size="13" fill="#57606a" text-anchor="middle" font-weight="bold">hold (step 8)</text>
+<text x="24" y="150" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">ALU0-3</text>
+<path d="M214,145 L220,126 L988,126 L994,145 L988,164 L220,164 Z" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="604" y="150" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">7: ADD</text>
+<text x="24" y="210" font-size="14" fill="#15803d" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">DATA0-7</text>
+<path d="M214,205 L220,186 L988,186 L994,205 L988,224 L220,224 Z" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="604" y="210" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$01, the operand from memory</text>
+<text x="24" y="270" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">INV-IN0-7</text>
+<path d="M214,265 L220,246 L239.2,246 L245.2,265 L239.2,284 L220,284 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M245.2,265 L251.2,246 L488.8,246 L494.8,265 L488.8,284 L251.2,284 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M494.8,265 L500.8,246 L520,246 L526,265 L520,284 L500.8,284 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M526,265 L532,246 L988,246 L994,265 L988,284 L532,284 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="370" y="270" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$00</text>
+<text x="760" y="270" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$01: the new AC + $01, ignored</text>
+<text x="24" y="330" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">-AC-LD</text>
+<path d="M214,306 L474,306" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,344 L734,344" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,306 L994,306" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M474,306 L474,344" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M734,306 L734,344" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="24" y="390" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">AC (IC5)</text>
+<path d="M214,385 L220,366 L473.2,366 L479.2,385 L473.2,404 L220,404 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M479.2,385 L485.2,366 L988,366 L994,385 L988,404 L485.2,404 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="344" y="390" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$FF</text>
+<text x="734" y="390" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">$00</text>
+<text x="24" y="450" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">carry</text>
+<path d="M214,445 L220,426 L473.2,426 L479.2,445 L473.2,464 L220,464 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M479.2,445 L485.2,426 L988,426 L994,445 L988,464 L485.2,464 Z" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="344" y="450" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">old</text>
+<text x="734" y="450" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">1</text>
+<path d="M474,530 L474,470" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="484" y="548" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">The falling edge of -AC-LD: the accumulator and the carry take their</text>
+<text x="484" y="564.9" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">new values here, from what the adder settled on during step 6.</text>
+<path d="M24,620 L30,611 L58,611 L64,620 L58,629 L30,629 Z" fill="none" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="72" y="625" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a value on the lines</text>
+<path d="M224,620 L230,611 L258,611 L264,620 L258,629 L230,629 Z" fill="#e5e7eb" stroke="#1f2328" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="272" y="625" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">changing: not valid yet</text>
+<path d="M444,611 L458,611 L458,629 L484,629" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="492" y="625" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">a line, high or low</text>
+</svg>

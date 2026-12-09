@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="The two ports: P0 chooses a device, P1 talks to it">
+<title>The two ports: P0 chooses a device, P1 talks to it</title>
+<defs></defs>
+<rect x="0.5" y="0.5" width="1239" height="639" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Two ports: choose on P0, then transfer on P1</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Write P0 to choose a device; P1 then reaches that device until P0 is written again.</text>
+<text x="60" y="100" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">The byte written to P0 (IC10)</text>
+<rect x="60" y="110" width="86" height="60" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="103" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 7</text>
+<text x="103" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">TIL311</text>
+<rect x="152" y="110" width="86" height="60" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="195" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 6</text>
+<text x="195" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">UART-CS</text>
+<rect x="244" y="110" width="86" height="60" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="287" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 5</text>
+<text x="287" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">UART-A2</text>
+<rect x="336" y="110" width="86" height="60" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="379" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 4</text>
+<text x="379" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">UART-A1</text>
+<rect x="428" y="110" width="86" height="60" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="471" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 3</text>
+<text x="471" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">UART-A0</text>
+<rect x="520" y="110" width="86" height="60" rx="5" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="563" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 2</text>
+<text x="563" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">LCD-RS</text>
+<rect x="612" y="110" width="86" height="60" rx="5" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="655" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 1</text>
+<text x="655" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">LCD-EN</text>
+<rect x="704" y="110" width="86" height="60" rx="5" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="747" y="134" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">bit 0</text>
+<text x="747" y="156" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold" font-family="Menlo, Consolas, monospace">SW-LED</text>
+<text x="60" y="220" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">Set one device bit:</text>
+<text x="520" y="220" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">then P1 reaches:</text>
+<text x="1060" y="220" font-size="13" fill="#57606a" text-anchor="start" font-weight="bold">for example</text>
+<rect x="60" y="238" width="1150" height="52" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="76" y="270" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">bit 0 set</text>
+<text x="520" y="270" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">INP P1 reads the switches; OUTA P1 lights the LEDs</text>
+<text x="1060" y="270" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">OUTI P0,$01</text>
+<rect x="60" y="304" width="1150" height="52" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="76" y="336" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">bit 1 set (bit 2: 0 = command, 1 = character)</text>
+<text x="520" y="336" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">OUTA P1 sends a byte to the LCD</text>
+<text x="1060" y="336" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">OUTI P0,$06</text>
+<rect x="60" y="370" width="1150" height="52" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="76" y="402" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">bit 6 set, bits 3-5 = register 0-7</text>
+<text x="520" y="402" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">INP P1 / OUTA P1 read or write that UART register</text>
+<text x="1060" y="402" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">OUTI P0,$68</text>
+<rect x="60" y="436" width="1150" height="52" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="76" y="468" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">bit 7 set</text>
+<text x="520" y="468" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">OUTA P1 shows the byte on the two hex digits</text>
+<text x="1060" y="468" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">OUTI P0,$80</text>
+<text x="60" y="520" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">The bits are flags, not a number: nothing stops two being set at once. Set exactly one device bit.</text>
+<text x="60" y="542" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">With SWITCH-LED and UART-CS both set, a read of P1 would have the switch buffer and the UART driving the bus together.</text>
+<text x="60" y="564" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Which ports are the control and the data port is set by two jumpers (section 9); the monitor and Y1/OS use P0 and P1.</text>
+</svg>

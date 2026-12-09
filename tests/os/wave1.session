@@ -1,0 +1,40 @@
+pwd
+cat fruit.txt - README
+typed line
+
+cat *2.txt
+cat nope
+wc fruit.txt fruit2.txt
+wc
+one two
+three
+
+head -2 fruit.txt
+tail -3 fruit.txt fruit2.txt
+sort fruit2.txt
+UNIQ fruit.txt
+sed s/an+/AN/g fruit.txt
+sed s/^.*e/X/ fruit2.txt
+awk '{print $3, $1, NF}' fruit.txt
+awk -F e '/red/ {print NR ":" $2}' fruit2.txt
+cmp fruit.txt fruit2.txt
+cmp fruit.txt /fruit.txt
+diff fruit.txt fruit2.txt
+dep 6000 48 49 0A
+dump 6000
+.
+examine 6000
+
+4A
+.
+dump 6000
+.
+more fruit.txt fruit2.txt fruit.txt fruit2.txt
+Q
+md -p mddemo.md
+ 
+md
+man pwd
+ 
+man NOPE
+exit

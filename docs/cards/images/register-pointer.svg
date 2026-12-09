@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="A register as a pointer: LDAVR R7 reads the byte R7 points at, INCR R7 steps it on">
+<title>A register as a pointer: LDAVR R7 reads the byte R7 points at, INCR R7 steps it on</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="559" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">A register as a pointer: LDAVR R7, then INCR R7</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">The microcode loaded in the machine. Card 1's R7 drives the address while memory and the accumulator exchange a byte.</text>
+<text x="60" y="110" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">memory</text>
+<rect x="110" y="124" width="150" height="42" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="100" y="151" font-size="12.5" fill="#57606a" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$3000</text>
+<text x="140" y="151" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$48</text>
+<text x="200" y="151" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">H</text>
+<rect x="110" y="172" width="150" height="42" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="100" y="199" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$3001</text>
+<text x="140" y="199" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$69</text>
+<text x="200" y="199" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">i</text>
+<rect x="110" y="220" width="150" height="42" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="100" y="247" font-size="12.5" fill="#57606a" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$3002</text>
+<text x="140" y="247" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$21</text>
+<text x="200" y="247" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">!</text>
+<rect x="110" y="268" width="150" height="42" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="100" y="295" font-size="12.5" fill="#57606a" text-anchor="end" font-weight="normal" font-family="Menlo, Consolas, monospace">$3003</text>
+<text x="140" y="295" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">$00</text>
+<text x="200" y="295" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">end</text>
+<rect x="470" y="110" width="280" height="96" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="486" y="136" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">card 1, register 3: R7</text>
+<text x="486" y="164" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">R7 = $3001</text>
+<text x="486" y="190" font-size="11.5" fill="#be185d" text-anchor="start" font-weight="normal">IC49, IC50 drive ADDR0-15</text>
+<path d="M470,170 L262,170" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="290" y="150" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold">ADDR0-15 = $3001</text>
+<rect x="470" y="260" width="280" height="80" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="486" y="288" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">ALU card: the accumulator</text>
+<text x="486" y="318" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold" font-family="Menlo, Consolas, monospace">AC = $69</text>
+<path d="M262,218 L360,218 L360,300 L470,300" fill="none" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<text x="290" y="296" font-size="12" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<rect x="470" y="380" width="280" height="70" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="486" y="406" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">card 0, register 0: R0, the PC</text>
+<text x="486" y="432" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">off the address bus in these steps</text>
+<text x="800" y="120" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">LDAVR R7 (load the accumulator via R7), 8 steps</text>
+<text x="800" y="144" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">0-2</text>
+<text x="840" y="144" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">fetch, with R0 on the address bus; R0 counts up</text>
+<text x="800" y="162" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">3-7</text>
+<text x="840" y="162" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">ADDR-REG-ID = 7: R7 drives the address;</text>
+<text x="800" y="180" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="840" y="180" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">-MEM-RD: memory puts $69 on DATA0-7</text>
+<text x="800" y="198" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">5</text>
+<text x="840" y="198" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">-AC-LD: the accumulator takes it</text>
+<text x="800" y="240" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">INCR R7 (count R7 up), 6 steps</text>
+<text x="800" y="264" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">0-2</text>
+<text x="840" y="264" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">fetch, as always</text>
+<text x="800" y="282" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">4</text>
+<text x="840" y="282" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">-REG-FUNC-RD with REG-RD-ID = 7, and -REG-UP:</text>
+<text x="800" y="300" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="840" y="300" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">R7 counts up to $3002</text>
+<text x="800" y="342" font-size="13.5" fill="#1f2328" text-anchor="start" font-weight="bold">The loop that prints a string</text>
+<text x="800" y="366" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">loop:</text>
+<text x="848" y="366" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">LDAVR R7</text>
+<text x="960" y="366" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">the next character</text>
+<text x="800" y="384" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace"></text>
+<text x="848" y="384" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">BRZ done</text>
+<text x="960" y="384" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">$00 ends the string</text>
+<text x="800" y="402" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace"></text>
+<text x="848" y="402" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">JSR uartout</text>
+<text x="960" y="402" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">print it</text>
+<text x="800" y="420" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace"></text>
+<text x="848" y="420" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">INCR R7</text>
+<text x="960" y="420" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">point at the next one</text>
+<text x="800" y="438" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace"></text>
+<text x="848" y="438" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal" font-family="Menlo, Consolas, monospace">BR loop</text>
+<text x="960" y="438" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal"></text>
+<text x="24" y="470" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">The string at $3000 is an example.</text>
+<text x="24" y="500" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">R7 is an index register in the plain sense: it holds an address, the program reads memory through it, and</text>
+<text x="24" y="519" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">steps it along with a count. Nothing passes through the ALU to move the pointer.</text>
+</svg>

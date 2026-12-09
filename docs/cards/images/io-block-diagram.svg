@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="940" viewBox="0 0 1300 940" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the I/O card V1.1">
+<title>Block diagram of the I/O card V1.1</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1299" height="939" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the I/O card</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Green is data, red control. Six chips sit straight on the bus's data lines: V1.1 has no data buffer.</text>
+<rect x="24" y="100" width="70" height="810" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="64" y="505" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 64 505)">the bus</text>
+<path d="M94,140 L1270,140" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+<text x="110" y="130" font-size="13" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7</text>
+<rect x="110" y="190" width="180" height="96" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="200" y="226.875" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC1 TL16C550</text>
+<text x="200" y="241.875" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="normal">the UART (a 16550)</text>
+<text x="200" y="256.875" font-size="10.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">CS0 = P1, CS1 = UART-CS</text>
+<path d="M200,140 L200,190" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<circle cx="200" cy="140" r="3.5" fill="#15803d"/>
+<rect x="304" y="190" width="180" height="96" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="394" y="234.625" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC3 74HC244</text>
+<text x="394" y="249.625" font-size="12.5" fill="#a16207" text-anchor="middle" font-weight="normal">switches S0-S7</text>
+<path d="M394,140 L394,190" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-start="url(#arr-15803d)"/>
+<circle cx="394" cy="140" r="3.5" fill="#15803d"/>
+<rect x="498" y="190" width="180" height="96" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="588" y="234.625" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC4 74LS273</text>
+<text x="588" y="249.625" font-size="12.5" fill="#c2410c" text-anchor="middle" font-weight="normal">LEDs 0-7</text>
+<path d="M588,140 L588,190" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="588" cy="140" r="3.5" fill="#15803d"/>
+<rect x="692" y="190" width="180" height="96" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="782" y="234.625" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC9 74LS273</text>
+<text x="782" y="249.625" font-size="12.5" fill="#c2410c" text-anchor="middle" font-weight="normal">two TIL311 hex digits</text>
+<path d="M782,140 L782,190" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="782" cy="140" r="3.5" fill="#15803d"/>
+<rect x="886" y="190" width="180" height="96" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="976" y="234.625" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">X2 HD44780</text>
+<text x="976" y="249.625" font-size="12.5" fill="#be185d" text-anchor="middle" font-weight="normal">16 x 2 LCD</text>
+<path d="M976,140 L976,190" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="976" cy="140" r="3.5" fill="#15803d"/>
+<rect x="1080" y="190" width="180" height="96" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="1170" y="234.625" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC10 74LS273</text>
+<text x="1170" y="249.625" font-size="12.5" fill="#6d28d9" text-anchor="middle" font-weight="normal">the control latch (P0)</text>
+<path d="M1170,140 L1170,190" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)"/>
+<circle cx="1170" cy="140" r="3.5" fill="#15803d"/>
+<rect x="304" y="330" width="180" height="74" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="394" y="356.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC6B: NAND</text>
+<text x="394" y="370.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">IO-RD, P1, SW-LED</text>
+<text x="394" y="384.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">enable</text>
+<path d="M394,330 L394,286" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="498" y="330" width="180" height="74" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="588" y="356.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC6A: NAND</text>
+<text x="588" y="370.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">IO-WR, P1, SW-LED</text>
+<text x="588" y="384.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">clock</text>
+<path d="M588,330 L588,286" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="692" y="330" width="180" height="74" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="782" y="356.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC11A: NAND</text>
+<text x="782" y="370.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">IO-WR, P1, TIL311</text>
+<text x="782" y="384.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">clock</text>
+<path d="M782,330 L782,286" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="886" y="330" width="180" height="74" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="976" y="356.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC6C: NAND, IC7A</text>
+<text x="976" y="370.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">IO-WR, P1, LCD-EN</text>
+<text x="976" y="384.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">E (inverted)</text>
+<path d="M976,330 L976,286" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="1080" y="330" width="180" height="74" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1170" y="356.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC7B: NAND</text>
+<text x="1170" y="370.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">IO-WR, P0</text>
+<text x="1170" y="384.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">clock</text>
+<path d="M1170,330 L1170,286" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<rect x="110" y="340" width="140" height="64" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="180" y="361.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2 232, JP1, J1</text>
+<text x="180" y="375.565" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="normal">RS-232, DB9</text>
+<text x="180" y="389.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">to the Mac</text>
+<path d="M160,286 L160,340" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<path d="M270,556 L270,300 L240,300 L240,286" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<path d="M110,460 L1280,460" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="112" y="455" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="bold">IO-RD, IO-WR</text>
+<path d="M110,490 L1280,490" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="112" y="485" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="bold">P1 addressed</text>
+<path d="M110,520 L1280,520" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="112" y="515" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="bold">P0 addressed</text>
+<path d="M110,550 L1280,550" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="112" y="545" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="bold">the latch's bits</text>
+<path d="M394,404 L394,550" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="394" cy="460" r="3.5" fill="#dc2626"/>
+<circle cx="394" cy="490" r="3.5" fill="#dc2626"/>
+<circle cx="394" cy="550" r="3.5" fill="#dc2626"/>
+<path d="M588,404 L588,550" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="588" cy="460" r="3.5" fill="#dc2626"/>
+<circle cx="588" cy="490" r="3.5" fill="#dc2626"/>
+<circle cx="588" cy="550" r="3.5" fill="#dc2626"/>
+<path d="M782,404 L782,550" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="782" cy="460" r="3.5" fill="#dc2626"/>
+<circle cx="782" cy="490" r="3.5" fill="#dc2626"/>
+<circle cx="782" cy="550" r="3.5" fill="#dc2626"/>
+<path d="M976,404 L976,550" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="976" cy="460" r="3.5" fill="#dc2626"/>
+<circle cx="976" cy="490" r="3.5" fill="#dc2626"/>
+<circle cx="976" cy="550" r="3.5" fill="#dc2626"/>
+<path d="M1170,404 L1170,520" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="1170" cy="460" r="3.5" fill="#dc2626"/>
+<circle cx="1170" cy="520" r="3.5" fill="#dc2626"/>
+<circle cx="270" cy="460" r="3.5" fill="#dc2626"/>
+<circle cx="270" cy="490" r="3.5" fill="#dc2626"/>
+<circle cx="270" cy="550" r="3.5" fill="#dc2626"/>
+<path d="M1260,238 L1284,238 L1284,550 L1280,550" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/>
+<text x="1262" y="230" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">bits</text>
+<rect x="170" y="620" width="210" height="84" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="275" y="651.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC5 74HC138</text>
+<text x="275" y="665.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">port decode</text>
+<text x="275" y="679.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">IO-ADDR0-2; IO-ADDR3 by a strap</text>
+<path d="M94,662 L170,662" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="100" y="654" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">IO-ADDR0-3</text>
+<rect x="410" y="620" width="210" height="84" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="515" y="651.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IO-ADDR, DATA-ADDR</text>
+<text x="515" y="665.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">jumpers: which port</text>
+<text x="515" y="679.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">P0 = control, P1 = data</text>
+<path d="M380,662 L410,662" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="386" y="654" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="normal">8</text>
+<rect x="650" y="620" width="230" height="84" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="765" y="651.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8E, IC7D</text>
+<text x="765" y="665.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">inverters: low to high</text>
+<text x="765" y="679.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">P1 and P0 addressed</text>
+<path d="M620,662 L650,662" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<path d="M680,620 L680,490" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="680" cy="490" r="3.5" fill="#dc2626"/>
+<path d="M730,620 L730,520" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="730" cy="520" r="3.5" fill="#dc2626"/>
+<rect x="920" y="620" width="250" height="84" rx="6" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1045" y="651.765" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8A-D 7416, RN2</text>
+<text x="1045" y="665.565" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">open-collector inverters</text>
+<text x="1045" y="679.365" font-size="9.5" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">-IO-RD, -IO-WR, -RESET</text>
+<path d="M94,740 L1045,740 L1045,704" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="732" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-IO-RD, -IO-WR, -RESET</text>
+<path d="M1045,620 L1045,460" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<circle cx="1045" cy="460" r="3.5" fill="#dc2626"/>
+<rect x="700" y="780" width="560" height="120" rx="8" fill="#eedfd0" stroke="#78350f" stroke-width="2"/>
+<text x="716" y="804" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">IN, OUT, -INT: three single bus lines, not ports</text>
+<text x="716" y="830" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">IN switch -&gt; INPUT header -&gt; bus IN (C26), tested by BRINH and BRINL on the ALU card</text>
+<text x="716" y="849" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">bus OUT (C27) -&gt; OUT LED; the sequencer logic card sets OUT with ON and OFF</text>
+<text x="716" y="868" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">UART INT -&gt; INT header -&gt; IC8F -&gt; bus -INT (C13)</text>
+<path d="M700,810 L94,810" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="805" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">IN (C26)</text>
+<path d="M94,840 L700,840" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="835" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">OUT (C27)</text>
+<path d="M700,870 L94,870" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="110" y="865" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-INT (C13)</text>
+</svg>

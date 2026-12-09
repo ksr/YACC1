@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Block diagram of the Mem Register card V1.0">
+<title>Block diagram of the Mem Register card V1.0</title>
+<defs><marker id="arr-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="arr-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker><marker id="arr-2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arr-dc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="699" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">Inside the Mem Register card</text>
+<text x="24" y="56" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">One address match, then a read selector and a write selector, each picking one of the sixteen latches.</text>
+<rect x="24" y="100" width="70" height="500" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="59" y="350" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold" transform="rotate(-90 59 350)">the bus</text>
+<rect x="170" y="110" width="380" height="70" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+<text x="360" y="134.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">V1 4078 + IC4 74LS85 + SW1</text>
+<text x="360" y="148.72" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="normal">address match</text>
+<text x="360" y="163.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">ADDR8-15 all 0, and ADDR4-7 = SW1 (0001: $0010)</text>
+<path d="M94,145 L170,145" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<text x="100" y="137" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold">ADDR4-15</text>
+<path d="M550,145 L630,145 L630,380 L660,380" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M630,240 L660,240" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<circle cx="630" cy="240" r="3.5" fill="#1f2328"/>
+<text x="640" y="140" font-size="11.5" fill="#1f2328" text-anchor="start" font-weight="normal">match (BRD-SEL): high for this card's sixteen addresses</text>
+<rect x="170" y="220" width="220" height="84" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="280" y="251.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC1 74ALS27</text>
+<text x="280" y="265.72" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">two NOR gates</text>
+<text x="280" y="280.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">low when all three are low</text>
+<path d="M94,262 L170,262" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="100" y="224" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-VMA</text>
+<text x="100" y="237" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-BUS-EN</text>
+<text x="100" y="250" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-MEM-RD</text>
+<rect x="660" y="220" width="230" height="84" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="775" y="251.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC2, IC3 74LS138</text>
+<text x="775" y="265.72" font-size="12" fill="#6d28d9" text-anchor="middle" font-weight="normal">read decoders</text>
+<text x="775" y="280.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">-RD0 to -RD15: one low</text>
+<path d="M390,262 L622,262 A8,8 0 0 1 638,262 L660,262" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<rect x="170" y="360" width="220" height="84" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="280" y="391.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC7 74ALS27</text>
+<text x="280" y="405.72" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">two NOR gates</text>
+<text x="280" y="420.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">low when all three are low</text>
+<path d="M94,402 L170,402" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-dc2626)"/>
+<text x="100" y="364" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-VMA</text>
+<text x="100" y="377" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-BUS-EN</text>
+<text x="100" y="390" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">-MEM-WR</text>
+<rect x="660" y="360" width="230" height="84" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="775" y="391.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC5, IC6 74LS138</text>
+<text x="775" y="405.72" font-size="12" fill="#be185d" text-anchor="middle" font-weight="normal">write decoders</text>
+<text x="775" y="420.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">-WR0 to -WR15: one low</text>
+<path d="M390,402 L622,402 A8,8 0 0 1 638,402 L660,402" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<path d="M94,330 L622,330 A8,8 0 0 1 638,330 L760,330" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M760,330 L760,304" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<path d="M760,330 L760,360" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-2563eb)"/>
+<circle cx="760" cy="330" r="3.5" fill="#2563eb"/>
+<text x="100" y="322" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold">ADDR0-3</text>
+<text x="400" y="322" font-size="11" fill="#2563eb" text-anchor="start" font-weight="normal">go to all four decoders</text>
+<text x="170" y="475" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">ADDR0-2 pick one of eight outputs; ADDR3 picks the decoder:</text>
+<text x="170" y="490" font-size="11" fill="#57606a" text-anchor="start" font-weight="normal">IC2 / IC5 for bytes 0-7, IC3 / IC6 for bytes 8-15.</text>
+<rect x="960" y="270" width="230" height="120" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="1075" y="319.32" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">IC8-IC23 74LS374</text>
+<text x="1075" y="333.72" font-size="12" fill="#c2410c" text-anchor="middle" font-weight="normal">sixteen 8-bit latches</text>
+<text x="1075" y="348.12" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal" font-style="italic">-OC low: outputs on; CLK rising: store</text>
+<path d="M890,262 L930,262 L930,300 L960,300" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="894" y="282" font-size="11" fill="#1f2328" text-anchor="start" font-weight="bold">-RDn</text>
+<text x="957" y="292" font-size="10.5" fill="#57606a" text-anchor="end" font-weight="normal">-OC</text>
+<path d="M890,402 L930,402 L930,360 L960,360" fill="none" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<text x="894" y="394" font-size="11" fill="#1f2328" text-anchor="start" font-weight="bold">-WRn</text>
+<text x="957" y="352" font-size="10.5" fill="#57606a" text-anchor="end" font-weight="normal">CLK</text>
+<rect x="960" y="140" width="230" height="64" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="1075" y="168.895" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">RD1-RD16 (green)</text>
+<text x="1075" y="182.695" font-size="11.5" fill="#a16207" text-anchor="middle" font-weight="normal">lit while its byte is read</text>
+<path d="M910,262 L910,172 L960,172" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<circle cx="910" cy="262" r="3.5" fill="#1f2328"/>
+<rect x="960" y="430" width="180" height="64" rx="6" fill="#fef08a" stroke="#a16207" stroke-width="1.5"/>
+<text x="1050" y="458.895" font-size="11.5" fill="#1f2328" text-anchor="middle" font-weight="bold">WR1-WR16 (red)</text>
+<text x="1050" y="472.695" font-size="11.5" fill="#a16207" text-anchor="middle" font-weight="normal">lit while written</text>
+<path d="M910,402 L910,462 L960,462" fill="none" stroke="#1f2328" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-1f2328)"/>
+<circle cx="910" cy="402" r="3.5" fill="#1f2328"/>
+<path d="M1170,390 L1170,560 L94,560" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-15803d)" marker-start="url(#arr-15803d)"/>
+<text x="110" y="552" font-size="11.5" fill="#15803d" text-anchor="start" font-weight="bold">DATA0-7: the latches' inputs and outputs are both wired to these lines</text>
+<text x="24" y="640" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">The decoder outputs are named from 0, the LED labels on the board start at 1: byte 0's LEDs are RD1 and WR1.</text>
+</svg>

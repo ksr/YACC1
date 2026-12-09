@@ -1,0 +1,444 @@
+# Migrated files that are KEPT OUT of this repository and its public copy: other people's work that may not be republished.
+# They live at the same paths in the private repository beside this one, ../private-resources/YACC1-D/
+# (moved 2026-11-20, commit 86b13549; all 79 matched the plan's MD5 there on 2026-11-22).
+# One path per line, then a tab, the date it left and what it is; for a file that is not a copy/archive row of the
+# plan (since 2026-11-27: generated files, and files holding personal data) a third field, a tab and the file's MD5.
+# tools/audit_tree.py does not expect these in the tree: it looks for each at its path under
+# ../private-resources/YACC1-D/ and re-checks the MD5 (the plan's, or the line's own) there. Where that repository
+# is absent (a public clone) the audit says so and checks everything else. The audit fails on a line here that is
+# neither a copy/archive row of migration/dryrun-plan.tsv nor has an MD5, on a file that is neither in the tree nor
+# there, and on a file here that git tracks again. .gitignore keeps a copy of the third-party files brought back to
+# its old place from being committed; a copy of the others is hash-checked by the audit, and fails it once added.
+# the parts' datasheets and reference sheets the designs and reviews quote (docs/datasheets/README.md lists them): 28
+docs/datasheets/1802 Microprocessor Instructions.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/24lc512.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/24lc64.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/27c256.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/27c64.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/28c64.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74139.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74150.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74192.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74194.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74240.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74244.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74245.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74374.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/744078.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/7474.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/7483.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/7485.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74HC_HCT04.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/74ls194 truth table.png	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/AS6C62256.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/AS6C6264.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/MAX220-MAX249.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/MX25L4006E, 3V, 4Mb, v1.6.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/PC16550D.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/TIL311-1.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/UM245R.pdf	2026-11-20: third-party datasheet or reference sheet
+docs/datasheets/til311.pdf	2026-11-20: third-party datasheet or reference sheet
+# two external papers (docs/references/README.md): 2
+docs/references/Division_algorithm.pdf	2026-11-20: an external paper
+docs/references/avrbeginners_04_Jumps_Calls_and_the_Stack_1.0.1.pdf	2026-11-20: an external paper
+# A18, the RCA 1802 cross-assembler from the C Users' Group disk CUG149: 25
+archive/third-party/a18-cug149/1802reg.asm	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/A18_2014.DOC	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/A18_DOS.EXE	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/READ.ME	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/TEST18.ASM	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18.c	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18.h	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/main.c	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/Makefile-Debug.mk	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/Makefile-Release.mk	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/Makefile-impl.mk	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/Makefile-variables.mk	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/Package-Debug.bash	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/Package-Release.bash	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/configurations.xml	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/nbproject/project.xml	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/newfile.h	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18/utils.c	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18_win.exe	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18eval.c	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18octal.txt	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18sum.txt	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/a18util.c	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/test18.hex	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+archive/third-party/a18-cug149/test18.prn	2026-11-20: A18, the RCA 1802 cross-assembler from CUG149
+# the Xcode project that built A18 on the Mac: 7
+archive/third-party/a18-cug149-xcode/a18.xcodeproj/project.pbxproj	2026-11-20: the Xcode project that built A18
+archive/third-party/a18-cug149-xcode/a18.xcodeproj/project.xcworkspace/contents.xcworkspacedata	2026-11-20: the Xcode project that built A18
+archive/third-party/a18-cug149-xcode/a18.xcodeproj/project.xcworkspace/xcuserdata/ken.xcuserdatad/UserInterfaceState.xcuserstate	2026-11-20: the Xcode project that built A18
+archive/third-party/a18-cug149-xcode/a18.xcodeproj/xcuserdata/ken.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist	2026-11-20: the Xcode project that built A18
+archive/third-party/a18-cug149-xcode/a18.xcodeproj/xcuserdata/ken.xcuserdatad/xcschemes/a18.xcscheme	2026-11-20: the Xcode project that built A18
+archive/third-party/a18-cug149-xcode/a18.xcodeproj/xcuserdata/ken.xcuserdatad/xcschemes/xcschememanagement.plist	2026-11-20: the Xcode project that built A18
+archive/third-party/a18-cug149-xcode/a18/asm.c	2026-11-20: the Xcode project that built A18
+# the first generation's reading: saved articles, course slides, circuit pictures (archive/README.md): 17
+archive/gen1-2015-2018/YACC1A/External Resources/9-12561.pdf	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/Group4Chapt11.pptx	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/addsub-doc.pdf	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/addsub-img.jpg	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/addsub-img.pdf	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/osc footprint.png	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/pulse circuit.png	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A/External Resources/pulse generator for reset.png	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/Data Sheets/16-Bit Addition - 8052.com.pdf	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/Data Sheets/A Short Course In Programming by Tom Pittman | COSMAC ELF.pdf	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/0135038952_pp3a.ppt	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/06-cpu-i.pptx	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/74121.gif	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/CT213_ProcessorDesign_InstructionSet-2.ppt	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/CT213_ProcessorDesign_InstructionSet.ppt	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/Magic1.pdf	2026-11-20: the first generation's reading
+archive/gen1-2015-2018/YACC1A1/External Resources/eec289q_presentation.ppt	2026-11-20: the first generation's reading
+# personal data: a licence file with a name and an address in it (2026-11-27); its old name was the licence's
+# serial, so the migration records and this list name it eagle-licence.key (MD5 fb632036a97dcd1b05e93e23da030b35)
+archive/gen1-2015-2018/YACC1A1/eagle/eagle-licence.key	2026-11-27: the 2016 Eagle licence file, personal data
+# a BYTE magazine article on the 6845 (a scan; it prints the author's address): 1
+hardware/cards/video/docs/BYTE 6845.pdf	2026-11-27: third-party article scan	d46b75c85876c2951a26807b47835e89
+# RCA/TMSI Tiny BASIC for the 1802, its listings and the manual's scans (other people's work, no licence): 28
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/1802reg.asm	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/readme.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/tb0.asm	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/tb0.hex	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/tb0.prn	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/tbsourcep.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/1802tbasic/tbsummaryp.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/1802reg.asm	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/18S020_TinyBASIC_edit.rtf	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/18S020_TinyBASIC_edit.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/chuck_TB_relocate.html	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/hart_TB_IL.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/lee_vs_rca.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/rca.asm	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/rca.hex	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/rca.lst	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/readme.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_pittman.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_speedup_1802.asm	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_speedup_1802.hex	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_speedup_1802.lst	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_speedup_1802.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_yakym_cold.asm	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_yakym_cold.hex	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tb_yakym_cold.lst	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tinybasic_1.jpg	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tinybasic_2.jpg	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+archive/gen1-2015-2018/YACC1A/tinyBasic/rca_tiny_basic/tmsi_vs_tb.txt	2026-11-27: third-party: RCA/TMSI Tiny BASIC
+# Michael H. Riley's RC/asm 2.2 as received (no licence to republish it): 30
+software/assembler/upstream/rcasm-2.2/1802.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/1802.txt	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/1805.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/4004.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/6502.asm	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/6502.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/8080.asm	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/8080.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/8080.lst	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/8080.txt	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/Makefile	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/asm.c	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/asmcmds.c	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/blank.txt	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/chip8.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/header.h	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/makeswitch.c	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/mk	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/mstrings.c	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/mstrings.h	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/pic24c5xx.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/rcasm	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/rcasm.rc	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/rclink	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/rclink.c	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/support.c	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/switchtable	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/test.asm	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/z8.def	2026-11-27: third-party: RC/asm 2.2 as received
+software/assembler/upstream/rcasm-2.2/z80.def	2026-11-27: third-party: RC/asm 2.2 as received
+# files that name a home folder's path (a user's name and one Mac's folders): old Eagle project, DRC and gerber-info files, Logisim circuits, a Processing sketch, built binaries, part lists and KiCad netlists; in archive/ and deprecated/, which are never edited, and the Eagle project files (.pro) beside the active designs, which nothing reads: 184
+archive/conflict-losers/YACC1-2020/Software/emulator/main	2026-11-27: names a home folder's path
+archive/conflict-losers/YACC1-2024/Software/emulator/main	2026-11-27: names a home folder's path
+archive/conflict-losers/newgit/Software/emulator/main	2026-11-27: names a home folder's path
+archive/eagle-projects/video-lm1881-conv/conv.pro	2026-11-27: names a home folder's path	680c989ca366352a055a46669d8dd375
+archive/gen1-2015-2018/YACC1-BACKUP/PCB-PRODUCTION/REGISTER-PROD-V1.2/MODS/reg-board-1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1-BACKUP/PCB-Working/SP-PC-V1.1/SP-PC-1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A/PCB-PRODUCTION/REGISTER-PROD-V1.2/MODS/reg-board-1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A/PCB-Working/SP-PC-V1.1/SP-PC-1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A/PCB-Working/SP-PC-V1.1/SP-PC-2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec - 4 layers/regsimple2addfp.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec-PROD-V1.1/regsimple2addfp copy.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec-PROD-V1.1/regsimple2addfp-bom.txt	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec-PROD-V1.1/regsimple2addfp.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec/regsimple2addfp.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/SP-PC/SP-PC.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2-bom.txt	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu3.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu/alu3_00.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu/alu3_01.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu/alu3_02.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/alu/alu3_03.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Old/tester/tester.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/ALU-PROD-V1.0/alu4.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/ALU-PROD-V1.0/alu4.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/ALU-PROD-V1.0/gerbers.zip	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2_00.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2_01.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2_02.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2_03.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2_04.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/RESGISTER-PROD-V1.0/regsimple2addfp.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/REGISTER-PROD-V1.2/MODS/reg-board-1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/REGISTER-PROD-V1.2/MODS/reg-board.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/REGISTER-PROD-V1.2/MODS/reg-board.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/REGISTER-PROD-V1.2/MODS/reg-board.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/REGISTER-PROD-V1.2/reg-board.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-LOGIC-V1.0/Sequencer-Logic-Prod-V1.0-3.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-LOGIC-V1.0/gerbers.zip	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-LOGIC-V1.0/gerbers/Sequencer-Logic-Prod-V1.0-3.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-MEMORY-Prod-V1.0/new - bus 1.21/Sequencer-Memory-V1.0-3.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-MEMORY-Prod-V1.0/new - bus 1.21/Sequencer-Memory-V1.0-3.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-MEMORY-Prod-V1.0/new - bus 1.21/Sequencer-Memory-V1.0-3.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-MEMORY-Prod-V1.0/orig - bus 1.20/Sequencer-Memory-V1.0-1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-MEMORY-Prod-V1.0/orig - bus 1.20/Sequencer-Memory-V1.0-2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SEQUENCER-MEMORY-Prod-V1.0/untitled folder/Sequencer-Memory-V1.0-3.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SP-PC-PROD-V1.0/SP-PC.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SP-PC-PROD-V1.0/unused gerbers/SP-PC.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SP-PC-PROD-V1.0/unused gerbers/SP-PC.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/TESTER-PROD-V1.1/new - 1.21 bus/INCORRECTLY ADJUSTED/tester.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Simulation/z-old/Yacc1-Circuit/test4.circ	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Simulation/z-old/Yacc1-Circuit/test5.circ	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Simulation/z-old/Yacc1-Circuit/test6.circ	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Simulation/z-old/Yacc1-Circuit/test7.circ	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Simulation/z-old/Yacc1-Circuit/test8.circ	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Very Old/4 reg no inc-dec-V1.1/reg-board.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Very Old/board2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Very Old/eagle.epf	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Very Old/yacc1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Working/Basic Memory/untitled.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Working/Bus Template and Definition/V1.1/Bus Definition V1.1.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Working/Bus Template and Definition/V1.2/Bus Definition V1.2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Working/SP-PC-V1.1/SP-PC-A.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Working/SP-PC-V1.1/SP-PC.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1A1/Working/Sequencer-Logic-v1.0/Sequencer-Logic-Prod-V1.0-3-BOM.txt	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Blank-V-3.0/blank.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Bus Jumper V3.0/CAMOutputs/Assembly/Jumper Board V3.0.txt	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Bus Jumper V3.0/Jumper Board V3.0.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Bus Jumper V3.0/Jumper Board V3.0_00.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Bus Jumper V3.0/Jumper Board V3.0_01.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Bus Jumper V3.0/Jumper Board V3.0_02.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.bcream.bcream.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.boardoutline.boardoutline.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.bottomlayer.bottomlayer.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.bottomsilkscreen.bottomsilkscreen.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.bottomsoldermask.bottomsoldermask.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.drills.drills.dri	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.tcream.tcream.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.toplayer.toplayer.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.topsilkscreen.topsilkscreen.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-4-V3.0/reg-board.topsoldermask.topsoldermask.gpi	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/Register-8-V3.0/reg-board.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/SP-PC-V3.0/SP-PC-V3.0 2.pro	2026-11-27: names a home folder's path
+archive/gen1-2015-2018/YACC1B/PCB/Working/SP-PC-V3.0/SP-PC-V3.0.pro	2026-11-27: names a home folder's path
+archive/superseded-revisions/pcb-misc/Working - Under Develolpment/Mem Switch V1.0/Mem Switch V1.0.pro	2026-11-27: names a home folder's path
+archive/superseded-revisions/snapshot-2020-08-orig/PCB/Working - Under Develolpment/Index Registers 1.1/Index Registers - 1.1.pro	2026-11-27: names a home folder's path
+archive/superseded-revisions/snapshot-2020-08-orig/PCB/Working - Under Develolpment/Memory v1.2/Memory V1.2.pro	2026-11-27: names a home folder's path
+archive/superseded-revisions/software-old-obsolete/Assembler-old/a18	2026-11-27: names a home folder's path
+archive/superseded-revisions/software-old-obsolete/Assembler-old/header.h	2026-11-27: names a home folder's path
+archive/superseded-revisions/working-old-and-obsolete/ALU-V3.3-notused/ALU V3.2.pro	2026-11-27: names a home folder's path
+embedded/command-sender/deprecated/old/command_sender_2/command_sender_2.pde	2026-11-27: names a home folder's path
+embedded/command-sender/deprecated/old/command_sender_3/command_sender_3.pde	2026-11-27: names a home folder's path
+embedded/command-sender/deprecated/old/command_sender_4/command_sender_4.pde	2026-11-27: names a home folder's path
+hardware/bus/backplane/eagle/deprecated/v1.1/fab/yacc2buss.dri	2026-11-27: names a home folder's path
+hardware/bus/backplane/eagle/deprecated/v1.1/fab/yacc2buss.gpi	2026-11-27: names a home folder's path
+hardware/bus/backplane/eagle/deprecated/v1.1/yacc2buss.pro	2026-11-27: names a home folder's path
+hardware/bus/backplane/eagle/v2.0/yacc2buss.pro	2026-11-27: names a home folder's path
+hardware/bus/backplane/kicad/deprecated/v1.1/reports/netlist.net	2026-11-27: names a home folder's path	507990129d7a9e150a7046bebd4bd557
+hardware/bus/bus-jumper-horizontal/eagle/deprecated/v3.0/Jumper Board V3.0.pro	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/eagle/deprecated/v3.0/fab/CAMOutputs/Assembly/Jumper Board V3.0.txt	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/eagle/v3.2/Jumper Board Horizontal V3.1.pro	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/eagle/v3.2/Jumper Board Horizontal V3.1_00.pro	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/eagle/v3.2/Jumper Board Horizontal V3.1_01.pro	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/eagle/v3.2/Jumper Board Horizontal V3.1_02.pro	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/eagle/v3.2/Jumper Board Horizontal V3.1_03.pro	2026-11-27: names a home folder's path
+hardware/bus/bus-jumper-horizontal/kicad/deprecated/v3.0/reports/netlist.net	2026-11-27: names a home folder's path	26f0596e075016b6aeca4aa1f898e479
+hardware/bus/bus-jumper-vertical/eagle/v3.0/Jumper Board V3.0.pro	2026-11-27: names a home folder's path
+hardware/cards/address-tmp/eagle/deprecated/v1.0/Address and TMP V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/address-tmp/eagle/deprecated/v1.0/fab/CAMOutputs/Assembly/Address and TMP V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/address-tmp/kicad/deprecated/v1.0/reports/netlist.net	2026-11-27: names a home folder's path	d3da4a605e62cd12428df8f4c9301a58
+hardware/cards/alu/eagle/deprecated/v3.0-2layer/alu4.pro	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.0-2layer/fab/gerbers 2 layers no outline/Archive.zip	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.0-2layer/fab/gerbers 2 layers no outline/alu4.dri	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.1-buried-vias/ALU V3.1.pro	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.1-buried-vias/fab/gerbers/CAMOutputs/Assembly/ALU V3.1.txt	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.1-resubmit/ALU V3.1.pro	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.1-resubmit/fab/gerbers/CAMOutputs/Assembly/ALU V3.1.txt	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.1/ALU V3.1.pro	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/deprecated/v3.1/fab/gerbers/CAMOutputs/Assembly/ALU V3.1.txt	2026-11-27: names a home folder's path
+hardware/cards/alu/eagle/v3.2/ALU V3.2.pro	2026-11-27: names a home folder's path
+hardware/cards/alu/kicad/deprecated/v3.0-2layer/reports/netlist.net	2026-11-27: names a home folder's path	f9785aa7f01b312689ca394a9cf8d063
+hardware/cards/alu/kicad/deprecated/v3.1-buried-vias/reports/netlist.net	2026-11-27: names a home folder's path	6fc711eefc374bd14761b52930d8e612
+hardware/cards/alu/kicad/deprecated/v3.1-resubmit/reports/netlist.net	2026-11-27: names a home folder's path	2b8b931bb50c82badbb9e5715facc228
+hardware/cards/alu/kicad/deprecated/v3.1/reports/netlist.net	2026-11-27: names a home folder's path	ad883364fbd8bcf0a518f24d6d2c9e19
+hardware/cards/bus-tester/eagle/v1.1/fab/tester.dri	2026-11-27: names a home folder's path
+hardware/cards/bus-tester/eagle/v1.1/fab/tester.gpi	2026-11-27: names a home folder's path
+hardware/cards/bus-tester/eagle/v1.1/tester.pro	2026-11-27: names a home folder's path
+hardware/cards/bus-tester/eagle/v3.1/tester.pro	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/deprecated/v1.0/fab/CAMOutputs/Assembly/IO V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/v1.1/IO V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/v1.1/IO V1.1.pro	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/v1.1/IO V1.1_00.pro	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/v1.1/IO V1.1_01.pro	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/v1.1/IO V1.1_02.pro	2026-11-27: names a home folder's path
+hardware/cards/io/eagle/v1.1/IO V1.1_03.pro	2026-11-27: names a home folder's path
+hardware/cards/io/kicad/deprecated/v1.0/reports/netlist.net	2026-11-27: names a home folder's path	1fbd44cc1b82d6f1d036635e435ce73a
+hardware/cards/mem-register/eagle/v1.0/Mem Register V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/mem-switch/eagle/deprecated/v1.0/Mem Switch V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/mem-switch/eagle/deprecated/v1.0/fab/CAMOutputs/Assembly/Mem Switch V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/mem-switch/eagle/v1.1/Mem Switch V1.1.pro	2026-11-27: names a home folder's path
+hardware/cards/mem-switch/kicad/deprecated/v1.0/reports/netlist.net	2026-11-27: names a home folder's path	db5b964109ac9e93e24f748dbb49148d
+hardware/cards/memory/eagle/deprecated/v1.0/Memory V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.0/fab/CAMOutputs/Assembly/Memory V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.1/Memory V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.1/ROM ZSelect.circ	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.1/fab/CAMOutputs/Assembly/Memory V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.2/Memory V1.2.pro	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.2/ROM ZSelect.circ	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.2/fab/CAMOutputs/Assembly/Memory V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/Memory V1.3.pro	2026-11-27: names a home folder's path
+hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/fab/CAMOutputs/Assembly/Memory V1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/memory/kicad/deprecated/v1.0/reports/netlist.net	2026-11-27: names a home folder's path	41b6e0c203f73b7a44136df69a2b6b50
+hardware/cards/memory/kicad/deprecated/v1.1/reports/netlist.net	2026-11-27: names a home folder's path	c000666130aa7e4eaedc98a3928ffd6b
+hardware/cards/memory/kicad/deprecated/v1.2/reports/netlist.net	2026-11-27: names a home folder's path	ad763aaae062a01d1f9dff56a1d48a68
+hardware/cards/memory/kicad/deprecated/v1.3-do-not-use/reports/netlist.net	2026-11-27: names a home folder's path	afc6715616dff43f38f30daedc264b51
+hardware/cards/protocard/eagle/v1.0/ProtoCard-Prod-V1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/protocard/eagle/v1.0/fab/ProtoCard-Prod-V1.0.dri	2026-11-27: names a home folder's path
+hardware/cards/protocard/eagle/v1.0/fab/ProtoCard-Prod-V1.0.gpi	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0-no-address/Index Registers - 1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0-no-address/Index Registers - 1.0_00.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0-no-address/Index Registers - 1.0_01.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0-no-address/fab/CAMOutputs/Assembly/Index Registers - 1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0/Index Registers - 1.0.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0/Index Registers - 1.0_00.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0/Index Registers - 1.0_01.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/deprecated/v1.0/fab/CAMOutputs/Assembly/Index Registers - 1.0.txt	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/v1.1/Index Registers - 1.1.pro	2026-11-27: names a home folder's path
+hardware/cards/register/eagle/v1.1/testcircuit.circ	2026-11-27: names a home folder's path
+hardware/cards/register/kicad/deprecated/v1.0-no-address/reports/netlist.net	2026-11-27: names a home folder's path	b7086fe66818a8e5bf215802a23b19f5
+hardware/cards/register/kicad/deprecated/v1.0/reports/netlist.net	2026-11-27: names a home folder's path	dff73f4da60de25daee647fe9bf5eb78
+hardware/cards/sequencer-logic/eagle/deprecated/v2.0/Sequencer-Logic-Prod-V2.0.pro	2026-11-27: names a home folder's path
+hardware/cards/sequencer-logic/eagle/v2.1/orig size/Sequencer-Logic-Prod-V2.1.pro	2026-11-27: names a home folder's path
+hardware/cards/sequencer-logic/kicad/deprecated/v2.0/reports/netlist.net	2026-11-27: names a home folder's path	d306870740631518c7cf22c1c2f15e6e
+hardware/cards/sequencer-memory/accessories/eeprom-adaptor/eeprom adaptor.pro	2026-11-27: names a home folder's path
+hardware/cards/sequencer-memory/eagle/deprecated/v2.0/Sequencer-Memory-V2.0.pro	2026-11-27: names a home folder's path
+hardware/cards/sequencer-memory/eagle/v2.1/Sequencer-Memory-V2.1.pro	2026-11-27: names a home folder's path
+hardware/cards/sequencer-memory/kicad/deprecated/v2.0/reports/netlist.net	2026-11-27: names a home folder's path	1ca9168c05da4cd16d5b03b8787fe87a
+# fab files in archive/ and deprecated/ (never edited) that hold an old e-mail address: gerber job files, a CAM job, and gerber zips holding the job file: 35
+archive/gen1-2015-2018/YACC1B/PCB/Working/Bus Jumper V3.0/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+archive/superseded-revisions/snapshot-2020-08-orig/PCB/Unsure - see notes/Bus Tester orig/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+archive/superseded-revisions/working-old-and-obsolete/ALU-V3.3-notused/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+archive/superseded-revisions/working-old-and-obsolete/ALU-V3.3-notused/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/bus/bus-jumper-horizontal/eagle/deprecated/v3.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/bus/bus-jumper-horizontal/eagle/deprecated/v3.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/address-tmp/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/address-tmp/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/alu/eagle/deprecated/v3.1-buried-vias/fab/gerbers/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/alu/eagle/deprecated/v3.1-buried-vias/fab/gerbers/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/alu/eagle/deprecated/v3.1-resubmit/fab/gerbers/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/alu/eagle/deprecated/v3.1-resubmit/fab/gerbers/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/alu/eagle/deprecated/v3.1/fab/gerbers/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/alu/eagle/deprecated/v3.1/fab/gerbers/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/io/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/io/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/mem-switch/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/mem-switch/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.1/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.1/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.2/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.2/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/fab/Blank V3.1 v4.cam	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/memory/eagle/deprecated/v1.3-do-not-use/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/register/eagle/deprecated/v1.0-no-address/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/register/eagle/deprecated/v1.0-no-address/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/register/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/register/eagle/deprecated/v1.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/sequencer-logic/eagle/deprecated/v2.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/sequencer-logic/eagle/deprecated/v2.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+hardware/cards/sequencer-memory/eagle/deprecated/v2.0/fab/CAMOutputs/GerberFiles/Archive.zip	2026-11-27: holds an old e-mail address
+hardware/cards/sequencer-memory/eagle/deprecated/v2.0/fab/CAMOutputs/GerberFiles/gerber_job.gbrjob	2026-11-27: holds an old e-mail address
+# files in archive/ and deprecated/ whose text names a home folder's path, found by reading PDFs' text and the spreadsheets' members: Eagle's PDF prints (the path in each page's footer) and two .xlsx part lists: 29
+archive/eagle-projects/video-lm1881-conv/conv.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)	eb212da3cf862a2a74c7d75775a52705
+archive/gen1-2015-2018/YACC1A/PCB-PRODUCTION/SEQUENCER-PROD-V1.0/LOGIC-V1.0/Sequencer-Logic-Prod-V1.0-3.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A/PCB-PRODUCTION/SEQUENCER-PROD-V1.0/MEMORY-V1.0/new - bus 1.2?/Sequencer-Memory-V1.0-3.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec-PROD-V1.1/regsimple2addfp-brd.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Old/4 reg no inc-dec-PROD-V1.1/regsimple2addfp-sch.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2-brd.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2-sch.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Old/alu conv accum to shift/alu2.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/ALU-PROD-V1.0/alu4 2.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/ALU-PROD-V1.0/alu4.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/BUS-JUMPER-PROD-V1.0/new - bus 1.21/Bus Definition V1.2.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/BUS-PROD-V1.0/yacc2buss-brd.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/BUS-PROD-V1.0/yacc2buss.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/RESGISTER-PROD-V1.0/regsimple2addfp.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/TESTER-PROD-V1.0/tester-brd.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/TESTER-PROD-V1.0/tester-sch.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/Old/TESTER-PROD-V1.0/tester.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/PRODUCTION/SP-PC-PROD-V1.0/SP-PC.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Very Old/4 reg no inc-dec-V1.1/reg-board.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Working/SP-PC-V1.1/SP-PC.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Working/Sequencer-Logic-v1.0/Sequencer-Logic-Prod-V1.0-3 2.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Working/Sequencer-Logic-v1.0/Sequencer-Logic-Prod-V1.0-3.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/gen1-2015-2018/YACC1A1/Working/Sequencer-Memory-V1.1/Sequencer-Memory-V1.0-3.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/superseded-revisions/snapshot-2020-08-orig/PCB/Unsure - see notes/Bus Tester orig/CAMOutputs/Assembly/BOM.xlsx	2026-11-27: names a home folder's path (PDF text or .xlsx)
+archive/superseded-revisions/snapshot-2020-08-orig/PCB/Working - Under Develolpment/Sequencer-Logic-v2.0/CAMOutputs/Assembly/Book1.xlsx	2026-11-27: names a home folder's path (PDF text or .xlsx)
+hardware/bus/backplane/eagle/deprecated/v1.1/yacc2buss.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+hardware/cards/memory/eagle/deprecated/v1.2/Memory V1.2.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+hardware/cards/register/eagle/deprecated/v1.0/Index Registers - 1.0.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+hardware/cards/sequencer-logic/eagle/deprecated/v2.0/Sequencer-Logic-Prod-V2.0.pdf	2026-11-27: names a home folder's path (PDF text or .xlsx)
+# an order invoice: the buyer's name, home address and e-mail address: 1
+hardware/cards/sequencer-memory/accessories/eeprom-adaptor/fab/oshpark-order-invoice-rmD8XYsD.pdf	2026-11-27: an order invoice with a home address
+# an Eagle print whose page footer, drawn as glyphs, gives a home folder's path (found by OCR): 1
+hardware/cards/alu/eagle/deprecated/v3.0-2layer/alu4.pdf	2026-11-27: names a home folder's path (drawn in the page footer)
+# a SketchUp template whose metadata holds its author's home folder path, in UTF-16 (a third party's file; nothing reads it): 2
+hardware/cards/bus-tester/eagle/v1.1/switchtemplate.skp	2026-11-27: third-party SketchUp file with its author's home path
+hardware/cards/bus-tester/eagle/v3.1/switchtemplate.skp	2026-11-27: third-party SketchUp file with its author's home path
+# old source files in archive/ whose NetBeans template line names the Mac's login as author (archive/ is never edited): 8
+archive/gen1-2015-2018/YACC1-BACKUP/Old/NewFolder/test EPROM/main.c	2026-11-27: names the Mac's login
+archive/gen1-2015-2018/YACC1-BACKUP/Software/test EPROM/main.c	2026-11-27: names the Mac's login
+archive/gen1-2015-2018/YACC1-BACKUP/backup pre git/Software/test EPROM/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/sequencer-card-old/uCode-Generator copy/code.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/sequencer-card-old/uCode-Generator copy/code.h.orig.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/software-old-obsolete/Emulator/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/software-old-obsolete/Memory Card/test EPROM/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/ucode-generator-v1/code.h	2026-11-27: names the Mac's login
+# a photo of the machine on the bench: the Mac's screen in it shows the login name in a terminal title: 1
+media/system1.jpeg	2026-11-27: photo showing the Mac's login name
+# old sources in archive/ whose NetBeans template line names the earlier Mac's login as author (archive/ is never edited): 14
+archive/conflict-losers/YACC1-2020/Software/emulator/main.c	2026-11-27: names the Mac's login
+archive/conflict-losers/YACC1-2024/Software/Sequencer Card/disasm/main.c	2026-11-27: names the Mac's login
+archive/conflict-losers/newgit/Software/Sequencer Card/disasm/main.c	2026-11-27: names the Mac's login
+archive/conflict-losers/newgit/Software/Sequencer Card/disasm2/main.c	2026-11-27: names the Mac's login
+archive/conflict-losers/newgit/Software/emulator/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/sequencer-card-old/uCode-Generator copy/CodeGen.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/sequencer-card-old/uCode-Generator copy/signal.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/snapshot-2020-08-orig/Software/Sequencer Card/uCode-Generator/CodeGen.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/snapshot-2020-08-orig/Software/disasm/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/snapshot-2021-07/Software/emulator/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/software-old-obsolete/disassembler/main.c	2026-11-27: names the Mac's login
+archive/superseded-revisions/ucode-generator-v1/CodeGen.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/ucode-generator-v1/yaccsignal.h.old.h	2026-11-27: names the Mac's login
+archive/superseded-revisions/ucode-generator-v1/yaccsignaldata.h	2026-11-27: names the Mac's login
