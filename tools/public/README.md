@@ -12,6 +12,16 @@ private repository `private-resources`, beside them, under `YACC1-D/` (`tools/pr
 public repository is `github.com/ksr/YACC1` (named 2026-11-28); the copy is made in the local folder
 `~/Developer/YACC1-public`, and the GitHub repository is created and pushed to by hand.
 
+**Its history was started again on 2026-12-09**, as System-5's was the day before: 15 of its 18 commits (2026-11-28
+to 12-02) held a personal email address as author and committer. `ksr/YACC1` was deleted on GitHub and made again,
+public, with the same name and description, holding one commit, `52aa413` (the export of YACC1-D `e9b15e76`, no-reply
+author, the same 20 paths left out, the scan clean). A force-push was not used: it would have left the old commits
+reachable by their hashes. Locally, `../YACC1-public` is the new repository (origin set, the export's marker in
+`.git/`); the old one is `../YACC1-public-old-history`, kept with no remote until it is no longer wanted. A clone of
+the old repository on another Mac does not pull from the new one (the histories are unrelated): clone it again.
+Exports carry on as below, each a commit on top of `52aa413`, with the repository-local `user.email` set to the
+GitHub no-reply address.
+
 ## Making and updating it
 
     python3 tools/public/export.py                                         scan only
