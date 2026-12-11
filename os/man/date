@@ -1,0 +1,40 @@
+NAME
+    date - print or set the date and time
+
+SYNOPSIS
+    date
+    date -s YYYY-MM-DD HH:MM[:SS]
+
+DESCRIPTION
+    Prints the date and time from the clock on the I/O card V1.2, a
+    DS12885 on ports 6 and 7, as 2026-12-10 09:30:00 (24 hours).
+
+    -s sets the clock to the date and time given (the seconds are 0
+    when left out), starts its oscillator and prints the time set.
+    The clock keeps the time with its own cell while the machine is
+    off. Run date -s once on a new card, and again after its cell
+    has been changed.
+
+MESSAGES
+    date: no clock (the I/O card V1.2 has it, on ports 6 and 7)
+        The I/O card is a V1.1, or the chip is not there.
+    date: the clock is not set: date -s YYYY-MM-DD HH:MM[:SS]
+        The oscillator is stopped: a new chip, or a cell changed.
+    date: give the time as -s YYYY-MM-DD HH:MM[:SS] ...
+        The date or time was not understood or is out of range.
+
+LIMITS
+    Years 2000-2099: the chip keeps two digits of the year.
+    The time is local time; daylight saving is not followed.
+
+EXAMPLES
+    date
+    date -s 2026-12-10 09:30
+    date -s 2026-12-10 09:30:15
+
+NOTES
+    New in Y1/OS 2026-12-10. The chip is read outside its update
+    cycle, and twice until two reads agree (os/lib_rtc.c).
+
+SEE ALSO
+    help, kermit

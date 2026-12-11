@@ -47,6 +47,11 @@ LIMITS = {"basic": (8000000, 120000000),         # instructions (int) / microcod
           "rdnlow": (160000000, 2600000000),     # 2026-09-27: a fresh volume; asm OS 17M / 0.24G, C OS 77M / 1.3G
           "big": (600000000, 9000000000)}        # 2026-09-25: 72K + 144K written, read back 5 times, copied, appended; + a 72K file in odd pieces, READN twice (asm OS 117M / 1.8G, the C OS 324M / 5.6G)      # 2026-09-23: writes and reads through bad handles, empty loads         # <= 30M / <= 420M needed (2026-09-23, two-step pack): ~430 sectors moved
 DEFAULT_LIMIT = (12000000, 200000000)
+# sessions run with an I/O card V1.2 and its clock (software/rtcmodel.h, 2026-12-10: /bin/date). Y1RTC_TIME makes the
+# clock run on the emulated machine's clocks from that time, so a transcript repeats; Y1RTC_NEW is a chip never set.
+# Every other session has the V1.1 card of the machine (nothing on ports 6 and 7), as "dateno" checks
+RTC = {"Y1IO_CARD": "v1.2", "Y1RTC_TIME": "2026-12-10 09:30:00"}
+ENV = {"date": RTC, "datenew": dict(RTC, Y1RTC_NEW="1")}
 
 # host-side checks on the disk image a session leaves behind: ("fsck",) must pass; ("ls", path, present, absent)
 # lists a directory and checks names; ("get", path, hostfile, nbytes) fetches a file and compares it with the first
@@ -249,10 +254,12 @@ def mask(name, s):
 MON_EXIT = int(re.search(r"^([0-9a-f]{4})h: CMD_EXIT\b", open(os.path.join(ROOT, "firmware/monitor/monitor.lst")).read(), re.M).group(1), 16)
 
 
-def transcript(emu, limit, img, script):
+def transcript(emu, limit, img, script, env=None):
     stop = ["-E", "%X" % MON_EXIT] if emu.endswith("y1ucemu") else []
+    e = {k: v for k, v in os.environ.items() if not k.startswith(("Y1IO_", "Y1RTC_"))}   # only what ENV names
+    e.update(env or {})
     p = subprocess.Popen([emu, "-x", "-m", "-c", img, "-l", str(limit)] + stop, stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e)
     try: out, err = p.communicate(script, timeout=900)
     except subprocess.TimeoutExpired: p.kill(); out, err = p.communicate(); return None, "timeout"
     s = out.decode("latin1")
@@ -437,7 +444,7 @@ def main():
             if name in FRESH: fresh(name, img)
             else: shutil.copy(os.path.join(OS, "disk.img"), img)
             extras(name, img)
-            got, status = transcript(emu, limit, img, script)
+            got, status = transcript(emu, limit, img, script, ENV.get(name))
             if got is not None: got = mask(name, got)
             exp_file = os.path.join(HERE, "%s.%s.out" % (name, tag))
             if got is None: print("%-12s %-4s FAIL  %s" % (name, tag, status)); failed += 1; continue

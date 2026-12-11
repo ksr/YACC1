@@ -56,6 +56,7 @@ BOOT FROM CF
   cat  print files (globs, - = console)   cmp  first differing byte
   cc   compile C: cc prog.c -o prog.asm --org 0x5000 --os  (then asm)
   cp   copy files, -r a tree               del  delete files (globs)
+  date the date and time; -s sets the clock (I/O card V1.2)
   dep  deposit hex bytes into memory       diff line differences
   disasm disassemble: disasm [-s] FILE [START [COUNT]], -m ADDR [COUNT] memory
   dir  list, sorted; -R -S, globs          dump hex dump, a page a key

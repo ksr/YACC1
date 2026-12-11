@@ -180,19 +180,22 @@ In the order it can be done, all testable on the emulators before the hardware e
      was, and on the V1.1 card in the machine the data bus floats. So `rtc_present()` (below) writes two different
      bytes to two RAM registers and reads both back, with the register number the last byte on the bus before each
      read, as `tests/io/rtc/rtc.asm` does.
-2. **`os/lib_rtc.c`**: `rtc_present()` (write and read back a RAM byte: an absent card reads as whatever is left on the
+2. **`os/lib_rtc.c`** (**done 2026-12-10**, not merged): `rtc_present()` (write and read back a RAM byte: an absent card reads as whatever is left on the
    bus), `rtc_rd(reg)`, `rtc_wr(reg, v)`, `rtc_time(buf)` (wait while UIP is set, then read the registers; or read twice
    until two reads agree), `rtc_set(...)`. Binary and 24-hour mode, set once by `date -s`.
-3. **`/bin/date`**: `date` prints `2026-11-03 18:42:07`, `date -s 2026-11-03 18:42` sets it (and starts the
-   oscillator). A man page and a `help` line.
+3. **`/bin/date`** (**done 2026-12-10**, not merged): `date` prints `2026-11-03 18:42:07`, `date -s 2026-11-03 18:42`
+   sets it (and starts the oscillator). A man page and a `help` line. Without the chip: `date: no clock`; with its
+   oscillator stopped: `date: the clock is not set`. `tests/os` sessions `date`, `datenew` and `dateno` run it on both
+   emulators (`Y1IO_CARD=v1.2`, `Y1RTC_TIME`, `Y1RTC_NEW`).
 4. **Kermit** (`os/kermit_io.asm`): if the clock is there, the wait loop counts changes of the seconds register while it
    waits (only on the empty-line path, so the per-character loop keeps its 217 clocks); else `PPS` as now.
 5. **File dates.** A P8XFS entry has seven spare bytes (25..31; `tools/p8xfs.py` leaves them alone, a fresh volume has
    them zero). Proposed: bytes 26-27 the time and 28-29 the date in the FAT layout (time: hour 5 bits, minute 6, second / 2
    5; date: year - 1980 7 bits, month 4, day 5; little-endian), 0 = no date. Both kernels stamp a file at CLOSE when
-   the clock is there; `p8xfs.py put` stamps the host file's time, `ls` shows it. **The C kernel has 69 bytes free**
-   (2026-11-03): the stamping needs room found there first. P8X shares the format: **to verify** that P8X/OS ignores
-   bytes 25..31 (P8X's repository, read-only).
+   the clock is there; `p8xfs.py put` stamps the host file's time, `ls` shows it. **The C kernel has 4 bytes free**
+   (2026-12-10: 16316 of 16320; 69 on 2026-11-03): the stamping needs room found there first; the assembly kernel has
+   5995. P8X shares the format, and P8X/OS ignores bytes 25..31 (checked 2026-12-10): it writes them 0 when it makes
+   an entry and skips them when it reads one (`os/p8xos.asm` in P8X).
 6. **`make`**: when a target and a prerequisite both have dates, the target is rebuilt if it is older; else today's rule
    (missing, or a prerequisite built in this run). `dir` and `ls` show the dates.
 7. **The compiler's header**: y1cc on the machine writes the real date instead of `0000-00-00 00:00` (the selfhost

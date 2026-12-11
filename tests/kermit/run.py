@@ -24,6 +24,15 @@ tools/p8xfs.py get; fsck at the end):
   errors    a damaged packet each way (NAK, resend), a packet never sent (kermit -r times out and NAKs), an ACK
             never sent (kermit -s times out and sends again), three Ctrl-Cs cancel a waiting kermit -r
   server    kermit -x: SEND, GET (a glob, and a name in upper case), an unknown GET, FINISH
+
+Timing (2026-12-09). /bin/kermit's timeouts are counted in the emulator's clocks, y1kermit's in the host's seconds, and
+the two do not keep step: an emulator idling on the UART waits about 1 ms of wall time per poll after 20000 empty ones,
+so a 2-second timeout of the target's took from 0.2 to 20 s of wall time, and much longer on a loaded Mac. The two
+timeout checks therefore give y1kermit a timeout far longer than the target's (HOST_LONG), so that only the target's
+own timeout can make the NAK or the resend, and they read y1kermit's counts exactly (NAKs, timeouts 0, repeats): before,
+the resend check raced y1kermit's default 20 s against the target's ~19 s and passed whichever won. Every session's
+y1kermit gets HOST_TIMEOUT as its backstop, and the waits for the target are long: a slow run is slow, not a failure.
+The last line names every check that failed (a caller that shows only the tail, as pcb-check --tests does, sees it).
 """
 import os, sys, pty, tty, re, time, shutil, select, subprocess, threading, tempfile, random
 
@@ -35,6 +44,14 @@ FS = os.path.join(ROOT, "tools/p8xfs.py")
 EMUS = {"int": os.path.join(ROOT, "software/emulator/emulator"), "uc": os.path.join(ROOT, "software/ucemu/y1ucemu")}
 MON_EXIT = int(re.search(r"^([0-9a-f]{4})h: CMD_EXIT\b", open(os.path.join(ROOT, "firmware/monitor/monitor.lst")).read(), re.M).group(1), 16)
 PROMPT = b"/k> "
+HOST_TIMEOUT = "120"        # y1kermit's own timeout, seconds (its default, 20, is shorter than a loaded Mac's waits)
+HOST_LONG = "600"           # in the two checks of the target's timeout: y1kermit must never time out first
+
+
+def kstats(text):
+    """y1kermit's closing counts -> {"retries": n, "naks": n, "timeouts": n, "repeats": n} ({} if it printed none)"""
+    m = re.search(r"retries (\d+), NAKs (\d+), timeouts (\d+), repeats (\d+)", text)
+    return dict(zip(("retries", "naks", "timeouts", "repeats"), map(int, m.groups()))) if m else {}
 
 
 def files():
@@ -84,7 +101,7 @@ class Target:
     def type(self, text):
         with self.lock: self.p.stdin.write(text.encode("latin1")); self.p.stdin.flush()
 
-    def wait(self, what, since, timeout=600):
+    def wait(self, what, since, timeout=1200):
         end = time.time() + timeout
         while time.time() < end:
             i = self.out.find(what, since)
@@ -105,8 +122,9 @@ class Target:
         the target printed)"""
         mark = len(self.out)
         self.type(line + "\n")
-        self.wait(ready, mark, 120)
+        self.wait(ready, mark, 600)
         self.fwd = True
+        if "--timeout" not in yargs: yargs = yargs + ["--timeout", HOST_TIMEOUT]
         r = subprocess.run([sys.executable, YK] + yargs + ["--port", os.ttyname(self.s)], capture_output=True,
                            text=True, timeout=timeout)
         j = self.wait(PROMPT, mark, timeout)
@@ -115,7 +133,7 @@ class Target:
 
     def close(self):
         self.type("exit\n0\n")
-        try: self.p.wait(timeout=120)
+        try: self.p.wait(timeout=600)
         except subprocess.TimeoutExpired: self.p.kill()
         self.stop = True
         os.close(self.m); os.close(self.s)
@@ -130,7 +148,7 @@ def p8get(img, path):
 
 class Run:
     def __init__(self, tag, keep):
-        self.tag, self.keep, self.failed, self.n = tag, keep, 0, 0
+        self.tag, self.keep, self.failed, self.n, self.fails = tag, keep, 0, 0, []
         self.dir = os.path.join(BUILD, tag); shutil.rmtree(self.dir, ignore_errors=True); os.makedirs(self.dir)
         self.src = os.path.join(self.dir, "src"); os.makedirs(self.src)
         self.f = files()
@@ -140,16 +158,16 @@ class Run:
         shutil.copy(os.path.join(ROOT, "os/disk.img"), self.img)
         self.histo = os.path.join(self.dir, "pc.txt") if tag == "int" else None
         self.t = Target(tag, self.img, self.histo)
-        self.t.wait(b"RUN TEST CODE", 0, 60)
+        self.t.wait(b"RUN TEST CODE", 0, 600)
         self.t.type("O\n")
-        self.t.wait(b"/> ", 0, 300)
-        mark = len(self.t.out); self.t.type("mkdir /k\ncd /k\n"); self.t.wait(PROMPT, mark, 300)
+        self.t.wait(b"/> ", 0, 1200)
+        mark = len(self.t.out); self.t.type("mkdir /k\ncd /k\n"); self.t.wait(PROMPT, mark, 1200)
         self.progs = 0                          # /BIN programs run so far (the -S / -P numbering)
 
     def check(self, name, ok, detail=""):
         self.n += 1
         print("%-4s %-44s %s" % (self.tag, name, "PASS" if ok else "FAIL " + detail), flush=True)
-        if not ok: self.failed += 1
+        if not ok: self.failed += 1; self.fails.append("%s %s" % (self.tag, name))
 
     def src_(self, n): return os.path.join(self.src, n)
 
@@ -207,37 +225,43 @@ class Run:
         a = self.f["all256.bin"] * 4
         open(self.src_("err1.bin"), "wb").write(a)
         rc, yo, to = self.kermit("kermit -r", ["send", self.src_("err1.bin"), "--corrupt", "4"])
-        ok, d = self.ondisk("/k/err1.bin", a)
-        self.check("receive: a damaged packet is NAKed, resent", rc == 0 and ok and "NAKs 1" in yo, d + yo + to)
+        ok, d = self.ondisk("/k/err1.bin", a); st = kstats(yo)
+        self.check("receive: a damaged packet is NAKed, resent", rc == 0 and ok and st.get("naks", 0) >= 1, d + yo + to)
         open(self.src_("err2.bin"), "wb").write(a[::-1])
         t0 = time.time()
-        rc, yo, to = self.kermit("kermit -r", ["send", self.src_("err2.bin"), "--drop", "5", "--time", "2"])
-        ok, d = self.ondisk("/k/err2.bin", a[::-1])
-        self.check("receive: kermit times out, NAKs (%.1f s)" % (time.time() - t0), rc == 0 and ok and "NAKs 1" in yo, d + yo + to)
+        rc, yo, to = self.kermit("kermit -r", ["send", self.src_("err2.bin"), "--drop", "5", "--time", "2",
+                                               "--timeout", HOST_LONG])
+        ok, d = self.ondisk("/k/err2.bin", a[::-1]); st = kstats(yo)
+        self.check("receive: kermit times out, NAKs (%.1f s)" % (time.time() - t0),
+                   rc == 0 and ok and st.get("naks") == 1 and st.get("timeouts") == 0, d + yo + to)
         out = os.path.join(self.dir, "err"); os.makedirs(out)
         rc, yo, to = self.kermit("kermit -s err1.bin", ["receive", out, "--nak", "4"])
         self.check("send: a NAKed packet is sent again", rc == 0 and open(os.path.join(out, "err1.bin"), "rb").read() == a, yo + to)
         os.remove(os.path.join(out, "err1.bin"))
         t0 = time.time()
-        rc, yo, to = self.kermit("kermit -s err1.bin", ["receive", out, "--mute", "5", "--time", "2"])
+        rc, yo, to = self.kermit("kermit -s err1.bin", ["receive", out, "--mute", "5", "--time", "2",
+                                                        "--timeout", HOST_LONG])
+        st = kstats(yo)
         self.check("send: kermit times out, sends again (%.1f s)" % (time.time() - t0),
-                   rc == 0 and open(os.path.join(out, "err1.bin"), "rb").read() == a and "repeats 1" in yo, yo + to)
+                   rc == 0 and open(os.path.join(out, "err1.bin"), "rb").read() == a and st.get("repeats") == 1
+                   and st.get("timeouts") == 0 and st.get("naks") == 0, yo + to)
         rc, yo, to = self.kermit("kermit -s err1.bin", ["receive", out, "--corrupt", "3"])
         self.check("send: a damaged ACK, the packet again", rc == 0 and open(os.path.join(out, "err1.bin"), "rb").read() == a, yo + to)
         mark = len(self.t.out)
-        self.t.type("kermit -r\n"); self.t.wait(b"kermit: ready", mark, 60)
+        self.t.type("kermit -r\n"); self.t.wait(b"kermit: ready", mark, 600)
         self.t.type("\x03\x03\x03")
-        j = self.t.wait(PROMPT, mark, 300); self.progs += 1
+        j = self.t.wait(PROMPT, mark, 1200); self.progs += 1
         to = bytes(self.t.out[mark:j]).decode("latin1")
         self.check("three Ctrl-Cs cancel kermit -r", "cancelled" in to, to)
 
     def s_server(self):
         out = os.path.join(self.dir, "srv"); os.makedirs(out)
         mark = len(self.t.out)
-        self.t.type("kermit -x\n"); self.t.wait(b"kermit: server", mark, 60); self.progs += 1
+        self.t.type("kermit -x\n"); self.t.wait(b"kermit: server", mark, 600); self.progs += 1
         self.t.fwd = True
         def yk(*args):
-            r = subprocess.run([sys.executable, YK] + list(args) + ["--port", os.ttyname(self.t.s)], capture_output=True, text=True, timeout=900)
+            r = subprocess.run([sys.executable, YK] + list(args) + ["--timeout", HOST_TIMEOUT, "--port", os.ttyname(self.t.s)],
+                               capture_output=True, text=True, timeout=900)
             return r.returncode, r.stdout + r.stderr
         rc, o = yk("send", self.src_("text.txt"), "--as", "srv.txt", "-q")
         ok, d = self.ondisk("/k/srv.txt", self.f["text.txt"])
@@ -249,14 +273,14 @@ class Run:
         rc, o = yk("get", "NOSUCH.X", out, "-q")
         self.check("server: GET a missing file: an error packet", rc == 1 and "File not found" in o, o)
         rc, o = yk("finish", "-q")
-        j = self.t.wait(PROMPT, mark, 120)
+        j = self.t.wait(PROMPT, mark, 600)
         self.t.fwd = False
         to = bytes(self.t.out[mark:j]).decode("latin1")
         self.check("server: FINISH ends it", rc == 0 and "files moved" in to, o + to)
 
     def throughput(self):
         """instructions each kermit run spent working (not waiting in kio's poll loops) per byte, at 1 MHz"""
-        if not self.histo or not os.path.exists(self.histo): return
+        if not self.histo or not os.path.exists(self.histo) or not hasattr(self, "recv_prog"): return   # needs "files"
         sys.path.insert(0, os.path.join(ROOT, "os"))
         import mkkio
         kb, _, L = mkkio.build()                  # kio[]'s bytes (as in the binary: relocated only at run time)
@@ -346,7 +370,7 @@ def main():
     keep = "--keep" in av
     r = subprocess.run([sys.executable, os.path.join(ROOT, "os/mkkio.py"), "--check"], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout + r.stderr)
-    failed = 0
+    failed = 0; names = []
     for tag in tags:
         t0 = time.time()
         run = Run(tag, keep)
@@ -356,10 +380,11 @@ def main():
             run.check("session", False, repr(e))
         run.finish()
         print("%-4s %d checks, %d failed, %.0f s" % (tag, run.n, run.failed, time.time() - t0), flush=True)
-        failed += run.failed
+        failed += run.failed; names += run.fails
     if only == ["files", "options", "errors", "server"] and "--emu" not in av:
-        failed += calib()
-    print("%d failed" % failed)
+        c = calib(); failed += c
+        if c: names.append("calib")
+    print("%d failed%s" % (failed, (": " + "; ".join(names)) if names else ""))
     sys.exit(1 if failed else 0)
 
 
